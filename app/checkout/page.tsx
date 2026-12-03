@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -14,8 +14,8 @@ export default function CheckoutPage() {
   const { data: session } = useSession();
   const { items, totalPrice, clearCart } = useCart();
 
-  const [nama, setNama] = useState("");
-  const [email, setEmail] = useState("");
+  const [nama, setNama] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
   const [telepon, setTelepon] = useState("");
   const [alamat, setAlamat] = useState("");
   const [provinsi, setProvinsi] = useState("");
@@ -25,12 +25,8 @@ export default function CheckoutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (session?.user) {
-      setNama((current) => current || session.user.name || "");
-      setEmail((current) => current || session.user.email || "");
-    }
-  }, [session]);
+  const effectiveNama = nama ?? session?.user?.name ?? "";
+  const effectiveEmail = email ?? session?.user?.email ?? "";
 
   if (items.length === 0) {
     return (
@@ -58,8 +54,8 @@ export default function CheckoutPage() {
     setIsSubmitting(true);
 
     const result = await createOrder({
-      nama,
-      email,
+      nama: effectiveNama,
+      email: effectiveEmail,
       telepon,
       alamat,
       provinsi,
@@ -102,7 +98,7 @@ export default function CheckoutPage() {
                 id="nama"
                 type="text"
                 required
-                value={nama}
+                value={effectiveNama}
                 onChange={(event) => setNama(event.target.value)}
                 className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
               />
@@ -118,7 +114,7 @@ export default function CheckoutPage() {
                 id="email"
                 type="email"
                 required
-                value={email}
+                value={effectiveEmail}
                 onChange={(event) => setEmail(event.target.value)}
                 className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
               />

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
 };
 
 const adminNavLinks = [
+  { href: "/admin", label: "Ringkasan" },
   { href: "/admin/produk", label: "Produk" },
   { href: "/admin/pesanan", label: "Pesanan" },
 ];

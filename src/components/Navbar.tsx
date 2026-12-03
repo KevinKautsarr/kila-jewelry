@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useCart } from "@/src/context/CartContext";
 import Wordmark from "@/src/components/Wordmark";
@@ -10,12 +11,14 @@ import AuthMenu from "@/src/components/AuthMenu";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/katalog", label: "Katalog" },
+  { href: "/lacak-pesanan", label: "Lacak Pesanan" },
   { href: "/tentang", label: "Tentang" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const { totalItems } = useCart();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { totalItems, openDrawer } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -24,18 +27,43 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled
-          ? "bg-black/60 backdrop-blur-md border-b border-white/10"
+        scrolled || mobileMenuOpen
+          ? "border-b border-white/10 bg-black/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
-        <Link href="/">
-          <Wordmark className="h-7" />
-        </Link>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={mobileMenuOpen}
+            className="p-1 text-foreground transition-opacity hover:opacity-70 sm:hidden"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.5} />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
+            )}
+          </button>
+
+          <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+            <Wordmark className="h-7" />
+          </Link>
+        </div>
 
         <ul className="hidden items-center gap-10 text-sm text-muted sm:flex">
           {navLinks.map((link) => (
@@ -51,22 +79,56 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-6">
-          <Link
-            href="/keranjang"
-            aria-label="Keranjang"
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              openDrawer();
+            }}
+            aria-label="Buka keranjang"
             className="relative text-foreground transition-opacity hover:opacity-70"
           >
-            <ShoppingBag aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+            <ShoppingBag
+              aria-hidden="true"
+              className="h-5 w-5"
+              strokeWidth={1.5}
+            />
             {totalItems > 0 && (
               <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background">
                 {totalItems}
               </span>
             )}
-          </Link>
+          </button>
 
           <AuthMenu />
         </div>
       </nav>
+
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/10 bg-background/95 backdrop-blur-md sm:hidden"
+          >
+            <ul className="flex flex-col divide-y divide-white/10 px-6 py-2">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-4 text-sm tracking-wide text-muted transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

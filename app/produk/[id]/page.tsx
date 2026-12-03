@@ -1,10 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import AddToCartButton from "@/src/components/AddToCartButton";
+import ProductGallery from "@/src/components/ProductGallery";
+import ProductCard from "@/src/components/ProductCard";
+import RingSizeGuideModal from "@/src/components/RingSizeGuideModal";
 
 export async function generateStaticParams() {
   const products = await prisma.product.findMany({ select: { id: true } });
@@ -52,6 +54,38 @@ export default async function ProductPage({
     notFound();
   }
 
+  const sameCategory = await prisma.product.findMany({
+    where: { category: product.category, NOT: { id: product.id } },
+    take: 3,
+    orderBy: { createdAt: "desc" },
+  });
+
+  const remainingNeeded = 3 - sameCategory.length;
+  const fallbackProducts =
+    remainingNeeded > 0
+      ? await prisma.product.findMany({
+          where: {
+            id: { notIn: [product.id, ...sameCategory.map((p) => p.id)] },
+          },
+          take: remainingNeeded,
+          orderBy: { createdAt: "desc" },
+        })
+      : [];
+
+  const relatedProducts = [...sameCategory, ...fallbackProducts];
+  const galleryImages = [product.image, ...(product.images ?? [])];
+
+  const specs = [
+    { label: "Material", value: product.material },
+    { label: "Dimensi", value: product.dimensions },
+    { label: "Berat", value: product.weight },
+    {
+      label: "Perawatan",
+      value:
+        "Simpan di kotak kering, hindari parfum & bahan kimia langsung, bersihkan dengan kain microfiber lembut.",
+    },
+  ].filter((spec): spec is { label: string; value: string } => Boolean(spec.value));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -63,7 +97,10 @@ export default async function ProductPage({
       "@type": "Offer",
       priceCurrency: "IDR",
       price: product.price,
-      availability: "https://schema.org/InStock",
+      availability:
+        product.stock > 0
+          ? "https://schema.org/InStock"
+          : "https://schema.org/OutOfStock",
       url: `https://kilajewelry.vercel.app/produk/${product.id}`,
     },
   };
@@ -85,16 +122,7 @@ export default async function ProductPage({
       </Link>
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-square">
-          <Image
-            src={product.image}
-            alt={product.name}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-            priority
-          />
-        </div>
+        <ProductGallery images={galleryImages} productName={product.name} />
 
         <div className="flex flex-col justify-center">
           <p className="text-xs uppercase tracking-widest text-muted">
@@ -106,11 +134,63 @@ export default async function ProductPage({
           <p className="mt-4 text-lg text-foreground">
             {formatRupiah(product.price)}
           </p>
+          <p className="mt-2 text-xs uppercase tracking-widest text-muted">
+            {product.stock <= 0
+              ? "Stok habis"
+              : product.stock <= 3
+                ? `Tersisa ${product.stock} unit`
+                : `Tersedia (${product.stock} unit)`}
+          </p>
           <p className="mt-6 max-w-md text-muted">{product.description}</p>
 
+          {product.category === "cincin" && <RingSizeGuideModal />}
+
           <AddToCartButton product={product} />
+
+          <dl className="mt-12 divide-y divide-white/10 border-y border-white/10">
+            {specs.map((spec) => (
+              <div
+                key={spec.label}
+                className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4"
+              >
+                <dt className="text-xs uppercase tracking-widest text-muted">
+                  {spec.label}
+                </dt>
+                <dd className="text-sm text-foreground sm:col-span-2">
+                  {spec.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
+
+      {relatedProducts.length > 0 && (
+        <section className="mt-24 border-t border-white/10 pt-16">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-widest text-muted">
+                Kurasi Serupa
+              </p>
+              <h2 className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">
+                Mungkin Kamu Suka
+              </h2>
+            </div>
+            <Link
+              href="/katalog"
+              className="text-sm text-muted underline transition-colors hover:text-foreground"
+            >
+              Lihat Semua
+            </Link>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedProducts.map((related) => (
+              <ProductCard key={related.id} product={related} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

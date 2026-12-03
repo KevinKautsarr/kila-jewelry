@@ -26,6 +26,11 @@ export default async function EditProductPage({
           description: product.description,
           category: product.category,
           image: product.image,
+          images: (product.images ?? []).join(", "),
+          material: product.material ?? "",
+          dimensions: product.dimensions ?? "",
+          weight: product.weight ?? "",
+          stock: String(product.stock),
         }}
       />
     </div>

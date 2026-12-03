@@ -65,7 +65,13 @@ export default async function KatalogPage({
     where: {
       ...(activeCategory ? { category: activeCategory } : {}),
       ...(activeQuery
-        ? { name: { contains: activeQuery, mode: "insensitive" } }
+        ? {
+            OR: [
+              { name: { contains: activeQuery, mode: "insensitive" } },
+              { description: { contains: activeQuery, mode: "insensitive" } },
+              { material: { contains: activeQuery, mode: "insensitive" } },
+            ],
+          }
         : {}),
     },
     orderBy: sortToOrderBy(activeSort),

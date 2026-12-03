@@ -28,7 +28,6 @@ export default function RegionSelect({
 
   useEffect(() => {
     let cancelled = false;
-    setProvincesStatus("loading");
     fetchProvinces()
       .then((data) => {
         if (cancelled) return;
@@ -45,23 +44,23 @@ export default function RegionSelect({
     };
   }, []);
 
-  useEffect(() => {
-    if (!provinsi || manualMode) {
-      setRegencies([]);
-      setRegenciesStatus("idle");
-      return;
-    }
+  const selectedProvince =
+    provinsi && !manualMode
+      ? provinces.find((province) => province.name === provinsi)
+      : undefined;
 
-    const selected = provinces.find((province) => province.name === provinsi);
-    if (!selected) {
-      setRegencies([]);
-      setRegenciesStatus("idle");
-      return;
-    }
+  const visibleRegencies = selectedProvince ? regencies : [];
+  const effectiveRegenciesStatus = selectedProvince ? regenciesStatus : "idle";
+
+  useEffect(() => {
+    if (!selectedProvince) return;
 
     let cancelled = false;
-    setRegenciesStatus("loading");
-    fetchRegencies(selected.id)
+    Promise.resolve().then(() => {
+      if (!cancelled) setRegenciesStatus("loading");
+    });
+
+    fetchRegencies(selectedProvince.id)
       .then((data) => {
         if (cancelled) return;
         setRegencies(data);
@@ -74,8 +73,7 @@ export default function RegionSelect({
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [provinsi, provinces, manualMode]);
+  }, [selectedProvince]);
 
   const handleProvinsiSelect = (value: string) => {
     onProvinsiChange(value);
@@ -168,19 +166,19 @@ export default function RegionSelect({
           required
           value={kota}
           onChange={(event) => onKotaChange(event.target.value)}
-          disabled={!provinsi || regenciesStatus === "loading"}
+          disabled={!provinsi || effectiveRegenciesStatus === "loading"}
           className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40 disabled:opacity-50"
         >
           <option value="" className="bg-background">
-            {regenciesStatus === "loading" ? "Memuat kota..." : "Pilih kota/kabupaten"}
+            {effectiveRegenciesStatus === "loading" ? "Memuat kota..." : "Pilih kota/kabupaten"}
           </option>
-          {regencies.map((regency) => (
+          {visibleRegencies.map((regency) => (
             <option key={regency.id} value={regency.name} className="bg-background">
               {regency.name}
             </option>
           ))}
         </select>
-        {regenciesStatus === "error" && (
+        {effectiveRegenciesStatus === "error" && (
           <p className="mt-2 text-xs text-muted">
             Gagal memuat daftar kota.{" "}
             <button

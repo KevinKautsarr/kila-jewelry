@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import OrderStatusSelect from "@/src/components/admin/OrderStatusSelect";
+import OrderTrackingForm from "@/src/components/admin/OrderTrackingForm";
 
 export default async function AdminOrderDetailPage({
   params,
@@ -89,6 +90,21 @@ export default async function AdminOrderDetailPage({
             </>
           )}
         </div>
+      </div>
+
+      <div className="mt-10 border border-white/10 p-6">
+        <h2 className="text-xs uppercase tracking-widest text-muted">
+          Pengiriman &amp; Resi
+        </h2>
+        <p className="mt-1 text-xs text-muted/80">
+          Menyimpan nomor resi otomatis mengubah status Menunggu Pembayaran /
+          Dibayar menjadi Dikirim.
+        </p>
+        <OrderTrackingForm
+          orderId={order.id}
+          initialCourier={order.courier}
+          initialTrackingNumber={order.trackingNumber}
+        />
       </div>
 
       <h2 className="mt-10 text-xs uppercase tracking-widest text-muted">

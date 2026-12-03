@@ -12,6 +12,21 @@ export interface ProductInput {
   description: string;
   category: string;
   image: string;
+  images?: string[];
+  material?: string | null;
+  dimensions?: string | null;
+  weight?: string | null;
+  stock?: number;
+}
+
+function normalizeOptionalText(value?: string | null): string | null {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : null;
+}
+
+function normalizeImages(images?: string[]): string[] {
+  if (!images) return [];
+  return Array.from(new Set(images.map((item) => item.trim()).filter(Boolean)));
 }
 
 export type ProductActionResult =
@@ -29,6 +44,12 @@ function validateProductInput(
   if (!input.name.trim()) return "Nama produk wajib diisi.";
   if (!Number.isFinite(input.price) || input.price <= 0) {
     return "Harga harus lebih besar dari 0.";
+  }
+  if (
+    input.stock !== undefined &&
+    (!Number.isFinite(input.stock) || input.stock < 0)
+  ) {
+    return "Stok tidak boleh kurang dari 0.";
   }
   if (!input.description.trim()) return "Deskripsi wajib diisi.";
   if (!isCategoryValue(input.category)) return "Kategori tidak valid.";
@@ -59,6 +80,11 @@ export async function createProduct(
         description: input.description.trim(),
         category: input.category,
         image: input.image.trim(),
+        images: normalizeImages(input.images),
+        material: normalizeOptionalText(input.material),
+        dimensions: normalizeOptionalText(input.dimensions),
+        weight: normalizeOptionalText(input.weight),
+        stock: Math.max(0, Math.round(input.stock ?? 10)),
       },
     });
   } catch {
@@ -89,6 +115,11 @@ export async function updateProduct(
         description: input.description.trim(),
         category: input.category,
         image: input.image.trim(),
+        images: normalizeImages(input.images),
+        material: normalizeOptionalText(input.material),
+        dimensions: normalizeOptionalText(input.dimensions),
+        weight: normalizeOptionalText(input.weight),
+        stock: Math.max(0, Math.round(input.stock ?? 10)),
       },
     });
   } catch {

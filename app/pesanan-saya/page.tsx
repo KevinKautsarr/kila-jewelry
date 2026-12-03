@@ -70,9 +70,19 @@ export default async function MyOrdersPage() {
               </div>
 
               <div className="mt-4 flex items-end justify-between border-t border-white/10 pt-4">
-                <p className="text-sm text-muted">
-                  {order.items.length} produk
-                </p>
+                <div>
+                  <p className="text-sm text-muted">
+                    {order.items.length} produk
+                  </p>
+                  {order.trackingNumber && (
+                    <p className="mt-1 text-xs text-muted">
+                      Resi {order.courier ?? "Kurir"}:{" "}
+                      <span className="font-mono text-foreground">
+                        {order.trackingNumber}
+                      </span>
+                    </p>
+                  )}
+                </div>
                 <p className="text-foreground">{formatRupiah(order.total)}</p>
               </div>
 

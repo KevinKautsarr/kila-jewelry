@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import { auth } from "@/src/lib/session";
+import { statusLabels } from "@/src/lib/orderStatus";
 
 export default async function OrderConfirmationPage({
   params,
@@ -48,6 +49,24 @@ export default async function OrderConfirmationPage({
           <span className="text-muted">Nomor Pesanan</span>
           <span className="font-serif text-foreground">{order.id}</span>
         </div>
+
+        <div className="mt-3 flex items-center justify-between text-sm">
+          <span className="text-muted">Status</span>
+          <span className="text-foreground">
+            {statusLabels[order.status] ?? order.status}
+          </span>
+        </div>
+
+        {order.trackingNumber && (
+          <div className="mt-3 flex items-center justify-between text-sm">
+            <span className="text-muted">
+              Resi ({order.courier ?? "Kurir"})
+            </span>
+            <span className="font-mono text-xs text-foreground">
+              {order.trackingNumber}
+            </span>
+          </div>
+        )}
 
         <ul className="mt-6 space-y-4 border-t border-white/10 pt-6">
           {order.items.map((item) => (

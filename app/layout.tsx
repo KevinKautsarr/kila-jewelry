@@ -4,6 +4,7 @@ import { SessionProvider } from "next-auth/react";
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import { CartProvider } from "@/src/context/CartContext";
+import CartDrawer from "@/src/components/CartDrawer";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -66,6 +67,7 @@ export default function RootLayout({
             <Navbar />
             <main className="flex flex-1 flex-col">{children}</main>
             <Footer />
+            <CartDrawer />
           </CartProvider>
         </SessionProvider>
       </body>

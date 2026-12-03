@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Upload, X } from "lucide-react";
 import { categories } from "@/src/lib/categories";
 import { createProduct, updateProduct } from "@/src/lib/actions/manageProduct";
 
@@ -12,6 +14,11 @@ interface ProductFormValues {
   description: string;
   category: string;
   image: string;
+  images: string;
+  material: string;
+  dimensions: string;
+  weight: string;
+  stock: string;
 }
 
 export default function ProductForm({
@@ -30,13 +37,90 @@ export default function ProductForm({
       description: "",
       category: categories[0].value,
       image: "",
+      images: "",
+      material: "",
+      dimensions: "",
+      weight: "",
+      stock: "10",
     }
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (field: keyof ProductFormValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
+  };
+
+  const uploadFile = async (file: File): Promise<string | null> => {
+    const formData = new FormData();
+    formData.append("file", file);
+    const response = await fetch("/api/admin/upload", {
+      method: "POST",
+      body: formData,
+    });
+    const data = (await response.json()) as { url?: string; error?: string };
+    if (!response.ok || !data.url) {
+      throw new Error(data.error || "Gagal mengunggah gambar.");
+    }
+    return data.url;
+  };
+
+  const handleMainImageUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setError(null);
+    setIsUploading(true);
+    try {
+      const url = await uploadFile(file);
+      if (url) {
+        handleChange("image", url);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah gambar.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleGalleryUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (files.length === 0) return;
+
+    setError(null);
+    setIsUploading(true);
+    try {
+      const uploadedUrls: string[] = [];
+      for (const file of files) {
+        const url = await uploadFile(file);
+        if (url) uploadedUrls.push(url);
+      }
+      if (uploadedUrls.length > 0) {
+        const existing = values.images
+          .split(/[\n,]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const merged = Array.from(new Set([...existing, ...uploadedUrls]));
+        handleChange("images", merged.join(", "));
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengunggah gambar.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const galleryList = values.images
+    .split(/[\n,]/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  const removeGalleryImage = (urlToRemove: string) => {
+    const next = galleryList.filter((url) => url !== urlToRemove);
+    handleChange("images", next.join(", "));
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -50,6 +134,14 @@ export default function ProductForm({
       description: values.description,
       category: values.category,
       image: values.image,
+      images: values.images
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean),
+      material: values.material,
+      dimensions: values.dimensions,
+      weight: values.weight,
+      stock: Number(values.stock),
     };
 
     const result =
@@ -160,12 +252,26 @@ export default function ProductForm({
       </div>
 
       <div>
-        <label
-          htmlFor="image"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Path Gambar
-        </label>
+        <div className="flex items-center justify-between gap-4">
+          <label
+            htmlFor="image"
+            className="text-xs uppercase tracking-widest text-muted"
+          >
+            Gambar Utama
+          </label>
+          <label className="inline-flex cursor-pointer items-center gap-1.5 border border-white/20 px-3 py-1.5 text-xs text-foreground transition-colors hover:border-white/40">
+            <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>{isUploading ? "Mengunggah..." : "Upload File"}</span>
+            <input
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/avif"
+              onChange={handleMainImageUpload}
+              disabled={isUploading}
+              className="sr-only"
+            />
+          </label>
+        </div>
+
         <input
           id="image"
           type="text"
@@ -175,6 +281,148 @@ export default function ProductForm({
           onChange={(event) => handleChange("image", event.target.value)}
           className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
         />
+
+        {values.image.trim() && (
+          <div className="relative mt-3 h-24 w-24 overflow-hidden border border-white/15">
+            <Image
+              src={values.image.trim()}
+              alt="Pratinjau gambar utama"
+              fill
+              sizes="96px"
+              className="object-cover"
+            />
+          </div>
+        )}
+      </div>
+
+      <div>
+        <div className="flex items-center justify-between gap-4">
+          <label
+            htmlFor="images"
+            className="text-xs uppercase tracking-widest text-muted"
+          >
+            Galeri Gambar Tambahan (opsional)
+          </label>
+          <label className="inline-flex cursor-pointer items-center gap-1.5 border border-white/20 px-3 py-1.5 text-xs text-foreground transition-colors hover:border-white/40">
+            <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <span>{isUploading ? "Mengunggah..." : "Tambah Foto"}</span>
+            <input
+              type="file"
+              multiple
+              accept="image/png,image/jpeg,image/webp,image/avif"
+              onChange={handleGalleryUpload}
+              disabled={isUploading}
+              className="sr-only"
+            />
+          </label>
+        </div>
+
+        <textarea
+          id="images"
+          rows={2}
+          placeholder="/products/kalung-2.png, /products/kalung-3.png"
+          value={values.images}
+          onChange={(event) => handleChange("images", event.target.value)}
+          className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+        />
+
+        {galleryList.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-3">
+            {galleryList.map((url) => (
+              <div
+                key={url}
+                className="relative h-16 w-16 overflow-hidden border border-white/15"
+              >
+                <Image
+                  src={url}
+                  alt="Foto galeri"
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeGalleryImage(url)}
+                  aria-label="Hapus foto galeri"
+                  className="absolute right-0.5 top-0.5 bg-black/75 p-0.5 text-foreground hover:bg-black"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <label
+          htmlFor="material"
+          className="text-xs uppercase tracking-widest text-muted"
+        >
+          Material (opsional)
+        </label>
+        <input
+          id="material"
+          type="text"
+          placeholder="Sterling Silver 925, bebas nikel"
+          value={values.material}
+          onChange={(event) => handleChange("material", event.target.value)}
+          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="dimensions"
+            className="text-xs uppercase tracking-widest text-muted"
+          >
+            Dimensi / Ukuran (opsional)
+          </label>
+          <input
+            id="dimensions"
+            type="text"
+            placeholder="Panjang rantai 42 cm + 5 cm"
+            value={values.dimensions}
+            onChange={(event) => handleChange("dimensions", event.target.value)}
+            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="weight"
+            className="text-xs uppercase tracking-widest text-muted"
+          >
+            Berat (opsional)
+          </label>
+          <input
+            id="weight"
+            type="text"
+            placeholder="4.2 gram"
+            value={values.weight}
+            onChange={(event) => handleChange("weight", event.target.value)}
+            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="stock"
+            className="text-xs uppercase tracking-widest text-muted"
+          >
+            Stok
+          </label>
+          <input
+            id="stock"
+            type="number"
+            required
+            min={0}
+            value={values.stock}
+            onChange={(event) => handleChange("stock", event.target.value)}
+            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          />
+        </div>
       </div>
 
       <div>

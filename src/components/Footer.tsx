@@ -13,6 +13,7 @@ const footerColumns = [
   {
     title: "Bantuan",
     links: [
+      { label: "Lacak Pesanan", href: "/lacak-pesanan" },
       { label: "FAQ", href: "/faq" },
       { label: "Pengiriman", href: "/pengiriman" },
       { label: "Pengembalian", href: "/pengembalian" },

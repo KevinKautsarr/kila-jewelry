@@ -53,14 +53,28 @@ export async function createOrder(
   }
 
   const orderItemsData = items.map((item) => {
-    const product = productById.get(item.productId);
+    const product = productById.get(item.productId)!;
     return {
       productId: item.productId,
-      productName: product!.name,
-      price: product!.price,
+      productName: product.name,
+      price: product.price,
       quantity: item.quantity,
+      availableStock: product.stock,
     };
   });
+
+  const outOfStockItem = orderItemsData.find(
+    (item) => item.availableStock < item.quantity
+  );
+  if (outOfStockItem) {
+    return {
+      success: false,
+      error:
+        outOfStockItem.availableStock <= 0
+          ? `Stok ${outOfStockItem.productName} sedang habis.`
+          : `Stok ${outOfStockItem.productName} tersisa ${outOfStockItem.availableStock}.`,
+    };
+  }
 
   const total = orderItemsData.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -72,6 +86,22 @@ export async function createOrder(
 
   try {
     const order = await prisma.$transaction(async (tx) => {
+      for (const item of orderItemsData) {
+        const updated = await tx.product.updateMany({
+          where: {
+            id: item.productId,
+            stock: { gte: item.quantity },
+          },
+          data: {
+            stock: { decrement: item.quantity },
+          },
+        });
+
+        if (updated.count === 0) {
+          throw new Error(`OUT_OF_STOCK:${item.productName}`);
+        }
+      }
+
       return tx.order.create({
         data: {
           nama,
@@ -85,14 +115,28 @@ export async function createOrder(
           total,
           userId,
           items: {
-            create: orderItemsData,
+            create: orderItemsData.map(
+              ({ productId, productName, price, quantity }) => ({
+                productId,
+                productName,
+                price,
+                quantity,
+              })
+            ),
           },
         },
       });
     });
 
     return { success: true, orderId: order.id };
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.message.startsWith("OUT_OF_STOCK:")) {
+      const name = err.message.replace("OUT_OF_STOCK:", "");
+      return {
+        success: false,
+        error: `Stok ${name} tidak mencukupi. Silakan perbarui keranjang.`,
+      };
+    }
     return {
       success: false,
       error: "Gagal menyimpan pesanan. Silakan coba lagi.",

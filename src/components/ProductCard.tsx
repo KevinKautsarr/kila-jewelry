@@ -28,10 +28,19 @@ export default function ProductCard({
             alt={product.name}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover"
+            className={`object-cover ${product.stock <= 0 ? "opacity-50" : ""}`}
             priority={priority}
           />
         </motion.div>
+        {product.stock <= 0 ? (
+          <span className="absolute left-3 top-3 border border-white/20 bg-black/80 px-2.5 py-1 text-[10px] uppercase tracking-widest text-muted">
+            Habis
+          </span>
+        ) : product.stock <= 3 ? (
+          <span className="absolute left-3 top-3 border border-white/20 bg-black/80 px-2.5 py-1 text-[10px] uppercase tracking-widest text-foreground">
+            Tersisa {product.stock}
+          </span>
+        ) : null}
       </div>
 
       <div className="mt-4 space-y-1">
