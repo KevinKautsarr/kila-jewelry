@@ -31,7 +31,7 @@ const footerColumns = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10">
+    <footer className="border-t border-white/10 bg-surface/50">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
         <div className="flex flex-col gap-12 sm:flex-row sm:justify-between">
           <div className="max-w-xs">
@@ -55,7 +55,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-sm text-muted transition-colors hover:text-foreground"
+                        className="text-sm text-muted transition-colors hover:text-accent"
                       >
                         {link.label}
                       </Link>

@@ -21,10 +21,10 @@ export default function WishlistButton({
         type="button"
         onClick={() => toggleWishlist(productId)}
         aria-pressed={active}
-        className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-white/40"
+        className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
       >
         <Heart
-          className={`h-4 w-4 ${active ? "fill-foreground text-foreground" : ""}`}
+          className={`h-4 w-4 ${active ? "fill-accent text-accent" : ""}`}
           strokeWidth={1.5}
         />
         {active ? "Tersimpan di Wishlist" : "Simpan ke Wishlist"}
@@ -46,10 +46,10 @@ export default function WishlistButton({
           : `Simpan ${productName} ke wishlist`
       }
       aria-pressed={active}
-      className="flex h-8 w-8 items-center justify-center border border-white/15 bg-black/70 text-foreground backdrop-blur-sm transition-colors hover:border-white/40"
+      className="flex h-8 w-8 items-center justify-center border border-white/15 bg-surface/85 text-foreground backdrop-blur-sm transition-colors hover:border-accent/60"
     >
       <Heart
-        className={`h-3.5 w-3.5 ${active ? "fill-foreground text-foreground" : ""}`}
+        className={`h-3.5 w-3.5 ${active ? "fill-accent text-accent" : ""}`}
         strokeWidth={1.5}
       />
     </button>

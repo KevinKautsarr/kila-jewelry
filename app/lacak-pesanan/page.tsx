@@ -33,7 +33,7 @@ export default async function TrackOrderPage({
 
   return (
     <div className="mx-auto w-full max-w-2xl px-6 py-24 sm:px-10">
-      <p className="text-xs uppercase tracking-widest text-muted">
+      <p className="text-xs uppercase tracking-widest text-accent">
         Layanan Pelanggan
       </p>
       <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">
@@ -47,7 +47,7 @@ export default async function TrackOrderPage({
       <form
         action="/lacak-pesanan"
         method="get"
-        className="mt-10 space-y-5 border border-white/10 p-6 sm:p-8"
+        className="mt-10 space-y-5 border border-white/10 bg-surface p-6 sm:p-8"
       >
         <div>
           <label

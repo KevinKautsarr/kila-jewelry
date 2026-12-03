@@ -42,7 +42,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         scrolled || mobileMenuOpen
-          ? "border-b border-white/10 bg-black/80 backdrop-blur-md"
+          ? "border-b border-white/10 bg-background/85 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -72,7 +72,7 @@ export default function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="transition-colors hover:text-foreground"
+                className="transition-colors hover:text-accent"
               >
                 {link.label}
               </Link>
@@ -88,7 +88,7 @@ export default function Navbar() {
           >
             <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
             {totalWishlist > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background">
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
                 {totalWishlist}
               </span>
             )}
@@ -109,7 +109,7 @@ export default function Navbar() {
               strokeWidth={1.5}
             />
             {totalItems > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background">
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-medium text-background">
                 {totalItems}
               </span>
             )}
@@ -126,7 +126,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/10 bg-background/95 backdrop-blur-md sm:hidden"
+            className="overflow-hidden border-t border-white/10 bg-surface/95 backdrop-blur-md sm:hidden"
           >
             <ul className="flex flex-col divide-y divide-white/10 px-6 py-2">
               {navLinks.map((link) => (
@@ -134,7 +134,7 @@ export default function Navbar() {
                   <Link
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block py-4 text-sm tracking-wide text-muted transition-colors hover:text-foreground"
+                    className="block py-4 text-sm tracking-wide text-muted transition-colors hover:text-accent"
                   >
                     {link.label}
                   </Link>

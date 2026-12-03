@@ -41,8 +41,8 @@ export default function AddToCartButton({ product }: { product: Product }) {
                   aria-pressed={active}
                   className={`border px-4 py-2 text-xs tracking-wide transition-colors ${
                     active
-                      ? "border-foreground bg-foreground text-background"
-                      : "border-white/20 text-muted hover:border-white/40 hover:text-foreground"
+                      ? "border-accent bg-accent font-medium text-background"
+                      : "border-white/20 text-muted hover:border-accent/60 hover:text-foreground"
                   }`}
                 >
                   {variant}
@@ -59,7 +59,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
           onClick={handleClick}
           disabled={outOfStock}
           aria-live="polite"
-          className="inline-flex w-fit items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:border-white/15 disabled:text-muted disabled:hover:bg-transparent"
+          className="inline-flex w-fit items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-white/15 disabled:bg-transparent disabled:text-muted"
         >
           {outOfStock
             ? "Stok Habis"

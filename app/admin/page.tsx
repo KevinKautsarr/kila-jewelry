@@ -69,7 +69,7 @@ export default async function AdminDashboardPage() {
         <div className="flex gap-3">
           <Link
             href="/admin/produk/baru"
-            className="border border-white/30 px-5 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
+            className="border border-accent bg-accent px-5 py-2 text-xs font-medium uppercase tracking-widest text-background transition-colors hover:border-accent-hover hover:bg-accent-hover"
           >
             + Produk Baru
           </Link>
@@ -78,11 +78,11 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="border border-white/10 p-5">
+          <div key={stat.label} className="border border-white/10 bg-surface p-5">
             <p className="text-xs uppercase tracking-widest text-muted">
               {stat.label}
             </p>
-            <p className="mt-3 font-serif text-2xl text-foreground">
+            <p className="mt-3 font-serif text-2xl text-accent">
               {stat.value}
             </p>
             <p className="mt-1 text-xs text-muted/80">{stat.hint}</p>

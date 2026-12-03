@@ -38,7 +38,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="mt-10 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
+            className="mt-10 inline-flex items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
           >
             Lihat Koleksi
           </motion.a>
@@ -48,7 +48,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-          className="relative hidden aspect-square lg:block"
+          className="relative hidden aspect-square border border-white/10 bg-surface lg:block"
         >
           <Image
             src="/products/cincin-1.png"

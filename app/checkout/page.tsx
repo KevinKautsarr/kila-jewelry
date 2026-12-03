@@ -283,8 +283,8 @@ export default function CheckoutPage() {
                     key={option.id}
                     className={`flex cursor-pointer items-start justify-between gap-4 border p-4 transition-colors ${
                       selected
-                        ? "border-foreground bg-white/[0.03]"
-                        : "border-white/15 hover:border-white/30"
+                        ? "border-accent bg-surface"
+                        : "border-white/15 hover:border-accent/50"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -294,7 +294,7 @@ export default function CheckoutPage() {
                         value={option.id}
                         checked={selected}
                         onChange={() => setShippingMethod(option.id)}
-                        className="mt-1 accent-foreground"
+                        className="mt-1 accent-accent"
                       />
                       <div>
                         <p className="text-sm text-foreground">{option.label}</p>
@@ -331,13 +331,13 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isSubmitting ? "Memproses..." : "Buat Pesanan"}
           </button>
         </form>
 
-        <div className="h-fit border border-white/10 p-8">
+        <div className="h-fit border border-white/10 bg-surface p-8">
           <h2 className="font-serif text-xl text-foreground">
             Ringkasan Pesanan
           </h2>

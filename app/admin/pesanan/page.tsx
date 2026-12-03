@@ -107,8 +107,8 @@ export default async function AdminOrdersPage({
           href={buildFilterHref("")}
           className={`border px-3.5 py-1.5 text-xs transition-colors ${
             activeStatus === ""
-              ? "border-foreground bg-foreground text-background"
-              : "border-white/15 text-muted hover:text-foreground"
+              ? "border-accent bg-accent font-medium text-background"
+              : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
           }`}
         >
           Semua
@@ -121,8 +121,8 @@ export default async function AdminOrdersPage({
               href={buildFilterHref(option.value)}
               className={`border px-3.5 py-1.5 text-xs transition-colors ${
                 isActive
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-white/15 text-muted hover:text-foreground"
+                  ? "border-accent bg-accent font-medium text-background"
+                  : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
               }`}
             >
               {option.label}

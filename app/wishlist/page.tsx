@@ -16,7 +16,7 @@ export default async function WishlistPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:px-10">
-      <p className="text-xs uppercase tracking-widest text-muted">
+      <p className="text-xs uppercase tracking-widest text-accent">
         Kurasi Pribadi
       </p>
       <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">

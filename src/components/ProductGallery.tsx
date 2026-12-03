@@ -47,7 +47,7 @@ export default function ProductGallery({
 
   return (
     <div>
-      <div className="group relative aspect-square overflow-hidden border border-white/10 bg-black/40">
+      <div className="group relative aspect-square overflow-hidden border border-white/10 bg-surface">
         <button
           type="button"
           onClick={() => setIsZoomed(true)}
@@ -80,9 +80,9 @@ export default function ProductGallery({
                 onClick={() => setActiveIndex(index)}
                 aria-label={`Lihat foto ${index + 1} ${productName}`}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative aspect-square overflow-hidden border transition-colors ${
+                className={`relative aspect-square overflow-hidden border bg-surface transition-colors ${
                   isActive
-                    ? "border-foreground"
+                    ? "border-accent"
                     : "border-white/15 opacity-60 hover:opacity-100"
                 }`}
               >

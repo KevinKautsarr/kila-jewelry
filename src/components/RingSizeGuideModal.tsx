@@ -33,7 +33,7 @@ export default function RingSizeGuideModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-muted underline underline-offset-4 transition-colors hover:text-foreground"
+        className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent underline underline-offset-4 transition-colors hover:text-accent-hover"
       >
         <Ruler className="h-3.5 w-3.5" strokeWidth={1.5} />
         Panduan Ukuran Cincin
@@ -49,11 +49,11 @@ export default function RingSizeGuideModal() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md border border-white/15 bg-background p-6 sm:p-8"
+            className="w-full max-w-md border border-white/15 bg-surface p-6 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-widest text-muted">
+                <p className="text-xs uppercase tracking-widest text-accent">
                   Size Guide
                 </p>
                 <h2 className="mt-1 font-serif text-2xl text-foreground">

@@ -133,7 +133,7 @@ export default async function ProductPage({
         <ProductGallery images={galleryImages} productName={product.name} />
 
         <div className="flex flex-col justify-center">
-          <p className="text-xs uppercase tracking-widest text-muted">
+          <p className="text-xs uppercase tracking-widest text-accent">
             {product.category}
           </p>
           <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
@@ -177,7 +177,7 @@ export default async function ProductPage({
         <section className="mt-24 border-t border-white/10 pt-16">
           <div className="flex items-end justify-between">
             <div>
-              <p className="text-xs uppercase tracking-widest text-muted">
+              <p className="text-xs uppercase tracking-widest text-accent">
                 Kurasi Serupa
               </p>
               <h2 className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">

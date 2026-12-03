@@ -108,7 +108,7 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <div className="h-fit border border-white/10 p-8">
+        <div className="h-fit border border-white/10 bg-surface p-8">
           <h2 className="font-serif text-xl text-foreground">Ringkasan</h2>
           <div className="mt-6 flex items-center justify-between text-sm">
             <span className="text-muted">Total</span>
@@ -117,7 +117,7 @@ export default function CartPage() {
 
           <Link
             href="/checkout"
-            className="mt-8 block w-full border border-white/30 px-8 py-3 text-center text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
+            className="mt-8 block w-full border border-accent bg-accent px-8 py-3 text-center text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
           >
             Checkout
           </Link>

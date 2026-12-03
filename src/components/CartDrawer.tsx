@@ -61,7 +61,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-background text-foreground"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-surface text-foreground"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
               <div className="flex items-center gap-3">
@@ -98,7 +98,7 @@ export default function CartDrawer() {
                 <Link
                   href="/katalog"
                   onClick={closeDrawer}
-                  className="mt-8 inline-flex items-center border border-white/30 px-7 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
+                  className="mt-8 inline-flex items-center border border-accent bg-accent px-7 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
                 >
                   Jelajahi Katalog
                 </Link>
@@ -203,14 +203,14 @@ export default function CartDrawer() {
                     <Link
                       href="/checkout"
                       onClick={closeDrawer}
-                      className="flex w-full items-center justify-center border border-white/30 bg-foreground px-6 py-3 text-sm tracking-wide text-background transition-opacity hover:opacity-90"
+                      className="flex w-full items-center justify-center border border-accent bg-accent px-6 py-3 text-sm font-medium tracking-wide text-background transition-colors hover:border-accent-hover hover:bg-accent-hover"
                     >
                       Lanjut ke Checkout
                     </Link>
                     <Link
                       href="/keranjang"
                       onClick={closeDrawer}
-                      className="flex w-full items-center justify-center border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-white/40"
+                      className="flex w-full items-center justify-center border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
                     >
                       Lihat Keranjang
                     </Link>

@@ -26,10 +26,10 @@ export default function CategoryFilter({
     <div className="mt-10 flex flex-wrap gap-3">
       <Link
         href={buildHref()}
-        className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors hover:border-white/60 hover:text-foreground ${
+        className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
           !activeCategory
-            ? "border-white/60 text-foreground"
-            : "border-white/15 text-muted"
+            ? "border-accent bg-accent font-medium text-background"
+            : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
         }`}
       >
         Semua
@@ -38,10 +38,10 @@ export default function CategoryFilter({
         <Link
           key={category.value}
           href={buildHref(category.value)}
-          className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors hover:border-white/60 hover:text-foreground ${
+          className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
             activeCategory === category.value
-              ? "border-white/60 text-foreground"
-              : "border-white/15 text-muted"
+              ? "border-accent bg-accent font-medium text-background"
+              : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
           }`}
         >
           {category.label}
