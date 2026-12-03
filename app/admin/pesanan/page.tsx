@@ -60,30 +60,46 @@ export default async function AdminOrdersPage({
     return qs ? `/admin/pesanan?${qs}` : "/admin/pesanan";
   };
 
+  const exportParams = new URLSearchParams();
+  if (activeStatus) exportParams.set("status", activeStatus);
+  if (query) exportParams.set("q", query);
+  const exportHref = exportParams.toString()
+    ? `/api/admin/orders/export?${exportParams.toString()}`
+    : "/api/admin/orders/export";
+
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="font-serif text-2xl text-foreground">Pesanan</h1>
 
-        <form action="/admin/pesanan" method="get" className="flex gap-2">
-          {activeStatus && (
-            <input type="hidden" name="status" value={activeStatus} />
-          )}
-          <input
-            type="search"
-            name="q"
-            defaultValue={query}
-            placeholder="Cari nama, email, ID, resi..."
-            aria-label="Cari pesanan"
-            className="w-56 border border-white/15 bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-white/40 sm:w-64"
-          />
-          <button
-            type="submit"
+        <div className="flex flex-wrap items-center gap-3">
+          <form action="/admin/pesanan" method="get" className="flex gap-2">
+            {activeStatus && (
+              <input type="hidden" name="status" value={activeStatus} />
+            )}
+            <input
+              type="search"
+              name="q"
+              defaultValue={query}
+              placeholder="Cari nama, email, ID, resi..."
+              aria-label="Cari pesanan"
+              className="w-56 border border-white/15 bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-white/40 sm:w-64"
+            />
+            <button
+              type="submit"
+              className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
+            >
+              Cari
+            </button>
+          </form>
+
+          <a
+            href={exportHref}
             className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
           >
-            Cari
-          </button>
-        </form>
+            Unduh CSV
+          </a>
+        </div>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">

@@ -11,6 +11,7 @@ const adminNavLinks = [
   { href: "/admin", label: "Ringkasan" },
   { href: "/admin/produk", label: "Produk" },
   { href: "/admin/pesanan", label: "Pesanan" },
+  { href: "/admin/promo", label: "Promo" },
   { href: "/admin/pesan", label: "Pesan" },
 ];
 

@@ -7,6 +7,8 @@ import AddToCartButton from "@/src/components/AddToCartButton";
 import ProductGallery from "@/src/components/ProductGallery";
 import ProductCard from "@/src/components/ProductCard";
 import RingSizeGuideModal from "@/src/components/RingSizeGuideModal";
+import RecentlyViewedTracker from "@/src/components/RecentlyViewedTracker";
+import RecentlyViewedSection from "@/src/components/RecentlyViewedSection";
 
 export async function generateStaticParams() {
   const products = await prisma.product.findMany({ select: { id: true } });
@@ -54,22 +56,27 @@ export default async function ProductPage({
     notFound();
   }
 
-  const sameCategory = await prisma.product.findMany({
-    where: { category: product.category, NOT: { id: product.id } },
-    take: 3,
-    orderBy: { createdAt: "desc" },
-  });
+  const [sameCategory, allProducts] = await Promise.all([
+    prisma.product.findMany({
+      where: { category: product.category, NOT: { id: product.id } },
+      take: 3,
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
   const remainingNeeded = 3 - sameCategory.length;
   const fallbackProducts =
     remainingNeeded > 0
-      ? await prisma.product.findMany({
-          where: {
-            id: { notIn: [product.id, ...sameCategory.map((p) => p.id)] },
-          },
-          take: remainingNeeded,
-          orderBy: { createdAt: "desc" },
-        })
+      ? allProducts
+          .filter(
+            (p) =>
+              p.id !== product.id &&
+              !sameCategory.some((existing) => existing.id === p.id)
+          )
+          .slice(0, remainingNeeded)
       : [];
 
   const relatedProducts = [...sameCategory, ...fallbackProducts];
@@ -107,6 +114,7 @@ export default async function ProductPage({
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10">
+      <RecentlyViewedTracker productId={product.id} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -191,6 +199,7 @@ export default async function ProductPage({
           </div>
         </section>
       )}
+      <RecentlyViewedSection products={allProducts} excludeId={product.id} />
     </div>
   );
 }

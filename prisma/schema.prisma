@@ -34,6 +34,11 @@ model User {
   name         String
   passwordHash String
   role         String   @default("user")
+  telepon      String?
+  alamat       String?
+  provinsi     String?
+  kota         String?
+  kodePos      String?
   createdAt    DateTime @default(now())
   orders       Order[]
 }

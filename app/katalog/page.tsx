@@ -9,6 +9,7 @@ import CategoryFilter from "@/src/components/CategoryFilter";
 import SearchBar from "@/src/components/SearchBar";
 import SortSelect from "@/src/components/SortSelect";
 import Pagination from "@/src/components/Pagination";
+import RecentlyViewedSection from "@/src/components/RecentlyViewedSection";
 
 const PAGE_SIZE = 8;
 
@@ -88,13 +89,16 @@ export default async function KatalogPage({
       : {}),
   };
 
-  const [totalCount, products] = await Promise.all([
+  const [totalCount, products, allProducts] = await Promise.all([
     prisma.product.count({ where }),
     prisma.product.findMany({
       where,
       orderBy: sortToOrderBy(activeSort),
       skip: (currentPage - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
+    }),
+    prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
     }),
   ]);
 
@@ -159,6 +163,7 @@ export default async function KatalogPage({
           />
         </>
       )}
+      <RecentlyViewedSection products={allProducts} />
     </div>
   );
 }

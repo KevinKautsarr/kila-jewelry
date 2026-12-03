@@ -52,6 +52,13 @@ export default function AuthMenu() {
             {session.user.name}
           </p>
           <Link
+            href="/akun"
+            onClick={() => setOpen(false)}
+            className="block border-t border-white/10 px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5"
+          >
+            Akun Saya
+          </Link>
+          <Link
             href="/pesanan-saya"
             onClick={() => setOpen(false)}
             className="block border-t border-white/10 px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5"
@@ -60,7 +67,7 @@ export default function AuthMenu() {
           </Link>
           {session.user.role === "admin" && (
             <Link
-              href="/admin/produk"
+              href="/admin"
               onClick={() => setOpen(false)}
               className="block border-t border-white/10 px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5"
             >

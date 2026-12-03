@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
@@ -40,6 +40,40 @@ export default function CheckoutPage() {
   const [isCheckingPromo, setIsCheckingPromo] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!session?.user) return;
+    let active = true;
+    fetch("/api/account/profile")
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            profile?: {
+              telepon?: string | null;
+              alamat?: string | null;
+              provinsi?: string | null;
+              kota?: string | null;
+              kodePos?: string | null;
+            } | null;
+          } | null
+        ) => {
+          if (!active || !data?.profile) return;
+          const p = data.profile;
+          if (p.telepon) setTelepon((cur) => cur || p.telepon || "");
+          if (p.alamat) setAlamat((cur) => cur || p.alamat || "");
+          if (p.provinsi) setProvinsi((cur) => cur || p.provinsi || "");
+          if (p.kota) setKota((cur) => cur || p.kota || "");
+          if (p.kodePos) setKodePos((cur) => cur || p.kodePos || "");
+        }
+      )
+      .catch(() => {
+        // ignore prefill errors
+      });
+    return () => {
+      active = false;
+    };
+  }, [session?.user]);
 
   const effectiveNama = nama ?? session?.user?.name ?? "";
   const effectiveEmail = email ?? session?.user?.email ?? "";
