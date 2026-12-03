@@ -1,13 +1,31 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { submitContactMessage } from "@/src/lib/actions/contactMessage";
 
 export default function ContactForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
+
+    const result = await submitContactMessage({ name, email, message });
+
+    if (!result.success) {
+      setError(result.error);
+      setIsSubmitting(false);
+      return;
+    }
+
     setSubmitted(true);
+    setIsSubmitting(false);
   };
 
   if (submitted) {
@@ -36,6 +54,8 @@ export default function ContactForm() {
           id="name"
           type="text"
           required
+          value={name}
+          onChange={(event) => setName(event.target.value)}
           className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
         />
       </div>
@@ -51,6 +71,8 @@ export default function ContactForm() {
           id="email"
           type="email"
           required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
           className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
         />
       </div>
@@ -66,15 +88,24 @@ export default function ContactForm() {
           id="message"
           required
           rows={5}
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
           className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
         />
       </div>
 
+      {error && (
+        <p role="alert" className="text-sm text-red-400">
+          {error}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
+        disabled={isSubmitting}
+        className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
       >
-        Kirim Pesan
+        {isSubmitting ? "Mengirim..." : "Kirim Pesan"}
       </button>
     </form>
   );

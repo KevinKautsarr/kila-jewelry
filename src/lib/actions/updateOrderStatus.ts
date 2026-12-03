@@ -20,22 +20,70 @@ export async function updateOrderStatus(
   }
 
   try {
-    await prisma.order.update({
-      where: { id: orderId },
-      data: {
-        status,
-        ...(status === "shipped" ? { shippedAt: new Date() } : {}),
-      },
+    await prisma.$transaction(async (tx) => {
+      const existing = await tx.order.findUnique({
+        where: { id: orderId },
+        include: { items: true },
+      });
+
+      if (!existing) {
+        throw new Error("NOT_FOUND");
+      }
+
+      if (existing.status !== "cancelled" && status === "cancelled") {
+        for (const item of existing.items) {
+          await tx.product.updateMany({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity } },
+          });
+        }
+      } else if (existing.status === "cancelled" && status !== "cancelled") {
+        for (const item of existing.items) {
+          const updated = await tx.product.updateMany({
+            where: {
+              id: item.productId,
+              stock: { gte: item.quantity },
+            },
+            data: { stock: { decrement: item.quantity } },
+          });
+          if (updated.count === 0) {
+            throw new Error(`INSUFFICIENT_STOCK:${item.productName}`);
+          }
+        }
+      }
+
+      await tx.order.update({
+        where: { id: orderId },
+        data: {
+          status,
+          ...(status === "shipped" && !existing.shippedAt
+            ? { shippedAt: new Date() }
+            : {}),
+        },
+      });
     });
-  } catch {
+  } catch (err) {
+    if (err instanceof Error && err.message === "NOT_FOUND") {
+      return { success: false, error: "Pesanan tidak ditemukan." };
+    }
+    if (err instanceof Error && err.message.startsWith("INSUFFICIENT_STOCK:")) {
+      const productName = err.message.replace("INSUFFICIENT_STOCK:", "");
+      return {
+        success: false,
+        error: `Stok ${productName} tidak mencukupi untuk mengaktifkan kembali pesanan.`,
+      };
+    }
     return { success: false, error: "Gagal memperbarui status pesanan." };
   }
 
   revalidatePath("/admin");
+  revalidatePath("/admin/produk");
   revalidatePath("/admin/pesanan");
   revalidatePath(`/admin/pesanan/${orderId}`);
   revalidatePath(`/pesanan/${orderId}`);
   revalidatePath("/pesanan-saya");
+  revalidatePath("/katalog");
+  revalidatePath("/");
   return { success: true };
 }
 

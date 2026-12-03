@@ -67,3 +67,12 @@ model OrderItem {
   price       Int
   quantity    Int
 }
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  name      String
+  email     String
+  message   String
+  isRead    Boolean  @default(false)
+}
