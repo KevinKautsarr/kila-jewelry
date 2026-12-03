@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, ShoppingBag, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useCart } from "@/src/context/CartContext";
+import { useWishlist } from "@/src/context/WishlistContext";
 import Wordmark from "@/src/components/Wordmark";
 import AuthMenu from "@/src/components/AuthMenu";
 
@@ -19,6 +20,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { totalItems, openDrawer } = useCart();
+  const { totalWishlist } = useWishlist();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -79,6 +81,19 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-6">
+          <Link
+            href="/wishlist"
+            aria-label="Wishlist"
+            className="relative text-foreground transition-opacity hover:opacity-70"
+          >
+            <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+            {totalWishlist > 0 && (
+              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-[10px] font-medium text-background">
+                {totalWishlist}
+              </span>
+            )}
+          </Link>
+
           <button
             type="button"
             onClick={() => {

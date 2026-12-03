@@ -19,6 +19,7 @@ interface ProductFormValues {
   dimensions: string;
   weight: string;
   stock: string;
+  variants: string;
 }
 
 export default function ProductForm({
@@ -42,6 +43,7 @@ export default function ProductForm({
       dimensions: "",
       weight: "",
       stock: "10",
+      variants: "",
     }
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -142,6 +144,10 @@ export default function ProductForm({
       dimensions: values.dimensions,
       weight: values.weight,
       stock: Number(values.stock),
+      variants: values.variants
+        .split(/[\n,]/)
+        .map((s) => s.trim())
+        .filter(Boolean),
     };
 
     const result =
@@ -423,6 +429,23 @@ export default function ProductForm({
             className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
           />
         </div>
+      </div>
+
+      <div>
+        <label
+          htmlFor="variants"
+          className="text-xs uppercase tracking-widest text-muted"
+        >
+          Varian / Ukuran (opsional, pisahkan dengan koma)
+        </label>
+        <input
+          id="variants"
+          type="text"
+          placeholder="mis. 5, 6, 7, 8, 9 atau 42 cm, 45 cm"
+          value={values.variants}
+          onChange={(event) => handleChange("variants", event.target.value)}
+          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+        />
       </div>
 
       <div>

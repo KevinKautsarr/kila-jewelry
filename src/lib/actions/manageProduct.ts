@@ -17,6 +17,7 @@ export interface ProductInput {
   dimensions?: string | null;
   weight?: string | null;
   stock?: number;
+  variants?: string[];
 }
 
 function normalizeOptionalText(value?: string | null): string | null {
@@ -85,6 +86,7 @@ export async function createProduct(
         dimensions: normalizeOptionalText(input.dimensions),
         weight: normalizeOptionalText(input.weight),
         stock: Math.max(0, Math.round(input.stock ?? 10)),
+        variants: normalizeImages(input.variants),
       },
     });
   } catch {
@@ -120,6 +122,7 @@ export async function updateProduct(
         dimensions: normalizeOptionalText(input.dimensions),
         weight: normalizeOptionalText(input.weight),
         stock: Math.max(0, Math.round(input.stock ?? 10)),
+        variants: normalizeImages(input.variants),
       },
     });
   } catch {

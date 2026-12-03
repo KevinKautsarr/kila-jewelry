@@ -24,6 +24,7 @@ model Product {
   dimensions  String?
   weight      String?
   stock       Int      @default(10)
+  variants    String[] @default([])
   createdAt   DateTime @default(now())
 }
 
@@ -47,7 +48,11 @@ model Order {
   provinsi  String
   kota      String
   kodePos   String
-  catatan   String?
+  catatan        String?
+  subtotal       Int         @default(0)
+  shippingCost   Int         @default(0)
+  discount       Int         @default(0)
+  promoCode      String?
   total          Int
   status         String      @default("pending")
   courier        String?
@@ -59,13 +64,24 @@ model Order {
 }
 
 model OrderItem {
-  id          String @id @default(cuid())
-  order       Order  @relation(fields: [orderId], references: [id])
+  id          String  @id @default(cuid())
+  order       Order   @relation(fields: [orderId], references: [id])
   orderId     String
   productId   String
   productName String
+  variant     String?
   price       Int
   quantity    Int
+}
+
+model PromoCode {
+  id            String   @id @default(cuid())
+  code          String   @unique
+  discountType  String
+  discountValue Int
+  minPurchase   Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
 }
 
 model ContactMessage {

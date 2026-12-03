@@ -31,6 +31,7 @@ export default async function EditProductPage({
           dimensions: product.dimensions ?? "",
           weight: product.weight ?? "",
           stock: String(product.stock),
+          variants: (product.variants ?? []).join(", "),
         }}
       />
     </div>

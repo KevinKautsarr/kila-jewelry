@@ -14,14 +14,15 @@ export type Product = Omit<PrismaProduct, "createdAt">;
 
 export interface CartItem {
   product: Product;
+  variant?: string;
   quantity: number;
 }
 
 interface CartContextValue {
   items: CartItem[];
-  addToCart: (product: Product) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addToCart: (product: Product, variant?: string) => void;
+  removeFromCart: (productId: string, variant?: string) => void;
+  updateQuantity: (productId: string, quantity: number, variant?: string) => void;
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
@@ -63,32 +64,43 @@ export function CartProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, isLoaded]);
 
-  const addToCart = (product: Product) => {
+  const matchesItem = (item: CartItem, productId: string, variant?: string) =>
+    item.product.id === productId && (item.variant ?? "") === (variant ?? "");
+
+  const addToCart = (product: Product, variant?: string) => {
     setItems((current) => {
-      const existing = current.find((item) => item.product.id === product.id);
+      const existing = current.find((item) =>
+        matchesItem(item, product.id, variant)
+      );
       if (existing) {
         return current.map((item) =>
-          item.product.id === product.id
+          matchesItem(item, product.id, variant)
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
-      return [...current, { product, quantity: 1 }];
+      return [...current, { product, variant, quantity: 1 }];
     });
   };
 
-  const removeFromCart = (productId: string) => {
-    setItems((current) => current.filter((item) => item.product.id !== productId));
+  const removeFromCart = (productId: string, variant?: string) => {
+    setItems((current) =>
+      current.filter((item) => !matchesItem(item, productId, variant))
+    );
   };
 
-  const updateQuantity = (productId: string, quantity: number) => {
+  const updateQuantity = (
+    productId: string,
+    quantity: number,
+    variant?: string
+  ) => {
     if (quantity <= 0) {
-      removeFromCart(productId);
+      removeFromCart(productId, variant);
       return;
     }
     setItems((current) =>
       current.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
+        matchesItem(item, productId, variant) ? { ...item, quantity } : item
       )
     );
   };

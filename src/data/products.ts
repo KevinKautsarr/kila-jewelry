@@ -12,6 +12,7 @@ export interface Product {
   dimensions?: string;
   weight?: string;
   stock?: number;
+  variants?: string[];
 }
 
 export const products: Product[] = [
@@ -26,6 +27,7 @@ export const products: Product[] = [
     material: "Sterling Silver 925, bebas nikel & hipoalergenik",
     dimensions: "Panjang rantai 42 cm + 5 cm extender, diameter liontin 10 mm",
     weight: "4.2 gram",
+    variants: ["42 cm", "45 cm", "50 cm"],
   },
   {
     id: "kalung-aria",
@@ -38,6 +40,7 @@ export const products: Product[] = [
     material: "Sterling Silver 925 berlapis Rhodium, Cubic Zirconia AAAAA",
     dimensions: "Panjang rantai 45 cm, ukuran liontin 8 × 6 mm",
     weight: "3.8 gram",
+    variants: ["42 cm", "45 cm", "50 cm"],
   },
   {
     id: "cincin-solstice",
@@ -50,6 +53,7 @@ export const products: Product[] = [
     material: "Sterling Silver 925 dengan finishing high-polish",
     dimensions: "Lebar band 3.2 mm (tersedia ukuran 5–9)",
     weight: "3.5 gram",
+    variants: ["5", "6", "7", "8", "9"],
   },
   {
     id: "cincin-vera",
@@ -62,6 +66,7 @@ export const products: Product[] = [
     material: "Sterling Silver 925 dengan finishing satin-matte",
     dimensions: "Lebar band 2.5 mm, ketebalan 1.6 mm (tersedia ukuran 5–9)",
     weight: "3.1 gram",
+    variants: ["5", "6", "7", "8", "9"],
   },
   {
     id: "anting-nova",
@@ -98,6 +103,7 @@ export const products: Product[] = [
     material: "Sterling Silver 925 dengan pengait lobster clasp",
     dimensions: "Lingkar 16 cm + 3 cm rantai penyesuai",
     weight: "4.0 gram",
+    variants: ["S (15 cm)", "M (16 cm)", "L (18 cm)"],
   },
   {
     id: "gelang-orin",

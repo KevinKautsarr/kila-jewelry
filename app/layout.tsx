@@ -4,6 +4,7 @@ import { SessionProvider } from "next-auth/react";
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import { CartProvider } from "@/src/context/CartContext";
+import { WishlistProvider } from "@/src/context/WishlistContext";
 import CartDrawer from "@/src/components/CartDrawer";
 import "./globals.css";
 
@@ -63,12 +64,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <SessionProvider>
-          <CartProvider>
-            <Navbar />
-            <main className="flex flex-1 flex-col">{children}</main>
-            <Footer />
-            <CartDrawer />
-          </CartProvider>
+          <WishlistProvider>
+            <CartProvider>
+              <Navbar />
+              <main className="flex flex-1 flex-col">{children}</main>
+              <Footer />
+              <CartDrawer />
+            </CartProvider>
+          </WishlistProvider>
         </SessionProvider>
       </body>
     </html>

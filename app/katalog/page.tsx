@@ -8,11 +8,15 @@ import ProductGrid from "@/src/components/ProductGrid";
 import CategoryFilter from "@/src/components/CategoryFilter";
 import SearchBar from "@/src/components/SearchBar";
 import SortSelect from "@/src/components/SortSelect";
+import Pagination from "@/src/components/Pagination";
+
+const PAGE_SIZE = 8;
 
 type KatalogSearchParams = {
   kategori?: string | string[];
   q?: string | string[];
   sort?: string | string[];
+  page?: string | string[];
 };
 
 function resolveCategoryLabel(kategori?: string | string[]) {
@@ -48,7 +52,7 @@ export default async function KatalogPage({
 }: {
   searchParams: Promise<KatalogSearchParams>;
 }) {
-  const { kategori, q, sort } = await searchParams;
+  const { kategori, q, sort, page } = await searchParams;
 
   const kategoriValue = Array.isArray(kategori) ? kategori[0] : kategori;
   const activeCategory =
@@ -61,21 +65,40 @@ export default async function KatalogPage({
   const activeSort: SortValue =
     sortValue && isSortValue(sortValue) ? sortValue : "terbaru";
 
-  const products = await prisma.product.findMany({
-    where: {
-      ...(activeCategory ? { category: activeCategory } : {}),
-      ...(activeQuery
-        ? {
-            OR: [
-              { name: { contains: activeQuery, mode: "insensitive" } },
-              { description: { contains: activeQuery, mode: "insensitive" } },
-              { material: { contains: activeQuery, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-    },
-    orderBy: sortToOrderBy(activeSort),
-  });
+  const pageValue = Array.isArray(page) ? page[0] : page;
+  const currentPage = Math.max(1, Number.parseInt(pageValue ?? "1", 10) || 1);
+
+  const where = {
+    ...(activeCategory ? { category: activeCategory } : {}),
+    ...(activeQuery
+      ? {
+          OR: [
+            { name: { contains: activeQuery, mode: "insensitive" as const } },
+            {
+              description: {
+                contains: activeQuery,
+                mode: "insensitive" as const,
+              },
+            },
+            {
+              material: { contains: activeQuery, mode: "insensitive" as const },
+            },
+          ],
+        }
+      : {}),
+  };
+
+  const [totalCount, products] = await Promise.all([
+    prisma.product.count({ where }),
+    prisma.product.findMany({
+      where,
+      orderBy: sortToOrderBy(activeSort),
+      skip: (currentPage - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   const categoryLabel = categories.find(
     (category) => category.value === activeCategory
@@ -122,7 +145,19 @@ export default async function KatalogPage({
           )}
         </div>
       ) : (
-        <ProductGrid products={products} headingLevel="h2" />
+        <>
+          <ProductGrid products={products} headingLevel="h2" />
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            basePath="/katalog"
+            searchParams={{
+              kategori: activeCategory,
+              q: activeQuery,
+              sort: activeSort !== "terbaru" ? activeSort : undefined,
+            }}
+          />
+        </>
       )}
     </div>
   );

@@ -1,0 +1,57 @@
+"use client";
+
+import { Heart } from "lucide-react";
+import { useWishlist } from "@/src/context/WishlistContext";
+
+export default function WishlistButton({
+  productId,
+  productName,
+  variant = "icon",
+}: {
+  productId: string;
+  productName: string;
+  variant?: "icon" | "button";
+}) {
+  const { isWishlisted, toggleWishlist } = useWishlist();
+  const active = isWishlisted(productId);
+
+  if (variant === "button") {
+    return (
+      <button
+        type="button"
+        onClick={() => toggleWishlist(productId)}
+        aria-pressed={active}
+        className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-white/40"
+      >
+        <Heart
+          className={`h-4 w-4 ${active ? "fill-foreground text-foreground" : ""}`}
+          strokeWidth={1.5}
+        />
+        {active ? "Tersimpan di Wishlist" : "Simpan ke Wishlist"}
+      </button>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleWishlist(productId);
+      }}
+      aria-label={
+        active
+          ? `Hapus ${productName} dari wishlist`
+          : `Simpan ${productName} ke wishlist`
+      }
+      aria-pressed={active}
+      className="flex h-8 w-8 items-center justify-center border border-white/15 bg-black/70 text-foreground backdrop-blur-sm transition-colors hover:border-white/40"
+    >
+      <Heart
+        className={`h-3.5 w-3.5 ${active ? "fill-foreground text-foreground" : ""}`}
+        strokeWidth={1.5}
+      />
+    </button>
+  );
+}

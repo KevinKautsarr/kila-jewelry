@@ -75,7 +75,9 @@ export default async function OrderConfirmationPage({
               className="flex items-center justify-between gap-4 text-sm"
             >
               <span className="text-muted">
-                {item.productName} &times; {item.quantity}
+                {item.productName}
+                {item.variant ? ` (${item.variant})` : ""} &times;{" "}
+                {item.quantity}
               </span>
               <span className="text-foreground">
                 {formatRupiah(item.price * item.quantity)}
@@ -83,6 +85,37 @@ export default async function OrderConfirmationPage({
             </li>
           ))}
         </ul>
+
+        {(order.subtotal > 0 || order.shippingCost > 0 || order.discount > 0) && (
+          <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm">
+            {order.subtotal > 0 && (
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Subtotal</span>
+                <span className="text-foreground">
+                  {formatRupiah(order.subtotal)}
+                </span>
+              </div>
+            )}
+            <div className="flex items-center justify-between">
+              <span className="text-muted">Ongkos Kirim</span>
+              <span className="text-foreground">
+                {order.shippingCost === 0
+                  ? "Gratis"
+                  : formatRupiah(order.shippingCost)}
+              </span>
+            </div>
+            {order.discount > 0 && (
+              <div className="flex items-center justify-between">
+                <span className="text-muted">
+                  Diskon{order.promoCode ? ` (${order.promoCode})` : ""}
+                </span>
+                <span className="text-foreground">
+                  -{formatRupiah(order.discount)}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-6 text-sm">
           <span className="text-muted">Total</span>

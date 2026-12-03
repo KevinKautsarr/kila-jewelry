@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import type { Product } from "@/src/generated/prisma/client";
 import { formatRupiah } from "@/src/lib/format";
+import WishlistButton from "@/src/components/WishlistButton";
 
 export default function ProductCard({
   product,
@@ -41,6 +42,9 @@ export default function ProductCard({
             Tersisa {product.stock}
           </span>
         ) : null}
+        <div className="absolute right-3 top-3 z-10">
+          <WishlistButton productId={product.id} productName={product.name} />
+        </div>
       </div>
 
       <div className="mt-4 space-y-1">

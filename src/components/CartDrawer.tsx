@@ -107,8 +107,11 @@ export default function CartDrawer() {
               <>
                 <div className="flex-1 overflow-y-auto px-6 py-4">
                   <ul className="divide-y divide-white/10">
-                    {items.map(({ product, quantity }) => (
-                      <li key={product.id} className="flex gap-4 py-5">
+                    {items.map(({ product, variant, quantity }) => (
+                      <li
+                        key={`${product.id}::${variant ?? ""}`}
+                        className="flex gap-4 py-5"
+                      >
                         <Link
                           href={`/produk/${product.id}`}
                           onClick={closeDrawer}
@@ -135,11 +138,12 @@ export default function CartDrawer() {
                               </Link>
                               <p className="mt-0.5 text-xs uppercase tracking-widest text-muted">
                                 {product.category}
+                                {variant ? ` · ${variant}` : ""}
                               </p>
                             </div>
                             <button
                               type="button"
-                              onClick={() => removeFromCart(product.id)}
+                              onClick={() => removeFromCart(product.id, variant)}
                               aria-label={`Hapus ${product.name}`}
                               className="p-1 text-muted transition-colors hover:text-foreground"
                             >
@@ -151,7 +155,9 @@ export default function CartDrawer() {
                             <div className="inline-flex items-center border border-white/15">
                               <button
                                 type="button"
-                                onClick={() => updateQuantity(product.id, quantity - 1)}
+                                onClick={() =>
+                                  updateQuantity(product.id, quantity - 1, variant)
+                                }
                                 aria-label={`Kurangi jumlah ${product.name}`}
                                 className="px-2.5 py-1 text-muted transition-colors hover:text-foreground"
                               >
@@ -162,7 +168,9 @@ export default function CartDrawer() {
                               </span>
                               <button
                                 type="button"
-                                onClick={() => updateQuantity(product.id, quantity + 1)}
+                                onClick={() =>
+                                  updateQuantity(product.id, quantity + 1, variant)
+                                }
                                 aria-label={`Tambah jumlah ${product.name}`}
                                 className="px-2.5 py-1 text-muted transition-colors hover:text-foreground"
                               >

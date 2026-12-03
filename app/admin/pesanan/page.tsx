@@ -6,33 +6,51 @@ import {
   orderStatuses,
   statusLabels,
 } from "@/src/lib/orderStatus";
+import Pagination from "@/src/components/Pagination";
+
+const PAGE_SIZE = 10;
 
 export default async function AdminOrdersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; page?: string }>;
 }) {
-  const { status, q } = await searchParams;
+  const { status, q, page } = await searchParams;
   const activeStatus = status && isOrderStatusValue(status) ? status : "";
   const query = q?.trim() ?? "";
+  const currentPage = Math.max(1, Number.parseInt(page ?? "1", 10) || 1);
 
-  const orders = await prisma.order.findMany({
-    where: {
-      ...(activeStatus ? { status: activeStatus } : {}),
-      ...(query
-        ? {
-            OR: [
-              { id: { contains: query, mode: "insensitive" } },
-              { nama: { contains: query, mode: "insensitive" } },
-              { email: { contains: query, mode: "insensitive" } },
-              { trackingNumber: { contains: query, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-    },
-    orderBy: { createdAt: "desc" },
-    include: { items: true },
-  });
+  const where = {
+    ...(activeStatus ? { status: activeStatus } : {}),
+    ...(query
+      ? {
+          OR: [
+            { id: { contains: query, mode: "insensitive" as const } },
+            { nama: { contains: query, mode: "insensitive" as const } },
+            { email: { contains: query, mode: "insensitive" as const } },
+            {
+              trackingNumber: {
+                contains: query,
+                mode: "insensitive" as const,
+              },
+            },
+          ],
+        }
+      : {}),
+  };
+
+  const [totalCount, orders] = await Promise.all([
+    prisma.order.count({ where }),
+    prisma.order.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      include: { items: true },
+      skip: (currentPage - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   const buildFilterHref = (nextStatus: string) => {
     const params = new URLSearchParams();
@@ -164,6 +182,15 @@ export default async function AdminOrdersPage({
               ))}
             </tbody>
           </table>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            basePath="/admin/pesanan"
+            searchParams={{
+              status: activeStatus || undefined,
+              q: query || undefined,
+            }}
+          />
         </div>
       )}
     </div>

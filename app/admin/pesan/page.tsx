@@ -1,12 +1,28 @@
 import { prisma } from "@/src/lib/prisma";
 import ContactMessageActions from "@/src/components/admin/ContactMessageActions";
+import Pagination from "@/src/components/Pagination";
 
-export default async function AdminMessagesPage() {
-  const messages = await prisma.contactMessage.findMany({
-    orderBy: [{ isRead: "asc" }, { createdAt: "desc" }],
-  });
+const PAGE_SIZE = 10;
 
-  const unreadCount = messages.filter((m) => !m.isRead).length;
+export default async function AdminMessagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
+  const { page } = await searchParams;
+  const currentPage = Math.max(1, Number.parseInt(page ?? "1", 10) || 1);
+
+  const [totalCount, unreadCount, messages] = await Promise.all([
+    prisma.contactMessage.count(),
+    prisma.contactMessage.count({ where: { isRead: false } }),
+    prisma.contactMessage.findMany({
+      orderBy: [{ isRead: "asc" }, { createdAt: "desc" }],
+      skip: (currentPage - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   return (
     <div>
@@ -74,6 +90,11 @@ export default async function AdminMessagesPage() {
           ))}
         </ul>
       )}
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        basePath="/admin/pesan"
+      />
     </div>
   );
 }

@@ -7,6 +7,12 @@ import { useSession } from "next-auth/react";
 import { useCart } from "@/src/context/CartContext";
 import { formatRupiah } from "@/src/lib/format";
 import { createOrder } from "@/src/lib/actions/createOrder";
+import { validatePromoCode } from "@/src/lib/actions/promo";
+import {
+  calculateShippingCost,
+  shippingOptions,
+  type ShippingMethodId,
+} from "@/src/lib/shipping";
 import RegionSelect from "@/src/components/RegionSelect";
 
 export default function CheckoutPage() {
@@ -22,11 +28,43 @@ export default function CheckoutPage() {
   const [kota, setKota] = useState("");
   const [kodePos, setKodePos] = useState("");
   const [catatan, setCatatan] = useState("");
+  const [shippingMethod, setShippingMethod] =
+    useState<ShippingMethodId>("reguler");
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{
+    code: string;
+    discount: number;
+    label: string;
+  } | null>(null);
+  const [promoError, setPromoError] = useState<string | null>(null);
+  const [isCheckingPromo, setIsCheckingPromo] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const effectiveNama = nama ?? session?.user?.name ?? "";
   const effectiveEmail = email ?? session?.user?.email ?? "";
+  const shippingCost = calculateShippingCost(shippingMethod, totalPrice);
+  const discount = appliedPromo ? appliedPromo.discount : 0;
+  const finalTotal = Math.max(0, totalPrice + shippingCost - discount);
+
+  const handleApplyPromo = async () => {
+    setPromoError(null);
+    setIsCheckingPromo(true);
+    const result = await validatePromoCode(promoInput, totalPrice);
+    setIsCheckingPromo(false);
+
+    if (!result.valid) {
+      setAppliedPromo(null);
+      setPromoError(result.error);
+      return;
+    }
+
+    setAppliedPromo({
+      code: result.code,
+      discount: result.discount,
+      label: result.label,
+    });
+  };
 
   if (items.length === 0) {
     return (
@@ -62,8 +100,11 @@ export default function CheckoutPage() {
       kota,
       kodePos,
       catatan,
+      shippingMethod,
+      promoCode: appliedPromo?.code,
       items: items.map((item) => ({
         productId: item.product.id,
+        variant: item.variant,
         quantity: item.quantity,
       })),
     });
@@ -197,6 +238,48 @@ export default function CheckoutPage() {
 
           <div>
             <p className="text-xs uppercase tracking-widest text-muted">
+              Layanan Pengiriman
+            </p>
+            <div className="mt-3 space-y-3">
+              {shippingOptions.map((option) => {
+                const cost = calculateShippingCost(option.id, totalPrice);
+                const selected = shippingMethod === option.id;
+                return (
+                  <label
+                    key={option.id}
+                    className={`flex cursor-pointer items-start justify-between gap-4 border p-4 transition-colors ${
+                      selected
+                        ? "border-foreground bg-white/[0.03]"
+                        : "border-white/15 hover:border-white/30"
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <input
+                        type="radio"
+                        name="shippingMethod"
+                        value={option.id}
+                        checked={selected}
+                        onChange={() => setShippingMethod(option.id)}
+                        className="mt-1 accent-foreground"
+                      />
+                      <div>
+                        <p className="text-sm text-foreground">{option.label}</p>
+                        <p className="mt-0.5 text-xs text-muted">
+                          {option.description}
+                        </p>
+                      </div>
+                    </div>
+                    <span className="shrink-0 text-sm text-foreground">
+                      {cost === 0 ? "Gratis" : formatRupiah(cost)}
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-xs uppercase tracking-widest text-muted">
               Metode Pembayaran
             </p>
             <p className="mt-2 text-sm text-foreground">
@@ -225,13 +308,14 @@ export default function CheckoutPage() {
             Ringkasan Pesanan
           </h2>
           <ul className="mt-6 space-y-4">
-            {items.map(({ product, quantity }) => (
+            {items.map(({ product, variant, quantity }) => (
               <li
-                key={product.id}
+                key={`${product.id}::${variant ?? ""}`}
                 className="flex items-center justify-between gap-4 text-sm"
               >
                 <span className="text-muted">
-                  {product.name} &times; {quantity}
+                  {product.name}
+                  {variant ? ` (${variant})` : ""} &times; {quantity}
                 </span>
                 <span className="text-foreground">
                   {formatRupiah(product.price * quantity)}
@@ -239,9 +323,80 @@ export default function CheckoutPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-6 text-sm">
+
+          <div className="mt-6 border-t border-white/10 pt-5">
+            <label
+              htmlFor="promoCode"
+              className="text-xs uppercase tracking-widest text-muted"
+            >
+              Kode Promo
+            </label>
+            <div className="mt-2 flex gap-2">
+              <input
+                id="promoCode"
+                type="text"
+                placeholder="mis. KILA10"
+                value={promoInput}
+                onChange={(event) => setPromoInput(event.target.value)}
+                className="min-w-0 flex-1 border border-white/15 bg-transparent px-3 py-2 text-xs uppercase text-foreground outline-none transition-colors focus:border-white/40"
+              />
+              <button
+                type="button"
+                onClick={handleApplyPromo}
+                disabled={isCheckingPromo || !promoInput.trim()}
+                className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black disabled:opacity-50"
+              >
+                {isCheckingPromo ? "..." : "Pakai"}
+              </button>
+            </div>
+            {promoError && (
+              <p className="mt-2 text-xs text-red-400">{promoError}</p>
+            )}
+            {appliedPromo && (
+              <div className="mt-2 flex items-center justify-between text-xs text-foreground">
+                <span>
+                  {appliedPromo.code} ({appliedPromo.label})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAppliedPromo(null);
+                    setPromoInput("");
+                  }}
+                  className="text-muted underline hover:text-foreground"
+                >
+                  Hapus
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-muted">Subtotal</span>
+              <span className="text-foreground">{formatRupiah(totalPrice)}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-muted">Ongkos Kirim</span>
+              <span className="text-foreground">
+                {shippingCost === 0 ? "Gratis" : formatRupiah(shippingCost)}
+              </span>
+            </div>
+            {discount > 0 && (
+              <div className="flex items-center justify-between">
+                <span className="text-muted">Diskon</span>
+                <span className="text-foreground">
+                  -{formatRupiah(discount)}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm">
             <span className="text-muted">Total</span>
-            <span className="text-foreground">{formatRupiah(totalPrice)}</span>
+            <span className="font-serif text-lg text-foreground">
+              {formatRupiah(finalTotal)}
+            </span>
           </div>
         </div>
       </div>

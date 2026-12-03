@@ -36,9 +36,9 @@ export default function CartPage() {
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-3">
         <ul className="space-y-8 lg:col-span-2">
-          {items.map(({ product, quantity }) => (
+          {items.map(({ product, variant, quantity }) => (
             <li
-              key={product.id}
+              key={`${product.id}::${variant ?? ""}`}
               className="flex gap-5 border-b border-white/10 pb-8"
             >
               <div className="relative h-24 w-24 shrink-0">
@@ -56,6 +56,7 @@ export default function CartPage() {
                   <div>
                     <p className="text-xs uppercase tracking-widest text-muted">
                       {product.category}
+                      {variant ? ` · ${variant}` : ""}
                     </p>
                     <h2 className="mt-1 font-serif text-lg text-foreground">
                       {product.name}
@@ -68,7 +69,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     aria-label="Hapus dari keranjang"
-                    onClick={() => removeFromCart(product.id)}
+                    onClick={() => removeFromCart(product.id, variant)}
                     className="text-muted transition-colors hover:text-foreground"
                   >
                     <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
@@ -80,7 +81,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label="Kurangi jumlah"
-                      onClick={() => updateQuantity(product.id, quantity - 1)}
+                      onClick={() => updateQuantity(product.id, quantity - 1, variant)}
                       className="text-muted transition-colors hover:text-foreground"
                     >
                       <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -91,7 +92,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label="Tambah jumlah"
-                      onClick={() => updateQuantity(product.id, quantity + 1)}
+                      onClick={() => updateQuantity(product.id, quantity + 1, variant)}
                       className="text-muted transition-colors hover:text-foreground"
                     >
                       <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />

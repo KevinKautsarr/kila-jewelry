@@ -117,7 +117,8 @@ export default async function AdminOrderDetailPage({
             className="flex items-center justify-between gap-4 py-4 text-sm"
           >
             <span className="text-muted">
-              {item.productName} &times; {item.quantity}
+              {item.productName}
+              {item.variant ? ` (${item.variant})` : ""} &times; {item.quantity}
             </span>
             <span className="text-foreground">
               {formatRupiah(item.price * item.quantity)}
@@ -125,9 +126,39 @@ export default async function AdminOrderDetailPage({
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center justify-between text-sm">
-        <span className="text-muted">Total</span>
-        <span className="text-foreground">{formatRupiah(order.total)}</span>
+      <div className="mt-4 space-y-2 text-sm">
+        {order.subtotal > 0 && (
+          <div className="flex items-center justify-between">
+            <span className="text-muted">Subtotal</span>
+            <span className="text-foreground">
+              {formatRupiah(order.subtotal)}
+            </span>
+          </div>
+        )}
+        <div className="flex items-center justify-between">
+          <span className="text-muted">Ongkos Kirim</span>
+          <span className="text-foreground">
+            {order.shippingCost === 0
+              ? "Gratis"
+              : formatRupiah(order.shippingCost)}
+          </span>
+        </div>
+        {order.discount > 0 && (
+          <div className="flex items-center justify-between">
+            <span className="text-muted">
+              Diskon{order.promoCode ? ` (${order.promoCode})` : ""}
+            </span>
+            <span className="text-foreground">
+              -{formatRupiah(order.discount)}
+            </span>
+          </div>
+        )}
+        <div className="flex items-center justify-between border-t border-white/10 pt-3">
+          <span className="text-muted">Total</span>
+          <span className="font-serif text-lg text-foreground">
+            {formatRupiah(order.total)}
+          </span>
+        </div>
       </div>
     </div>
   );

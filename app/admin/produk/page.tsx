@@ -4,31 +4,44 @@ import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import { categories, isCategoryValue } from "@/src/lib/categories";
 import DeleteProductButton from "@/src/components/admin/DeleteProductButton";
+import Pagination from "@/src/components/Pagination";
+
+const PAGE_SIZE = 10;
 
 export default async function AdminProductsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ kategori?: string; q?: string }>;
+  searchParams: Promise<{ kategori?: string; q?: string; page?: string }>;
 }) {
-  const { kategori, q } = await searchParams;
+  const { kategori, q, page } = await searchParams;
   const activeCategory =
     kategori && isCategoryValue(kategori) ? kategori : "";
   const query = q?.trim() ?? "";
+  const currentPage = Math.max(1, Number.parseInt(page ?? "1", 10) || 1);
 
-  const products = await prisma.product.findMany({
-    where: {
-      ...(activeCategory ? { category: activeCategory } : {}),
-      ...(query
-        ? {
-            OR: [
-              { id: { contains: query, mode: "insensitive" } },
-              { name: { contains: query, mode: "insensitive" } },
-            ],
-          }
-        : {}),
-    },
-    orderBy: { createdAt: "desc" },
-  });
+  const where = {
+    ...(activeCategory ? { category: activeCategory } : {}),
+    ...(query
+      ? {
+          OR: [
+            { id: { contains: query, mode: "insensitive" as const } },
+            { name: { contains: query, mode: "insensitive" as const } },
+          ],
+        }
+      : {}),
+  };
+
+  const [totalCount, products] = await Promise.all([
+    prisma.product.count({ where }),
+    prisma.product.findMany({
+      where,
+      orderBy: { createdAt: "desc" },
+      skip: (currentPage - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
   const buildFilterHref = (nextCategory: string) => {
     const params = new URLSearchParams();
@@ -173,6 +186,15 @@ export default async function AdminProductsPage({
               ))}
             </tbody>
           </table>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            basePath="/admin/produk"
+            searchParams={{
+              kategori: activeCategory || undefined,
+              q: query || undefined,
+            }}
+          />
         </div>
       )}
     </div>
