@@ -4,6 +4,8 @@ import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import { auth } from "@/src/lib/session";
 import { statusLabels } from "@/src/lib/orderStatus";
+import CheckoutStepper from "@/src/components/CheckoutStepper";
+import CopyButton from "@/src/components/CopyButton";
 
 export default async function OrderConfirmationPage({
   params,
@@ -33,7 +35,8 @@ export default async function OrderConfirmationPage({
 
   return (
     <div className="mx-auto w-full max-w-2xl px-6 py-24 text-center sm:px-10">
-      <p className="text-xs uppercase tracking-widest text-muted">
+      <CheckoutStepper activeStep={3} />
+      <p className="text-xs uppercase tracking-widest text-accent">
         Pesanan Berhasil Dibuat
       </p>
       <h1 className="mt-3 font-serif text-4xl text-foreground sm:text-5xl">
@@ -44,10 +47,13 @@ export default async function OrderConfirmationPage({
         {order.email}.
       </p>
 
-      <div className="mt-14 border border-white/10 p-8 text-left">
+      <div className="mt-14 border border-white/10 bg-surface p-8 text-left">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted">Nomor Pesanan</span>
-          <span className="font-serif text-foreground">{order.id}</span>
+          <span className="flex items-center gap-2 font-serif text-foreground">
+            {order.id}
+            <CopyButton value={order.id} label="Nomor pesanan" />
+          </span>
         </div>
 
         <div className="mt-3 flex items-center justify-between text-sm">
@@ -62,8 +68,9 @@ export default async function OrderConfirmationPage({
             <span className="text-muted">
               Resi ({order.courier ?? "Kurir"})
             </span>
-            <span className="font-mono text-xs text-foreground">
+            <span className="flex items-center gap-2 font-mono text-xs text-foreground">
               {order.trackingNumber}
+              <CopyButton value={order.trackingNumber} label="Nomor resi" />
             </span>
           </div>
         )}

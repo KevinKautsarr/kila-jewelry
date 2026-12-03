@@ -2,6 +2,7 @@
 
 import { Heart } from "lucide-react";
 import { useWishlist } from "@/src/context/WishlistContext";
+import { useToast } from "@/src/context/ToastContext";
 
 export default function WishlistButton({
   productId,
@@ -13,13 +14,23 @@ export default function WishlistButton({
   variant?: "icon" | "button";
 }) {
   const { isWishlisted, toggleWishlist } = useWishlist();
+  const { showToast } = useToast();
   const active = isWishlisted(productId);
+
+  const handleToggle = () => {
+    toggleWishlist(productId);
+    showToast(
+      active
+        ? `${productName} dihapus dari wishlist`
+        : `${productName} disimpan ke wishlist`
+    );
+  };
 
   if (variant === "button") {
     return (
       <button
         type="button"
-        onClick={() => toggleWishlist(productId)}
+        onClick={handleToggle}
         aria-pressed={active}
         className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
       >
@@ -39,6 +50,11 @@ export default function WishlistButton({
         event.preventDefault();
         event.stopPropagation();
         toggleWishlist(productId);
+        showToast(
+          active
+            ? `${productName} dihapus dari wishlist`
+            : `${productName} disimpan ke wishlist`
+        );
       }}
       aria-label={
         active

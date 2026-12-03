@@ -5,6 +5,7 @@ import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import { CartProvider } from "@/src/context/CartContext";
 import { WishlistProvider } from "@/src/context/WishlistContext";
+import { ToastProvider } from "@/src/context/ToastContext";
 import CartDrawer from "@/src/components/CartDrawer";
 import "./globals.css";
 
@@ -64,14 +65,16 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <SessionProvider>
-          <WishlistProvider>
-            <CartProvider>
-              <Navbar />
-              <main className="flex flex-1 flex-col">{children}</main>
-              <Footer />
-              <CartDrawer />
-            </CartProvider>
-          </WishlistProvider>
+          <ToastProvider>
+            <WishlistProvider>
+              <CartProvider>
+                <Navbar />
+                <main className="flex flex-1 flex-col">{children}</main>
+                <Footer />
+                <CartDrawer />
+              </CartProvider>
+            </WishlistProvider>
+          </ToastProvider>
         </SessionProvider>
       </body>
     </html>

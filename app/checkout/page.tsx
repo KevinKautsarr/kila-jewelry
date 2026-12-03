@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/src/context/CartContext";
+import { useToast } from "@/src/context/ToastContext";
 import { formatRupiah } from "@/src/lib/format";
 import { createOrder } from "@/src/lib/actions/createOrder";
 import { validatePromoCode } from "@/src/lib/actions/promo";
@@ -14,11 +15,13 @@ import {
   type ShippingMethodId,
 } from "@/src/lib/shipping";
 import RegionSelect from "@/src/components/RegionSelect";
+import CheckoutStepper from "@/src/components/CheckoutStepper";
 
 export default function CheckoutPage() {
   const router = useRouter();
   const { data: session } = useSession();
   const { items, totalPrice, clearCart } = useCart();
+  const { showToast } = useToast();
 
   const [nama, setNama] = useState<string | null>(null);
   const [email, setEmail] = useState<string | null>(null);
@@ -98,6 +101,7 @@ export default function CheckoutPage() {
       discount: result.discount,
       label: result.label,
     });
+    showToast(`Promo ${result.code} berhasil diterapkan`);
   };
 
   if (items.length === 0) {
@@ -155,6 +159,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:px-10">
+      <CheckoutStepper activeStep={2} />
       <h1 className="font-serif text-4xl text-foreground sm:text-5xl">
         Checkout
       </h1>
@@ -337,7 +342,7 @@ export default function CheckoutPage() {
           </button>
         </form>
 
-        <div className="h-fit border border-white/10 bg-surface p-8">
+        <div className="h-fit border border-white/10 bg-surface p-8 lg:sticky lg:top-24">
           <h2 className="font-serif text-xl text-foreground">
             Ringkasan Pesanan
           </h2>

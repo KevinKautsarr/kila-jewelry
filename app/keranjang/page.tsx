@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Minus, Plus, X } from "lucide-react";
 import { useCart } from "@/src/context/CartContext";
 import { formatRupiah } from "@/src/lib/format";
+import CheckoutStepper from "@/src/components/CheckoutStepper";
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, totalPrice } = useCart();
@@ -30,6 +31,7 @@ export default function CartPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10">
+      <CheckoutStepper activeStep={1} />
       <h1 className="font-serif text-4xl text-foreground sm:text-5xl">
         Keranjang
       </h1>
@@ -108,7 +110,7 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <div className="h-fit border border-white/10 bg-surface p-8">
+        <div className="h-fit border border-white/10 bg-surface p-8 lg:sticky lg:top-24">
           <h2 className="font-serif text-xl text-foreground">Ringkasan</h2>
           <div className="mt-6 flex items-center justify-between text-sm">
             <span className="text-muted">Total</span>

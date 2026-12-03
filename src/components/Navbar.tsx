@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Menu, ShoppingBag, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useCart } from "@/src/context/CartContext";
 import { useWishlist } from "@/src/context/WishlistContext";
 import Wordmark from "@/src/components/Wordmark";
 import AuthMenu from "@/src/components/AuthMenu";
+import SearchModal from "@/src/components/SearchModal";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -19,8 +20,20 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const { totalItems, openDrawer } = useCart();
   const { totalWishlist } = useWishlist();
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -80,7 +93,19 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              setSearchOpen(true);
+            }}
+            aria-label="Cari produk"
+            className="text-foreground transition-colors hover:text-accent"
+          >
+            <Search aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
+          </button>
+
           <Link
             href="/wishlist"
             aria-label="Wishlist"
@@ -144,6 +169,8 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }

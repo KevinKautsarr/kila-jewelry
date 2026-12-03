@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import { statusLabels } from "@/src/lib/orderStatus";
+import CopyButton from "@/src/components/CopyButton";
 
 export const metadata: Metadata = {
   title: "Lacak Pesanan",
@@ -124,9 +125,10 @@ export default async function TrackOrderPage({
               <p className="text-xs uppercase tracking-widest text-muted">
                 Pengiriman
               </p>
-              <p className="mt-2 text-foreground">
+              <p className="mt-2 flex items-center gap-2 text-foreground">
                 {order.courier ?? "Kurir"} &mdash;{" "}
                 <span className="font-mono text-xs">{order.trackingNumber}</span>
+                <CopyButton value={order.trackingNumber} label="Nomor resi" />
               </p>
             </div>
           )}

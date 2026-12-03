@@ -33,6 +33,7 @@ export default function ProductCard({
             priority={priority}
           />
         </motion.div>
+
         {product.stock <= 0 ? (
           <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-[10px] uppercase tracking-widest text-muted">
             Habis
@@ -42,6 +43,7 @@ export default function ProductCard({
             Tersisa {product.stock}
           </span>
         ) : null}
+
         <div className="absolute right-3 top-3 z-10">
           <WishlistButton productId={product.id} productName={product.name} />
         </div>
