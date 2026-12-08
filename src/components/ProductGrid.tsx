@@ -22,6 +22,9 @@ const item = {
   },
 };
 
+const gridClassName =
+  "mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4";
+
 export default function ProductGrid({
   products,
   headingLevel,
@@ -31,13 +34,33 @@ export default function ProductGrid({
   headingLevel?: "h2" | "h3";
   skipInitialCount?: number;
 }) {
-  const staticProducts =
-    skipInitialCount > 0 ? products.slice(0, skipInitialCount) : [];
-  const animatedProducts =
-    skipInitialCount > 0 ? products.slice(skipInitialCount) : products;
+  if (skipInitialCount === 0) {
+    return (
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.1 }}
+        className={gridClassName}
+      >
+        {products.map((product, index) => (
+          <motion.div key={product.id} variants={item}>
+            <ProductCard
+              product={product}
+              priority={index < 4}
+              headingLevel={headingLevel}
+            />
+          </motion.div>
+        ))}
+      </motion.div>
+    );
+  }
+
+  const staticProducts = products.slice(0, skipInitialCount);
+  const animatedProducts = products.slice(skipInitialCount);
 
   return (
-    <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
+    <div className={gridClassName}>
       {staticProducts.map((product, index) => (
         <div key={product.id}>
           <ProductCard
@@ -48,25 +71,17 @@ export default function ProductGrid({
         </div>
       ))}
 
-      {animatedProducts.length > 0 && (
+      {animatedProducts.map((product) => (
         <motion.div
-          variants={container}
+          key={product.id}
+          variants={item}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          className="contents"
+          viewport={{ once: true, amount: 0.1 }}
         >
-          {animatedProducts.map((product, index) => (
-            <motion.div key={product.id} variants={item}>
-              <ProductCard
-                product={product}
-                priority={skipInitialCount === 0 && index < 4}
-                headingLevel={headingLevel}
-              />
-            </motion.div>
-          ))}
+          <ProductCard product={product} headingLevel={headingLevel} />
         </motion.div>
-      )}
+      ))}
     </div>
   );
 }

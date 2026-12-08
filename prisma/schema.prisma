@@ -26,6 +26,7 @@ model Product {
   stock       Int      @default(10)
   variants    String[] @default([])
   createdAt   DateTime @default(now())
+  wishlistItems WishlistItem[]
 }
 
 model User {
@@ -41,6 +42,7 @@ model User {
   kodePos      String?
   createdAt    DateTime @default(now())
   orders       Order[]
+  wishlistItems WishlistItem[]
 }
 
 model Order {
@@ -87,6 +89,17 @@ model PromoCode {
   minPurchase   Int      @default(0)
   isActive      Boolean  @default(true)
   createdAt     DateTime @default(now())
+}
+
+model WishlistItem {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  productId String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
 }
 
 model ContactMessage {
