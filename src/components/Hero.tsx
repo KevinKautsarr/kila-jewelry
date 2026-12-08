@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="relative flex min-h-svh items-center overflow-hidden px-6 sm:px-10">
       <div className="absolute inset-0 -z-20">
         <Image
-          src="/products/cincin-1.png"
+          src="/products/gelang-3.jpeg"
           alt=""
           fill
           priority
@@ -33,8 +33,8 @@ export default function Hero() {
 
         <div className="relative hidden aspect-square border border-subtle bg-surface lg:block">
           <Image
-            src="/products/cincin-1.png"
-            alt="Cincin perak KILA"
+            src="/products/gelang-3.jpeg"
+            alt="Gelang perak KILA"
             fill
             priority
             sizes="50vw"

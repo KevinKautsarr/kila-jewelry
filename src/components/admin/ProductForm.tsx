@@ -23,6 +23,17 @@ interface ProductFormValues {
   variants: string;
 }
 
+function isPreviewableImageSrc(raw: string): boolean {
+  const src = raw.trim();
+  if (src.startsWith("/")) return src.length > 1;
+  try {
+    const parsed = new URL(src);
+    return parsed.protocol === "http:" || parsed.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export default function ProductForm({
   mode,
   initialValues,
@@ -49,9 +60,13 @@ export default function ProductForm({
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
+  const [failedPreviewSrc, setFailedPreviewSrc] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const handleChange = (field: keyof ProductFormValues, value: string) => {
+    if (field === "image") {
+      setFailedPreviewSrc(null);
+    }
     setValues((current) => ({ ...current, [field]: value }));
   };
 
@@ -290,14 +305,28 @@ export default function ProductForm({
         />
 
         {values.image.trim() && (
-          <div className="relative mt-3 h-24 w-24 overflow-hidden border border-control">
-            <Image
-              src={values.image.trim()}
-              alt="Pratinjau gambar utama"
-              fill
-              sizes="96px"
-              className="object-cover"
-            />
+          <div className="mt-3">
+            {isPreviewableImageSrc(values.image) &&
+            failedPreviewSrc !== values.image.trim() ? (
+              <div className="aspect-product relative w-28 overflow-hidden border border-control bg-surface">
+                <Image
+                  src={values.image.trim()}
+                  alt="Pratinjau gambar utama"
+                  fill
+                  unoptimized
+                  sizes="112px"
+                  className="object-cover object-center"
+                  onError={() => setFailedPreviewSrc(values.image.trim())}
+                />
+              </div>
+            ) : (
+              <p className="border border-subtle bg-surface px-3 py-2 text-xs text-muted">
+                Pratinjau belum tersedia — pastikan path diawali{" "}
+                <code className="text-foreground">/</code> atau{" "}
+                <code className="text-foreground">https://</code> dan file
+                dapat diakses.
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -335,28 +364,31 @@ export default function ProductForm({
 
         {galleryList.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-3">
-            {galleryList.map((url) => (
-              <div
-                key={url}
-                className="relative h-16 w-16 overflow-hidden border border-control"
-              >
-                <Image
-                  src={url}
-                  alt="Foto galeri"
-                  fill
-                  sizes="64px"
-                  className="object-cover"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeGalleryImage(url)}
-                  aria-label="Hapus foto galeri"
-                  className="absolute right-0.5 top-0.5 bg-overlay p-0.5 text-foreground hover:bg-black"
+            {galleryList
+              .filter((url) => isPreviewableImageSrc(url))
+              .map((url) => (
+                <div
+                  key={url}
+                  className="aspect-product relative w-16 overflow-hidden border border-control bg-surface"
                 >
-                  <X className="h-3 w-3" />
-                </button>
-              </div>
-            ))}
+                  <Image
+                    src={url}
+                    alt="Foto galeri"
+                    fill
+                    unoptimized
+                    sizes="64px"
+                    className="object-cover object-center"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => removeGalleryImage(url)}
+                    aria-label="Hapus foto galeri"
+                    className="absolute right-0.5 top-0.5 bg-overlay p-0.5 text-foreground hover:bg-black"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </div>
+              ))}
           </div>
         )}
       </div>
