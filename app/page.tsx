@@ -99,26 +99,25 @@ export default async function Home() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
           {categoryShowcases.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="group relative aspect-[4/5] overflow-hidden border border-subtle bg-surface transition-colors duration-300 hover:border-accent/60"
+              className="group block"
             >
-              <Image
-                src={item.image}
-                alt={item.label}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-label uppercase tracking-widest text-accent">
-                  Koleksi
-                </p>
-                <h3 className="mt-1 font-serif text-2xl text-foreground">
+              <div className="aspect-product relative overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
+                <Image
+                  src={item.image}
+                  alt={item.label}
+                  fill
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                  className="card-image-zoom object-cover object-center transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]"
+                />
+              </div>
+              <div className="mt-3 sm:mt-4">
+                <p className="eyebrow">Koleksi</p>
+                <h3 className="mt-1 font-serif text-lg text-foreground sm:text-xl">
                   {item.label}
                 </h3>
                 <p className="mt-1 text-xs text-muted">{item.subtitle}</p>

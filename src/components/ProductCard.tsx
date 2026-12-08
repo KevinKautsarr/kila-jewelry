@@ -15,18 +15,40 @@ export default function ProductCard({
   priority?: boolean;
   headingLevel?: "h2" | "h3";
 }) {
+  const images = product.images ?? [];
+  const candidateSecond =
+    images[1] && images[1] !== product.image
+      ? images[1]
+      : images.find((img) => img && img !== product.image);
+  const secondaryImage = candidateSecond || null;
+
   return (
     <article className="group relative">
-      <div className="relative aspect-square overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
+      <div className="aspect-product relative overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
         <div className="card-image-zoom relative h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]">
           <Image
             src={product.image}
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-            className={`object-cover ${product.stock <= 0 ? "grayscale-[60%]" : ""}`}
+            className={`object-cover object-center ${
+              secondaryImage
+                ? "card-image-primary-has-secondary transition-opacity duration-300"
+                : ""
+            } ${product.stock <= 0 ? "grayscale-[60%]" : ""}`}
             priority={priority}
           />
+          {secondaryImage && (
+            <Image
+              src={secondaryImage}
+              alt={`${product.name} — on-model`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+              className={`card-image-secondary object-cover object-center ${
+                product.stock <= 0 ? "grayscale-[60%]" : ""
+              }`}
+            />
+          )}
         </div>
 
         {product.stock <= 0 ? (

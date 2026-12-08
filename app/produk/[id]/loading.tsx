@@ -4,7 +4,7 @@ export default function ProductLoading() {
       <div className="h-4 w-36 animate-pulse bg-white/10" />
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-        <div className="aspect-square w-full animate-pulse bg-white/10" />
+        <div className="aspect-product w-full animate-pulse bg-white/10" />
         <div className="flex flex-col justify-center space-y-4">
           <div className="h-3 w-20 animate-pulse bg-white/5" />
           <div className="h-10 w-64 animate-pulse bg-white/10" />

@@ -78,6 +78,10 @@
   color: var(--accent);
 }
 
+@utility aspect-product {
+  aspect-ratio: 4 / 5;
+}
+
 html {
   scroll-padding-top: var(--header-h, 72px);
 }
@@ -103,6 +107,25 @@ textarea:focus-visible,
 @media (hover: hover) {
   .group:hover .card-image-zoom {
     transform: scale(1.03);
+  }
+
+  .card-image-secondary {
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+
+  .group:hover .card-image-primary-has-secondary {
+    opacity: 0;
+  }
+
+  .group:hover .card-image-secondary {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .card-image-secondary {
+    display: none;
   }
 }
 

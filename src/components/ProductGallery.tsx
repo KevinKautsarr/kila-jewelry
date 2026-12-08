@@ -73,7 +73,7 @@ export default function ProductGallery({
           {uniqueImages.map((src, index) => (
             <div
               key={src}
-              className="relative aspect-square w-full shrink-0 snap-center"
+              className="aspect-product relative w-full shrink-0 snap-center"
             >
               <button
                 type="button"
@@ -89,7 +89,7 @@ export default function ProductGallery({
                   alt={`${productName} — foto ${index + 1} dari ${total}`}
                   fill
                   sizes="100vw"
-                  className="object-cover"
+                  className="object-cover object-center"
                   priority={index === 0}
                 />
               </button>
@@ -127,7 +127,7 @@ export default function ProductGallery({
 
       {/* Desktop: main frame + thumbnail strip */}
       <div className="hidden sm:block">
-        <div className="group relative aspect-square overflow-hidden border border-subtle bg-surface">
+        <div className="aspect-product group relative overflow-hidden border border-subtle bg-surface">
           <button
             type="button"
             onClick={() => setIsZoomed(true)}
@@ -139,7 +139,7 @@ export default function ProductGallery({
               alt={`${productName} — foto ${safeIndex + 1} dari ${total}`}
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
               priority
             />
             <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-white/20 bg-overlay px-3 py-1.5 text-xs text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
@@ -160,7 +160,7 @@ export default function ProductGallery({
                   onClick={() => setActiveIndex(index)}
                   aria-label={`Lihat foto ${index + 1} dari ${total}`}
                   aria-current={isActive ? "true" : undefined}
-                  className={`relative aspect-square overflow-hidden border bg-surface transition-colors ${
+                  className={`aspect-product relative overflow-hidden border bg-surface transition-colors ${
                     isActive
                       ? "border-accent"
                       : "border-control opacity-60 hover:opacity-100"
@@ -171,7 +171,7 @@ export default function ProductGallery({
                     alt={`${productName} — foto ${index + 1} dari ${total}`}
                     fill
                     sizes="120px"
-                    className="object-cover"
+                    className="object-cover object-center"
                   />
                 </button>
               );

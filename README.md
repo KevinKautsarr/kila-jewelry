@@ -83,6 +83,8 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 > **Note:** `prisma generate` runs automatically via a `postinstall` script, so the generated Prisma Client (output to `src/generated/prisma`) is always in sync after `npm install` — this matters on platforms like Vercel where dependency installs are cached.
+>
+> **Product Photography:** The product images currently stored in `public/products/` are placeholder assets for portfolio demonstration. See [`docs/PHOTO-GUIDE.md`](./docs/PHOTO-GUIDE.md) for production photography specifications (4:5 ratio, 2000px+, `#141414` seamless surface, and required angle sets).
 
 ## Environment Variables
 
