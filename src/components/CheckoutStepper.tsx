@@ -18,7 +18,11 @@ export default function CheckoutStepper({
         const isCurrent = step.number === activeStep;
         const isCompleted = step.number < activeStep;
         return (
-          <div key={step.number} className="flex shrink-0 items-center gap-3">
+          <div
+            key={step.number}
+            aria-current={isCurrent ? "step" : undefined}
+            className="flex shrink-0 items-center gap-3"
+          >
             <span
               className={`flex h-6 w-6 items-center justify-center border text-label ${
                 isCurrent

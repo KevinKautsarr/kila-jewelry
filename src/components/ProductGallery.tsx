@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
+import Dialog from "@/src/components/ui/Dialog";
+import IconButton from "@/src/components/ui/IconButton";
 
 interface ProductGalleryProps {
   images: string[];
@@ -16,31 +18,24 @@ export default function ProductGallery({
   const uniqueImages = Array.from(new Set(images.filter(Boolean)));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
+  const lightboxCloseRef = useRef<HTMLButtonElement>(null);
 
   const safeIndex = activeIndex < uniqueImages.length ? activeIndex : 0;
   const activeImage = uniqueImages[safeIndex];
 
   useEffect(() => {
-    if (!isZoomed) return;
+    if (!isZoomed || uniqueImages.length <= 1) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsZoomed(false);
-      } else if (event.key === "ArrowRight" && uniqueImages.length > 1) {
+      if (event.key === "ArrowRight") {
         setActiveIndex((i) => (i + 1) % uniqueImages.length);
-      } else if (event.key === "ArrowLeft" && uniqueImages.length > 1) {
+      } else if (event.key === "ArrowLeft") {
         setActiveIndex((i) => (i - 1 + uniqueImages.length) % uniqueImages.length);
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isZoomed, uniqueImages.length]);
 
   if (!activeImage) return null;
@@ -99,67 +94,60 @@ export default function ProductGallery({
         </div>
       )}
 
-      {isZoomed && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-6 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Galeri ${productName}`}
+      <Dialog
+        open={isZoomed}
+        onClose={() => setIsZoomed(false)}
+        title={`Galeri ${productName}`}
+        hideHeader
+        side="center"
+        initialFocusRef={lightboxCloseRef}
+        className="relative flex h-[85vh] w-full max-w-4xl items-center justify-center p-4 sm:p-8"
+      >
+        <IconButton
+          ref={lightboxCloseRef}
+          label="Tutup pratinjau"
           onClick={() => setIsZoomed(false)}
+          className="absolute right-4 top-4 z-10 border border-strong bg-surface/80"
         >
-          <button
-            type="button"
-            onClick={() => setIsZoomed(false)}
-            aria-label="Tutup pratinjau"
-            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
-          >
-            <X className="h-5 w-5" strokeWidth={1.5} />
-          </button>
+          <X className="h-5 w-5" strokeWidth={1.5} />
+        </IconButton>
 
-          {uniqueImages.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setActiveIndex(
-                    (i) => (i - 1 + uniqueImages.length) % uniqueImages.length
-                  );
-                }}
-                aria-label="Foto sebelumnya"
-                className="absolute left-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
-              </button>
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  setActiveIndex((i) => (i + 1) % uniqueImages.length);
-                }}
-                aria-label="Foto berikutnya"
-                className="absolute right-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
-              >
-                <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
-              </button>
-            </>
-          )}
+        {uniqueImages.length > 1 && (
+          <>
+            <IconButton
+              label="Foto sebelumnya"
+              onClick={() =>
+                setActiveIndex(
+                  (i) => (i - 1 + uniqueImages.length) % uniqueImages.length
+                )
+              }
+              className="absolute left-4 z-10 border border-strong bg-surface/80"
+            >
+              <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
+            </IconButton>
+            <IconButton
+              label="Foto berikutnya"
+              onClick={() =>
+                setActiveIndex((i) => (i + 1) % uniqueImages.length)
+              }
+              className="absolute right-4 z-10 border border-strong bg-surface/80"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
+            </IconButton>
+          </>
+        )}
 
-          <div
-            className="relative h-[80vh] w-full max-w-3xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <Image
-              src={activeImage}
-              alt={productName}
-              fill
-              sizes="90vw"
-              className="object-contain"
-              priority
-            />
-          </div>
+        <div className="relative h-full w-full">
+          <Image
+            src={activeImage}
+            alt={productName}
+            fill
+            sizes="90vw"
+            className="object-contain"
+            priority
+          />
         </div>
-      )}
+      </Dialog>
     </div>
   );
 }

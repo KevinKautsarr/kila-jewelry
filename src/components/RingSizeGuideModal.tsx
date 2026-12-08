@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Ruler, X } from "lucide-react";
+import { useState } from "react";
+import { Ruler } from "lucide-react";
+import Dialog from "@/src/components/ui/Dialog";
 
 const ringSizes = [
   { size: "5", diameter: "15.7 mm", circumference: "49.3 mm" },
@@ -14,20 +15,6 @@ const ringSizes = [
 export default function RingSizeGuideModal() {
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
   return (
     <>
       <button
@@ -39,65 +26,42 @@ export default function RingSizeGuideModal() {
         Panduan Ukuran Cincin
       </button>
 
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-6 backdrop-blur-sm"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Panduan Ukuran Cincin"
-          onClick={() => setOpen(false)}
-        >
-          <div
-            onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md border border-control bg-surface p-6 sm:p-8"
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-xs uppercase tracking-widest text-accent">
-                  Size Guide
-                </p>
-                <h2 className="mt-1 font-serif text-2xl text-foreground">
-                  Panduan Ukuran Cincin
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Tutup panduan ukuran"
-                className="p-1 text-muted transition-colors hover:text-foreground"
-              >
-                <X className="h-5 w-5" strokeWidth={1.5} />
-              </button>
-            </div>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Panduan Ukuran Cincin"
+        side="center"
+        className="max-w-md"
+      >
+        <div className="p-6 sm:p-8">
+          <p className="eyebrow">Size Guide</p>
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            Lilitkan pita kertas di pangkal jari, tandai pertemuan ujungnya, lalu
+            ukur panjangnya dengan penggaris (lingkar jari).
+          </p>
 
-            <p className="mt-4 text-xs leading-relaxed text-muted">
-              Lilitkan pita kertas di pangkal jari, tandai pertemuan ujungnya,
-              lalu ukur panjangnya dengan penggaris (lingkar jari).
-            </p>
-
-            <table className="mt-6 w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
-                  <th className="py-2 font-normal">Ukuran (US)</th>
-                  <th className="py-2 font-normal">Diameter Dalam</th>
-                  <th className="py-2 font-normal">Lingkar Jari</th>
+          <table className="mt-6 w-full text-left text-sm">
+            <thead>
+              <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
+                <th className="py-2 font-normal">Ukuran (US)</th>
+                <th className="py-2 font-normal">Diameter Dalam</th>
+                <th className="py-2 font-normal">Lingkar Jari</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {ringSizes.map((row) => (
+                <tr key={row.size}>
+                  <td className="py-2.5 font-serif text-foreground">
+                    {row.size}
+                  </td>
+                  <td className="py-2.5 text-muted">{row.diameter}</td>
+                  <td className="py-2.5 text-muted">{row.circumference}</td>
                 </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {ringSizes.map((row) => (
-                  <tr key={row.size}>
-                    <td className="py-2.5 font-serif text-foreground">
-                      {row.size}
-                    </td>
-                    <td className="py-2.5 text-muted">{row.diameter}</td>
-                    <td className="py-2.5 text-muted">{row.circumference}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </table>
         </div>
-      )}
+      </Dialog>
     </>
   );
 }

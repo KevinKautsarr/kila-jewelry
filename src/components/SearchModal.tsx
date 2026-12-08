@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 import { Search, X } from "lucide-react";
 import { formatRupiah } from "@/src/lib/format";
+import Dialog from "@/src/components/ui/Dialog";
+import IconButton from "@/src/components/ui/IconButton";
 
 interface SearchProduct {
   id: string;
@@ -24,25 +25,10 @@ export default function SearchModal({
   onClose: () => void;
 }) {
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchProduct[]>([]);
   const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -80,106 +66,95 @@ export default function SearchModal({
     );
   };
 
+  const trimmedQuery = query.trim();
+  const statusText = loading
+    ? "Mencari..."
+    : trimmedQuery
+      ? results.length === 0
+        ? "Tidak ada produk yang cocok"
+        : `${results.length} hasil untuk '${trimmedQuery}'`
+      : "Koleksi Pilihan";
+
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-20 sm:pt-28"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Pencarian produk"
+    <Dialog
+      open={open}
+      onClose={onClose}
+      title="Pencarian produk"
+      hideHeader
+      side="center"
+      initialFocusRef={inputRef}
+      className="mt-16 max-w-xl self-start shadow-2xl sm:mt-24"
+    >
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-3 border-b border-subtle px-5 py-3"
+      >
+        <Search className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
+        <input
+          ref={inputRef}
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Cari kalung, cincin, sterling silver..."
+          aria-label="Kata kunci pencarian"
+          className="h-10 min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
+        />
+        <IconButton
+          label="Tutup pencarian"
+          onClick={onClose}
+          className="-mr-2 text-muted"
         >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={onClose}
-            className="fixed inset-0 bg-overlay backdrop-blur-sm"
-          />
+          <X className="h-4 w-4" strokeWidth={1.5} />
+        </IconButton>
+      </form>
 
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-xl border border-control bg-surface shadow-2xl"
-          >
-            <form
-              onSubmit={handleSubmit}
-              className="flex items-center gap-3 border-b border-subtle px-5 py-4"
-            >
-              <Search className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
-              <input
-                type="search"
-                autoFocus
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Cari kalung, cincin, sterling silver..."
-                aria-label="Kata kunci pencarian"
-                className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted"
-              />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Tutup pencarian"
-                className="p-1 text-muted transition-colors hover:text-foreground"
-              >
-                <X className="h-4 w-4" strokeWidth={1.5} />
-              </button>
-            </form>
+      <div className="max-h-96 overflow-y-auto p-4">
+        <p
+          aria-live="polite"
+          className="px-2 text-label uppercase text-muted"
+        >
+          {statusText}
+        </p>
 
-            <div className="max-h-96 overflow-y-auto p-4">
-              <p className="px-2 text-label uppercase tracking-widest text-muted">
-                {loading
-                  ? "Mencari..."
-                  : query.trim()
-                    ? `Hasil untuk "${query.trim()}"`
-                    : "Koleksi Pilihan"}
-              </p>
-
-              {!loading && results.length === 0 ? (
-                <p className="px-2 py-8 text-center text-sm text-muted">
-                  Tidak ada produk yang cocok.
-                </p>
-              ) : (
-                <ul className="mt-3 divide-y divide-white/10">
-                  {results.map((product) => (
-                    <li key={product.id}>
-                      <Link
-                        href={`/produk/${product.id}`}
-                        onClick={onClose}
-                        className="flex items-center gap-4 px-2 py-3 transition-colors hover:bg-surface-2"
-                      >
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-subtle bg-background">
-                          <Image
-                            src={product.image}
-                            alt={product.name}
-                            fill
-                            sizes="48px"
-                            className="object-cover"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-serif text-sm text-foreground">
-                            {product.name}
-                          </p>
-                          <p className="text-label uppercase tracking-widest text-muted">
-                            {product.category}
-                          </p>
-                        </div>
-                        <p className="shrink-0 text-xs text-accent">
-                          {formatRupiah(product.price)}
-                        </p>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+        {!loading && results.length === 0 ? (
+          <p className="px-2 py-8 text-center text-sm text-muted">
+            Tidak ada produk yang cocok.
+          </p>
+        ) : (
+          <ul className="mt-3 divide-y divide-white/10">
+            {results.map((product) => (
+              <li key={product.id}>
+                <Link
+                  href={`/produk/${product.id}`}
+                  onClick={onClose}
+                  className="flex items-center gap-4 px-2 py-3 transition-colors hover:bg-surface-2"
+                >
+                  <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-subtle bg-background">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="48px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-serif text-sm text-foreground">
+                      {product.name}
+                    </p>
+                    <p className="text-label uppercase text-muted">
+                      {product.category}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-xs text-accent">
+                    {formatRupiah(product.price)}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </Dialog>
   );
 }

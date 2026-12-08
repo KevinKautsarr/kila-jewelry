@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
-import { SessionProvider } from "next-auth/react";
+import Providers from "@/src/components/Providers";
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
-import { CartProvider } from "@/src/context/CartContext";
-import { WishlistProvider } from "@/src/context/WishlistContext";
-import { ToastProvider } from "@/src/context/ToastContext";
 import CartDrawer from "@/src/components/CartDrawer";
 import "./globals.css";
 
@@ -64,18 +61,20 @@ export default function RootLayout({
       className={`${playfairDisplay.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SessionProvider>
-          <ToastProvider>
-            <WishlistProvider>
-              <CartProvider>
-                <Navbar />
-                <main className="flex flex-1 flex-col">{children}</main>
-                <Footer />
-                <CartDrawer />
-              </CartProvider>
-            </WishlistProvider>
-          </ToastProvider>
-        </SessionProvider>
+        <a
+          href="#konten"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:border focus:border-accent focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-background"
+        >
+          Lewati ke konten
+        </a>
+        <Providers>
+          <Navbar />
+          <main id="konten" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+            {children}
+          </main>
+          <Footer />
+          <CartDrawer />
+        </Providers>
       </body>
     </html>
   );

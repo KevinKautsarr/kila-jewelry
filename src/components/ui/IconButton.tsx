@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode, Ref } from "react";
 
 interface BaseIconButtonProps {
   label: string;
@@ -11,11 +11,13 @@ interface BaseIconButtonProps {
 type IconButtonAsButton = BaseIconButtonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, keyof BaseIconButtonProps> & {
     href?: undefined;
+    ref?: Ref<HTMLButtonElement>;
   };
 
 type IconButtonAsLink = BaseIconButtonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, keyof BaseIconButtonProps> & {
     href: string;
+    ref?: Ref<HTMLAnchorElement>;
   };
 
 export type IconButtonProps = IconButtonAsButton | IconButtonAsLink;
