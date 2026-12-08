@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
+import { categories } from "@/src/lib/categories";
 import AddToCartButton from "@/src/components/AddToCartButton";
 import ProductGallery from "@/src/components/ProductGallery";
 import ProductCard from "@/src/components/ProductCard";
-import RingSizeGuideModal from "@/src/components/RingSizeGuideModal";
+import TrustRow from "@/src/components/TrustRow";
+import ProductSpecsAccordion from "@/src/components/ProductSpecsAccordion";
 import RecentlyViewedTracker from "@/src/components/RecentlyViewedTracker";
 import RecentlyViewedSection from "@/src/components/RecentlyViewedSection";
 
@@ -81,6 +83,9 @@ export default async function ProductPage({
 
   const relatedProducts = [...sameCategory, ...fallbackProducts];
   const galleryImages = [product.image, ...(product.images ?? [])];
+  const categoryLabel =
+    categories.find((c) => c.value === product.category)?.label ??
+    product.category;
 
   const specs = [
     { label: "Material", value: product.material },
@@ -122,19 +127,36 @@ export default async function ProductPage({
         }}
       />
 
-      <Link
-        href="/katalog"
-        className="text-sm text-muted transition-colors hover:text-foreground"
+      <nav
+        aria-label="Breadcrumb"
+        className="flex flex-wrap items-center gap-2 text-xs text-muted"
       >
-        &larr; Kembali ke Koleksi
-      </Link>
+        <Link href="/" className="transition-colors hover:text-accent">
+          Beranda
+        </Link>
+        <span aria-hidden="true">/</span>
+        <Link href="/katalog" className="transition-colors hover:text-accent">
+          Koleksi
+        </Link>
+        <span aria-hidden="true">/</span>
+        <Link
+          href={`/katalog?kategori=${product.category}`}
+          className="transition-colors hover:text-accent"
+        >
+          {categoryLabel}
+        </Link>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" className="text-foreground">
+          {product.name}
+        </span>
+      </nav>
 
-      <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         <ProductGallery images={galleryImages} productName={product.name} />
 
         <div className="flex flex-col justify-center">
           <p className="text-xs uppercase tracking-widest text-accent">
-            {product.category}
+            {categoryLabel}
           </p>
           <h1 className="mt-3 font-serif text-3xl text-foreground sm:text-4xl">
             {product.name}
@@ -151,25 +173,11 @@ export default async function ProductPage({
           </p>
           <p className="mt-6 max-w-md text-muted">{product.description}</p>
 
-          {product.category === "cincin" && <RingSizeGuideModal />}
-
           <AddToCartButton product={product} />
 
-          <dl className="mt-12 divide-y divide-white/10 border-y border-subtle">
-            {specs.map((spec) => (
-              <div
-                key={spec.label}
-                className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-3 sm:gap-4"
-              >
-                <dt className="text-xs uppercase tracking-widest text-muted">
-                  {spec.label}
-                </dt>
-                <dd className="text-sm text-foreground sm:col-span-2">
-                  {spec.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <TrustRow productName={product.name} />
+
+          <ProductSpecsAccordion specs={specs} />
         </div>
       </div>
 

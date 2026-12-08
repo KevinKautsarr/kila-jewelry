@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/src/components/PageHeader";
 import FadeIn from "@/src/components/FadeIn";
+import { RETURN_DAYS } from "@/src/lib/policy";
 
 export const metadata: Metadata = {
   title: "Kebijakan Pengembalian",
@@ -24,7 +25,7 @@ export default function PengembalianPage() {
             Syarat &amp; Jangka Waktu
           </h2>
           <p className="mt-3 text-sm leading-relaxed">
-            Pengembalian dapat diajukan dalam waktu 14 hari sejak pesanan
+            Pengembalian dapat diajukan dalam waktu {RETURN_DAYS} hari sejak pesanan
             diterima. Produk harus dalam kondisi belum dipakai, tidak rusak,
             dan disertai kemasan asli beserta bukti pembelian.
           </p>

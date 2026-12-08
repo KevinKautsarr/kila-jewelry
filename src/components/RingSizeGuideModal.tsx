@@ -12,7 +12,11 @@ const ringSizes = [
   { size: "9", diameter: "18.9 mm", circumference: "59.5 mm" },
 ];
 
-export default function RingSizeGuideModal() {
+export default function RingSizeGuideModal({
+  compact = false,
+}: {
+  compact?: boolean;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -20,10 +24,12 @@ export default function RingSizeGuideModal() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-widest text-accent underline underline-offset-4 transition-colors hover:text-accent-hover"
+        className={`${
+          compact ? "" : "mt-4 "
+        }inline-flex items-center gap-1.5 text-label uppercase text-accent underline underline-offset-4 transition-colors hover:text-accent-hover`}
       >
-        <Ruler className="h-3.5 w-3.5" strokeWidth={1.5} />
-        Panduan Ukuran Cincin
+        <Ruler aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
+        Panduan ukuran
       </button>
 
       <Dialog

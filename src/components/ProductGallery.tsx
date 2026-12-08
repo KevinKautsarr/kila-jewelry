@@ -19,80 +19,166 @@ export default function ProductGallery({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isZoomed, setIsZoomed] = useState(false);
   const lightboxCloseRef = useRef<HTMLButtonElement>(null);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
 
-  const safeIndex = activeIndex < uniqueImages.length ? activeIndex : 0;
+  const total = uniqueImages.length;
+  const safeIndex = activeIndex < total ? activeIndex : 0;
   const activeImage = uniqueImages[safeIndex];
 
   useEffect(() => {
-    if (!isZoomed || uniqueImages.length <= 1) return;
+    if (!isZoomed || total <= 1) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "ArrowRight") {
-        setActiveIndex((i) => (i + 1) % uniqueImages.length);
+        setActiveIndex((i) => (i + 1) % total);
       } else if (event.key === "ArrowLeft") {
-        setActiveIndex((i) => (i - 1 + uniqueImages.length) % uniqueImages.length);
+        setActiveIndex((i) => (i - 1 + total) % total);
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isZoomed, uniqueImages.length]);
+  }, [isZoomed, total]);
 
   if (!activeImage) return null;
 
+  const handleMobileScroll = () => {
+    const container = mobileScrollRef.current;
+    if (!container || container.clientWidth === 0) return;
+    const nextIndex = Math.round(container.scrollLeft / container.clientWidth);
+    if (nextIndex >= 0 && nextIndex < total && nextIndex !== safeIndex) {
+      setActiveIndex(nextIndex);
+    }
+  };
+
+  const scrollToSlide = (index: number) => {
+    setActiveIndex(index);
+    const container = mobileScrollRef.current;
+    if (!container) return;
+    container.scrollTo({
+      left: index * container.clientWidth,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div>
-      <div className="group relative aspect-square overflow-hidden border border-subtle bg-surface">
-        <button
-          type="button"
-          onClick={() => setIsZoomed(true)}
-          aria-label={`Perbesar gambar ${productName}`}
-          className="relative h-full w-full cursor-zoom-in"
+      {/* Mobile: horizontal scroll-snap gallery */}
+      <div className="sm:hidden">
+        <div
+          ref={mobileScrollRef}
+          onScroll={handleMobileScroll}
+          className="flex snap-x snap-mandatory overflow-x-auto border border-subtle bg-surface [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <Image
-            src={activeImage}
-            alt={`${productName} — tampak ${safeIndex + 1}`}
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            priority
-          />
-          <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-white/20 bg-overlay px-3 py-1.5 text-xs text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-            <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} />
-            Perbesar
-          </span>
-        </button>
-      </div>
-
-      {uniqueImages.length > 1 && (
-        <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
-          {uniqueImages.map((src, index) => {
-            const isActive = index === safeIndex;
-            return (
+          {uniqueImages.map((src, index) => (
+            <div
+              key={src}
+              className="relative aspect-square w-full shrink-0 snap-center"
+            >
               <button
-                key={src}
                 type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Lihat foto ${index + 1} ${productName}`}
-                aria-current={isActive ? "true" : undefined}
-                className={`relative aspect-square overflow-hidden border bg-surface transition-colors ${
-                  isActive
-                    ? "border-accent"
-                    : "border-control opacity-60 hover:opacity-100"
-                }`}
+                onClick={() => {
+                  setActiveIndex(index);
+                  setIsZoomed(true);
+                }}
+                aria-label={`Perbesar ${productName} — foto ${index + 1} dari ${total}`}
+                className="relative h-full w-full"
               >
                 <Image
                   src={src}
-                  alt={`${productName} thumbnail ${index + 1}`}
+                  alt={`${productName} — foto ${index + 1} dari ${total}`}
                   fill
-                  sizes="120px"
+                  sizes="100vw"
                   className="object-cover"
+                  priority={index === 0}
                 />
               </button>
-            );
-          })}
+            </div>
+          ))}
         </div>
-      )}
+
+        {total > 1 && (
+          <div
+            className="mt-3 flex items-center justify-center gap-2"
+            aria-label="Indikator foto"
+          >
+            {uniqueImages.map((src, index) => {
+              const isActive = index === safeIndex;
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => scrollToSlide(index)}
+                  aria-label={`Lihat foto ${index + 1} dari ${total}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className="flex h-6 w-6 items-center justify-center"
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                      isActive ? "bg-accent" : "bg-white/25"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+
+      {/* Desktop: main frame + thumbnail strip */}
+      <div className="hidden sm:block">
+        <div className="group relative aspect-square overflow-hidden border border-subtle bg-surface">
+          <button
+            type="button"
+            onClick={() => setIsZoomed(true)}
+            aria-label={`Perbesar gambar ${productName}`}
+            className="relative h-full w-full cursor-zoom-in"
+          >
+            <Image
+              src={activeImage}
+              alt={`${productName} — foto ${safeIndex + 1} dari ${total}`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              priority
+            />
+            <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-white/20 bg-overlay px-3 py-1.5 text-xs text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+              <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} />
+              Perbesar
+            </span>
+          </button>
+        </div>
+
+        {total > 1 && (
+          <div className="mt-4 grid grid-cols-4 gap-3 sm:grid-cols-5">
+            {uniqueImages.map((src, index) => {
+              const isActive = index === safeIndex;
+              return (
+                <button
+                  key={src}
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  aria-label={`Lihat foto ${index + 1} dari ${total}`}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative aspect-square overflow-hidden border bg-surface transition-colors ${
+                    isActive
+                      ? "border-accent"
+                      : "border-control opacity-60 hover:opacity-100"
+                  }`}
+                >
+                  <Image
+                    src={src}
+                    alt={`${productName} — foto ${index + 1} dari ${total}`}
+                    fill
+                    sizes="120px"
+                    className="object-cover"
+                  />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
 
       <Dialog
         open={isZoomed}
@@ -112,24 +198,18 @@ export default function ProductGallery({
           <X className="h-5 w-5" strokeWidth={1.5} />
         </IconButton>
 
-        {uniqueImages.length > 1 && (
+        {total > 1 && (
           <>
             <IconButton
               label="Foto sebelumnya"
-              onClick={() =>
-                setActiveIndex(
-                  (i) => (i - 1 + uniqueImages.length) % uniqueImages.length
-                )
-              }
+              onClick={() => setActiveIndex((i) => (i - 1 + total) % total)}
               className="absolute left-4 z-10 border border-strong bg-surface/80"
             >
               <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
             </IconButton>
             <IconButton
               label="Foto berikutnya"
-              onClick={() =>
-                setActiveIndex((i) => (i + 1) % uniqueImages.length)
-              }
+              onClick={() => setActiveIndex((i) => (i + 1) % total)}
               className="absolute right-4 z-10 border border-strong bg-surface/80"
             >
               <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
@@ -140,7 +220,7 @@ export default function ProductGallery({
         <div className="relative h-full w-full">
           <Image
             src={activeImage}
-            alt={productName}
+            alt={`${productName} — foto ${safeIndex + 1} dari ${total}`}
             fill
             sizes="90vw"
             className="object-contain"

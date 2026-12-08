@@ -16,7 +16,7 @@ export default function ProductCard({
   headingLevel?: "h2" | "h3";
 }) {
   return (
-    <Link href={`/produk/${product.id}`} className="group block">
+    <article className="group relative">
       <div className="relative aspect-square overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
         <div className="card-image-zoom relative h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]">
           <Image
@@ -24,7 +24,7 @@ export default function ProductCard({
             alt={product.name}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-            className={`object-cover ${product.stock <= 0 ? "opacity-50" : ""}`}
+            className={`object-cover ${product.stock <= 0 ? "grayscale-[60%]" : ""}`}
             priority={priority}
           />
         </div>
@@ -47,10 +47,20 @@ export default function ProductCard({
       <div className="mt-3 space-y-1 sm:mt-4">
         <p className="text-label uppercase text-muted">{product.category}</p>
         <HeadingTag className="line-clamp-2 font-serif text-sm text-foreground sm:text-lg">
-          {product.name}
+          <Link
+            href={`/produk/${product.id}`}
+            className="after:absolute after:inset-0"
+          >
+            {product.name}
+          </Link>
         </HeadingTag>
         <p className="text-sm text-foreground">{formatRupiah(product.price)}</p>
+        {product.stock <= 0 ? (
+          <p className="text-xs text-subtle">Stok habis</p>
+        ) : product.stock <= 3 ? (
+          <p className="text-xs text-accent">Sisa {product.stock}</p>
+        ) : null}
       </div>
-    </Link>
+    </article>
   );
 }
