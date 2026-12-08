@@ -80,6 +80,17 @@ npx prisma db seed
 npm run dev
 ```
 
+### Testing
+
+```bash
+# Unit tests (Vitest)
+npm test
+
+# End-to-end, accessibility (axe WCAG 2.2 AA), and visual regression tests (Playwright)
+npm run build
+npm run test:e2e
+```
+
 Open [http://localhost:3000](http://localhost:3000).
 
 > **Note:** `prisma generate` runs automatically via a `postinstall` script, so the generated Prisma Client (output to `src/generated/prisma`) is always in sync after `npm install` — this matters on platforms like Vercel where dependency installs are cached.

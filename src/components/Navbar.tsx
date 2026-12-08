@@ -98,7 +98,11 @@ export default function Navbar() {
             )}
           </IconButton>
 
-          <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="inline-flex min-h-11 items-center"
+          >
             <Wordmark className="h-7" />
           </Link>
         </div>

@@ -21,14 +21,14 @@ export default function AuthMenu() {
   }, []);
 
   if (status === "loading") {
-    return <div className="h-5 w-5" />;
+    return <div className="h-11 w-11" />;
   }
 
   if (!session) {
     return (
       <Link
         href="/login"
-        className="text-sm text-foreground transition-opacity hover:opacity-70"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-sm text-foreground transition-opacity hover:text-accent"
       >
         Masuk
       </Link>
@@ -41,7 +41,7 @@ export default function AuthMenu() {
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label="Menu akun"
-        className="flex items-center gap-2 text-foreground transition-opacity hover:opacity-70"
+        className="flex h-11 w-11 items-center justify-center text-foreground transition-colors hover:text-accent"
       >
         <User aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
       </button>
