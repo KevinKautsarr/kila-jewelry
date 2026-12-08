@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import Providers from "@/src/components/Providers";
+import AnnouncementBar from "@/src/components/AnnouncementBar";
 import Navbar from "@/src/components/Navbar";
 import Footer from "@/src/components/Footer";
 import CartDrawer from "@/src/components/CartDrawer";
+import FloatingWhatsAppButton from "@/src/components/FloatingWhatsAppButton";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -59,12 +61,14 @@ export default function RootLayout({
           Lewati ke konten
         </a>
         <Providers>
+          <AnnouncementBar />
           <Navbar />
           <main id="konten" tabIndex={-1} className="flex flex-1 flex-col outline-none">
             {children}
           </main>
           <Footer />
           <CartDrawer />
+          <FloatingWhatsAppButton />
         </Providers>
       </body>
     </html>

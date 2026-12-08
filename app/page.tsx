@@ -4,6 +4,8 @@ import { Gift, ShieldCheck, Sparkles } from "lucide-react";
 import Hero from "@/src/components/Hero";
 import ProductGrid from "@/src/components/ProductGrid";
 import { prisma } from "@/src/lib/prisma";
+import { testimonials } from "@/src/data/testimonials";
+import Button from "@/src/components/ui/Button";
 
 const pillars = [
   {
@@ -144,12 +146,39 @@ export default async function Home() {
         <ProductGrid products={featuredProducts} />
 
         <div className="mt-16 flex justify-center">
-          <Link
-            href="/katalog"
-            className="inline-flex items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
-          >
+          <Button href="/katalog" variant="primary" size="lg">
             Lihat Semua Koleksi
-          </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl border-t border-subtle px-6 py-24 sm:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-xl">
+            <p className="eyebrow">Cerita Pemakai</p>
+            <h2 className="mt-2 font-serif text-3xl text-foreground sm:text-4xl">
+              Kesan Pertama
+            </h2>
+          </div>
+          <p className="text-label uppercase text-subtle">
+            Contoh untuk portofolio
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {testimonials.map((item) => (
+            <figure
+              key={item.id}
+              className="flex flex-col justify-between border border-subtle bg-surface p-6 sm:p-8"
+            >
+              <blockquote className="text-sm leading-relaxed text-foreground">
+                &ldquo;{item.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-6 border-t border-subtle pt-4 text-label uppercase text-muted">
+                {item.author} &middot; {item.city}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
     </>

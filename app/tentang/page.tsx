@@ -138,6 +138,42 @@ export default function TentangPage() {
           Jelajahi Koleksi
         </Link>
       </motion.div>
+
+      <section className="mt-24 border-t border-subtle pt-16">
+        <p className="eyebrow">Panduan Material</p>
+        <h2 className="mt-2 font-serif text-2xl text-foreground sm:text-3xl">
+          Perawatan Perak 925
+        </h2>
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          <div className="border border-subtle bg-surface p-6">
+            <h3 className="font-serif text-lg text-foreground">
+              1. Simpan di Tempat Kering
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Letakkan perhiasan di kotak beludru atau pouch tertutup saat tidak
+              dipakai untuk memperlambat oksidasi alami.
+            </p>
+          </div>
+          <div className="border border-subtle bg-surface p-6">
+            <h3 className="font-serif text-lg text-foreground">
+              2. Hindari Bahan Kimia
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Lepaskan sebelum berenang, mandi, atau menyemprotkan parfum dan
+              lotion agar lapisan rhodium tetap jernih.
+            </p>
+          </div>
+          <div className="border border-subtle bg-surface p-6">
+            <h3 className="font-serif text-lg text-foreground">
+              3. Poles dengan Kain Lembut
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              Usap perlahan dengan kain microfiber khusus perak secara berkala
+              untuk mengembalikan kilau alaminya.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
