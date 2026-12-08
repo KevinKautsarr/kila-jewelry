@@ -147,7 +147,11 @@ export default async function KatalogPage({
         </div>
       ) : (
         <>
-          <ProductGrid products={products} headingLevel="h2" />
+          <ProductGrid
+            products={products}
+            headingLevel="h2"
+            skipInitialCount={currentPage === 1 ? 6 : 0}
+          />
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}

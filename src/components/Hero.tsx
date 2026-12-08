@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Button from "@/src/components/ui/Button";
 
 export default function Hero() {
@@ -20,12 +17,7 @@ export default function Hero() {
       </div>
 
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 lg:grid-cols-2">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col items-center text-center lg:items-start lg:text-left"
-        >
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <h1 className="font-serif text-4xl leading-tight text-foreground sm:text-6xl">
             Keanggunan dalam Setiap Detail
           </h1>
@@ -34,24 +26,12 @@ export default function Hero() {
             dengan kilau yang senyap.
           </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="mt-10"
-          >
-            <Button href="/katalog" variant="primary" size="lg">
-              Lihat Koleksi
-            </Button>
-          </motion.div>
-        </motion.div>
+          <Button href="/katalog" variant="primary" size="lg" className="mt-10">
+            Lihat Koleksi
+          </Button>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-          className="relative hidden aspect-square border border-subtle bg-surface lg:block"
-        >
+        <div className="relative hidden aspect-square border border-subtle bg-surface lg:block">
           <Image
             src="/products/cincin-1.png"
             alt="Cincin perak KILA"
@@ -60,7 +40,7 @@ export default function Hero() {
             sizes="50vw"
             className="object-cover"
           />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

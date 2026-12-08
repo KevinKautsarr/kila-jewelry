@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import type { Product } from "@/src/generated/prisma/client";
 import { formatRupiah } from "@/src/lib/format";
 import WishlistButton from "@/src/components/WishlistButton";
@@ -19,11 +18,7 @@ export default function ProductCard({
   return (
     <Link href={`/produk/${product.id}`} className="group block">
       <div className="relative aspect-square overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
-        <motion.div
-          className="relative h-full w-full"
-          whileHover={{ scale: 1.05 }}
-          transition={{ duration: 0.4, ease: "easeOut" }}
-        >
+        <div className="card-image-zoom relative h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]">
           <Image
             src={product.image}
             alt={product.name}
@@ -32,14 +27,14 @@ export default function ProductCard({
             className={`object-cover ${product.stock <= 0 ? "opacity-50" : ""}`}
             priority={priority}
           />
-        </motion.div>
+        </div>
 
         {product.stock <= 0 ? (
-          <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-label uppercase tracking-widest text-muted">
+          <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-label uppercase text-muted">
             Habis
           </span>
         ) : product.stock <= 3 ? (
-          <span className="absolute left-3 top-3 border border-accent/50 bg-surface/90 px-2.5 py-1 text-label uppercase tracking-widest text-accent">
+          <span className="absolute left-3 top-3 border border-accent/50 bg-surface/90 px-2.5 py-1 text-label uppercase text-accent">
             Tersisa {product.stock}
           </span>
         ) : null}

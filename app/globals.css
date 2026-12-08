@@ -99,6 +99,12 @@ textarea:focus-visible,
   outline-offset: 2px;
 }
 
+@media (hover: hover) {
+  .group:hover .card-image-zoom {
+    transform: scale(1.03);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -32,21 +32,12 @@ export const metadata: Metadata = {
     description:
       "Butik perhiasan minimalis dengan tema gelap yang mewah — kalung, cincin, anting, dan gelang yang senyap namun berkesan.",
     url: "https://kilajewelry.vercel.app",
-    images: [
-      {
-        url: "/wordmark.png",
-        width: 2084,
-        height: 2016,
-        alt: "KILA",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "KILA | Perhiasan Minimalis Mewah",
     description:
       "Butik perhiasan minimalis dengan tema gelap yang mewah — kalung, cincin, anting, dan gelang yang senyap namun berkesan.",
-    images: ["/wordmark.png"],
   },
 };
 

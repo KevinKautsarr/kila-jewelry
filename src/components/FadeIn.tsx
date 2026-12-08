@@ -2,13 +2,14 @@
 
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { DURATION_SLOW, EASE_OUT } from "@/src/lib/motion";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0.001, y: 16 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: "easeOut" as const },
+    transition: { duration: DURATION_SLOW, ease: EASE_OUT },
   },
 };
 
@@ -16,21 +17,18 @@ export default function FadeIn({
   children,
   delay = 0,
   className,
-  viewportTrigger = false,
 }: {
   children: ReactNode;
   delay?: number;
   className?: string;
-  viewportTrigger?: boolean;
 }) {
   return (
     <motion.div
       initial="hidden"
-      {...(viewportTrigger
-        ? { whileInView: "show", viewport: { once: true, margin: "-80px" } }
-        : { animate: "show" })}
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
       variants={fadeUp}
-      transition={{ duration: 0.7, ease: "easeOut", delay }}
+      transition={{ duration: DURATION_SLOW, ease: EASE_OUT, delay }}
       className={className}
     >
       {children}

@@ -1,19 +1,24 @@
-import Image from "next/image";
-
+// TODO: Ganti dengan path <svg> logo vektor asli KILA jika aset SVG tersedia.
 export default function Wordmark({ className = "h-7" }: { className?: string }) {
   return (
-    <span
-      className={`relative inline-block w-auto overflow-hidden ${className}`}
-      style={{ aspectRatio: "2.84 / 1" }}
+    <svg
+      viewBox="0 0 112 36"
+      fill="none"
+      role="img"
+      aria-label="KILA"
+      className={`w-auto text-foreground ${className}`}
     >
-      <Image
-        src="/wordmark.png"
-        alt="KILA"
-        fill
-        sizes="160px"
-        className="object-cover mix-blend-screen"
-        priority
-      />
-    </span>
+      <text
+        x="0"
+        y="28"
+        fill="currentColor"
+        fontFamily="var(--font-playfair-display), Georgia, serif"
+        fontSize="30"
+        fontWeight="500"
+        letterSpacing="6"
+      >
+        KILA
+      </text>
+    </svg>
   );
 }
