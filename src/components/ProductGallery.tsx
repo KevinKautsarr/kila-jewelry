@@ -47,7 +47,7 @@ export default function ProductGallery({
 
   return (
     <div>
-      <div className="group relative aspect-square overflow-hidden border border-white/10 bg-surface">
+      <div className="group relative aspect-square overflow-hidden border border-subtle bg-surface">
         <button
           type="button"
           onClick={() => setIsZoomed(true)}
@@ -62,7 +62,7 @@ export default function ProductGallery({
             className="object-cover transition-transform duration-500 group-hover:scale-105"
             priority
           />
-          <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-white/20 bg-black/70 px-3 py-1.5 text-xs text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+          <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 border border-white/20 bg-overlay px-3 py-1.5 text-xs text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
             <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} />
             Perbesar
           </span>
@@ -83,7 +83,7 @@ export default function ProductGallery({
                 className={`relative aspect-square overflow-hidden border bg-surface transition-colors ${
                   isActive
                     ? "border-accent"
-                    : "border-white/15 opacity-60 hover:opacity-100"
+                    : "border-control opacity-60 hover:opacity-100"
                 }`}
               >
                 <Image
@@ -101,7 +101,7 @@ export default function ProductGallery({
 
       {isZoomed && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={`Galeri ${productName}`}

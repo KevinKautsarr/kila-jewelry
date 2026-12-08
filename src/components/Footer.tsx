@@ -31,7 +31,7 @@ const footerColumns = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-surface/50">
+    <footer className="border-t border-subtle bg-surface/50">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
         <div className="flex flex-col gap-12 sm:flex-row sm:justify-between">
           <div className="max-w-xs">
@@ -67,7 +67,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-white/10 pt-8 text-center text-xs text-muted">
+        <div className="mt-16 border-t border-subtle pt-8 text-center text-xs text-muted">
           &copy; {new Date().getFullYear()} KILA. All rights reserved.
         </div>
       </div>

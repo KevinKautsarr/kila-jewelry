@@ -31,7 +31,7 @@ export default function Pagination({
   return (
     <nav
       aria-label="Navigasi halaman"
-      className="mt-12 flex items-center justify-between border-t border-white/10 pt-6 text-xs uppercase tracking-widest"
+      className="mt-12 flex items-center justify-between border-t border-subtle pt-6 text-xs uppercase tracking-widest"
     >
       {prevPage ? (
         <Link
@@ -41,7 +41,7 @@ export default function Pagination({
           &larr; Sebelumnya
         </Link>
       ) : (
-        <span className="border border-white/10 px-4 py-2 text-muted/40">
+        <span className="border border-subtle px-4 py-2 text-subtle">
           &larr; Sebelumnya
         </span>
       )}
@@ -58,7 +58,7 @@ export default function Pagination({
           Berikutnya &rarr;
         </Link>
       ) : (
-        <span className="border border-white/10 px-4 py-2 text-muted/40">
+        <span className="border border-subtle px-4 py-2 text-subtle">
           Berikutnya &rarr;
         </span>
       )}

@@ -29,7 +29,7 @@ export default function CategoryFilter({
         className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
           !activeCategory
             ? "border-accent bg-accent font-medium text-background"
-            : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+            : "border-control text-muted hover:border-accent/60 hover:text-foreground"
         }`}
       >
         Semua
@@ -41,7 +41,7 @@ export default function CategoryFilter({
           className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
             activeCategory === category.value
               ? "border-accent bg-accent font-medium text-background"
-              : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
           }`}
         >
           {category.label}

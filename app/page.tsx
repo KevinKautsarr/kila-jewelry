@@ -63,7 +63,7 @@ export default async function Home() {
     <>
       <Hero />
 
-      <section className="border-y border-white/10 bg-surface/60">
+      <section className="border-y border-subtle bg-surface/60">
         <div className="mx-auto grid w-full max-w-6xl grid-cols-1 divide-y divide-white/10 px-6 sm:px-10 md:grid-cols-3 md:divide-x md:divide-y-0">
           {pillars.map((pillar) => {
             const Icon = pillar.icon;
@@ -104,7 +104,7 @@ export default async function Home() {
             <Link
               key={item.label}
               href={item.href}
-              className="group relative aspect-[4/5] overflow-hidden border border-white/10 bg-surface transition-colors duration-300 hover:border-accent/60"
+              className="group relative aspect-[4/5] overflow-hidden border border-subtle bg-surface transition-colors duration-300 hover:border-accent/60"
             >
               <Image
                 src={item.image}
@@ -115,7 +115,7 @@ export default async function Home() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6">
-                <p className="text-[11px] uppercase tracking-widest text-accent">
+                <p className="text-label uppercase tracking-widest text-accent">
                   Koleksi
                 </p>
                 <h3 className="mt-1 font-serif text-2xl text-foreground">
@@ -128,7 +128,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl border-t border-white/10 px-6 py-24 sm:px-10">
+      <section className="mx-auto w-full max-w-6xl border-t border-subtle px-6 py-24 sm:px-10">
         <div className="max-w-xl">
           <p className="text-xs uppercase tracking-widest text-accent">
             Pilihan Editor

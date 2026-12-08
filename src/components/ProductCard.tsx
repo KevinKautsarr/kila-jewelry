@@ -18,7 +18,7 @@ export default function ProductCard({
 }) {
   return (
     <Link href={`/produk/${product.id}`} className="group block">
-      <div className="relative aspect-square overflow-hidden border border-white/10 bg-surface transition-colors duration-300 group-hover:border-accent/60">
+      <div className="relative aspect-square overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
         <motion.div
           className="relative h-full w-full"
           whileHover={{ scale: 1.05 }}
@@ -35,11 +35,11 @@ export default function ProductCard({
         </motion.div>
 
         {product.stock <= 0 ? (
-          <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-[10px] uppercase tracking-widest text-muted">
+          <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-label uppercase tracking-widest text-muted">
             Habis
           </span>
         ) : product.stock <= 3 ? (
-          <span className="absolute left-3 top-3 border border-accent/50 bg-surface/90 px-2.5 py-1 text-[10px] uppercase tracking-widest text-accent">
+          <span className="absolute left-3 top-3 border border-accent/50 bg-surface/90 px-2.5 py-1 text-label uppercase tracking-widest text-accent">
             Tersisa {product.stock}
           </span>
         ) : null}

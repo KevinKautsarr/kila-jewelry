@@ -180,7 +180,7 @@ export default function CheckoutPage() {
                 required
                 value={effectiveNama}
                 onChange={(event) => setNama(event.target.value)}
-                className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+                className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
               />
             </div>
             <div>
@@ -196,7 +196,7 @@ export default function CheckoutPage() {
                 required
                 value={effectiveEmail}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+                className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
               />
             </div>
           </div>
@@ -214,7 +214,7 @@ export default function CheckoutPage() {
               required
               value={telepon}
               onChange={(event) => setTelepon(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -231,7 +231,7 @@ export default function CheckoutPage() {
               rows={3}
               value={alamat}
               onChange={(event) => setAlamat(event.target.value)}
-              className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -255,7 +255,7 @@ export default function CheckoutPage() {
               required
               value={kodePos}
               onChange={(event) => setKodePos(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -271,7 +271,7 @@ export default function CheckoutPage() {
               rows={2}
               value={catatan}
               onChange={(event) => setCatatan(event.target.value)}
-              className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -289,7 +289,7 @@ export default function CheckoutPage() {
                     className={`flex cursor-pointer items-start justify-between gap-4 border p-4 transition-colors ${
                       selected
                         ? "border-accent bg-surface"
-                        : "border-white/15 hover:border-accent/50"
+                        : "border-control hover:border-accent/50"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -328,7 +328,7 @@ export default function CheckoutPage() {
           </div>
 
           {error && (
-            <p role="alert" className="text-sm text-red-400">
+            <p role="alert" className="text-sm text-danger">
               {error}
             </p>
           )}
@@ -342,7 +342,7 @@ export default function CheckoutPage() {
           </button>
         </form>
 
-        <div className="h-fit border border-white/10 bg-surface p-8 lg:sticky lg:top-24">
+        <div className="h-fit border border-subtle bg-surface p-8 lg:sticky lg:top-24">
           <h2 className="font-serif text-xl text-foreground">
             Ringkasan Pesanan
           </h2>
@@ -363,7 +363,7 @@ export default function CheckoutPage() {
             ))}
           </ul>
 
-          <div className="mt-6 border-t border-white/10 pt-5">
+          <div className="mt-6 border-t border-subtle pt-5">
             <label
               htmlFor="promoCode"
               className="text-xs uppercase tracking-widest text-muted"
@@ -377,7 +377,7 @@ export default function CheckoutPage() {
                 placeholder="mis. KILA10"
                 value={promoInput}
                 onChange={(event) => setPromoInput(event.target.value)}
-                className="min-w-0 flex-1 border border-white/15 bg-transparent px-3 py-2 text-xs uppercase text-foreground outline-none transition-colors focus:border-white/40"
+                className="min-w-0 flex-1 border border-control bg-transparent px-3 py-2 text-xs uppercase text-foreground outline-none transition-colors focus:border-strong"
               />
               <button
                 type="button"
@@ -389,7 +389,7 @@ export default function CheckoutPage() {
               </button>
             </div>
             {promoError && (
-              <p className="mt-2 text-xs text-red-400">{promoError}</p>
+              <p className="mt-2 text-xs text-danger">{promoError}</p>
             )}
             {appliedPromo && (
               <div className="mt-2 flex items-center justify-between text-xs text-foreground">
@@ -410,7 +410,7 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm">
+          <div className="mt-6 space-y-2 border-t border-subtle pt-5 text-sm">
             <div className="flex items-center justify-between">
               <span className="text-muted">Subtotal</span>
               <span className="text-foreground">{formatRupiah(totalPrice)}</span>
@@ -431,7 +431,7 @@ export default function CheckoutPage() {
             )}
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm">
+          <div className="mt-4 flex items-center justify-between border-t border-subtle pt-4 text-sm">
             <span className="text-muted">Total</span>
             <span className="font-serif text-lg text-foreground">
               {formatRupiah(finalTotal)}

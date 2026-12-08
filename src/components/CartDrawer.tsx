@@ -53,7 +53,7 @@ export default function CartDrawer() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeDrawer}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-overlay backdrop-blur-sm"
           />
 
           <motion.aside
@@ -61,9 +61,9 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "tween", duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-surface text-foreground"
+            className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-subtle bg-surface text-foreground"
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-6 py-5">
+            <div className="flex items-center justify-between border-b border-subtle px-6 py-5">
               <div className="flex items-center gap-3">
                 <h2 className="font-serif text-xl text-foreground">Keranjang</h2>
                 {totalItems > 0 && (
@@ -86,7 +86,7 @@ export default function CartDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
                 <ShoppingBag
                   aria-hidden="true"
-                  className="h-10 w-10 text-muted/50"
+                  className="h-10 w-10 text-subtle"
                   strokeWidth={1.25}
                 />
                 <p className="mt-5 font-serif text-xl text-foreground">
@@ -115,7 +115,7 @@ export default function CartDrawer() {
                         <Link
                           href={`/produk/${product.id}`}
                           onClick={closeDrawer}
-                          className="relative h-20 w-20 shrink-0 overflow-hidden border border-white/10"
+                          className="relative h-20 w-20 shrink-0 overflow-hidden border border-subtle"
                         >
                           <Image
                             src={product.image}
@@ -152,7 +152,7 @@ export default function CartDrawer() {
                           </div>
 
                           <div className="mt-3 flex items-center justify-between">
-                            <div className="inline-flex items-center border border-white/15">
+                            <div className="inline-flex items-center border border-control">
                               <button
                                 type="button"
                                 onClick={() =>
@@ -188,7 +188,7 @@ export default function CartDrawer() {
                   </ul>
                 </div>
 
-                <div className="border-t border-white/10 px-6 py-6">
+                <div className="border-t border-subtle px-6 py-6">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-muted">Subtotal</span>
                     <span className="font-serif text-lg text-foreground">

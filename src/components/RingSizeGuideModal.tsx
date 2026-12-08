@@ -41,7 +41,7 @@ export default function RingSizeGuideModal() {
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-overlay p-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Panduan Ukuran Cincin"
@@ -49,7 +49,7 @@ export default function RingSizeGuideModal() {
         >
           <div
             onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-md border border-white/15 bg-surface p-6 sm:p-8"
+            className="w-full max-w-md border border-control bg-surface p-6 sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -77,7 +77,7 @@ export default function RingSizeGuideModal() {
 
             <table className="mt-6 w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/10 text-xs uppercase tracking-widest text-muted">
+                <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
                   <th className="py-2 font-normal">Ukuran (US)</th>
                   <th className="py-2 font-normal">Diameter Dalam</th>
                   <th className="py-2 font-normal">Lingkar Jari</th>

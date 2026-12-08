@@ -59,7 +59,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
           onClick={handleClick}
           disabled={outOfStock}
           aria-live="polite"
-          className="inline-flex w-fit items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-white/15 disabled:bg-transparent disabled:text-muted"
+          className="inline-flex w-fit items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-control disabled:bg-transparent disabled:text-muted"
         >
           {outOfStock
             ? "Stok Habis"

@@ -45,7 +45,7 @@ export default function ContactMessageActions({
         type="button"
         onClick={handleDelete}
         disabled={isPending}
-        className="text-red-400 underline transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="text-danger underline transition-opacity hover:opacity-80 disabled:opacity-50"
       >
         Hapus
       </button>

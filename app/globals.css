@@ -3,21 +3,82 @@
 :root {
   --background: #0a0a0a;
   --surface: #141414;
+  --surface-2: #1c1c1b;
   --foreground: #f5f5f0;
   --muted: #a3a3a0;
+  --text-subtle: #8a8a86;
   --accent: #c9a96e;
   --accent-hover: #e0c58f;
+  --border-subtle: rgb(255 255 255 / 0.10);
+  --border-control: #737370;
+  --border-strong: rgb(255 255 255 / 0.40);
+  --danger: #f87171;
+  --success: #86c7a0;
+  --overlay: rgb(0 0 0 / 0.75);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-overlay: var(--overlay);
   --font-serif: var(--font-playfair-display);
   --font-sans: var(--font-inter);
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.12em;
+  --text-label--font-weight: 500;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.6;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --duration-fast: var(--duration-fast);
+  --duration-base: var(--duration-base);
+  --duration-slow: var(--duration-slow);
+  --ease-out: var(--ease-out);
+}
+
+@utility text-subtle {
+  color: var(--text-subtle);
+}
+
+@utility border-subtle {
+  border-color: var(--border-subtle);
+}
+
+@utility border-control {
+  border-color: var(--border-control);
+}
+
+@utility border-strong {
+  border-color: var(--border-strong);
+}
+
+@utility eyebrow {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+html {
+  scroll-padding-top: var(--header-h, 72px);
 }
 
 body {
@@ -36,4 +97,17 @@ textarea:focus-visible,
 [tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }

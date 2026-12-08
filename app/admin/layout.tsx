@@ -27,7 +27,7 @@ export default async function AdminLayout({
       <div className="flex flex-col gap-8 sm:flex-row sm:gap-16">
         <aside className="sm:w-48 sm:shrink-0">
           <p className="font-serif text-xl text-foreground">Admin</p>
-          <nav className="mt-6 flex gap-6 border-b border-white/10 pb-4 sm:flex-col sm:gap-3 sm:border-b-0 sm:pb-0">
+          <nav className="mt-6 flex gap-6 border-b border-subtle pb-4 sm:flex-col sm:gap-3 sm:border-b-0 sm:pb-0">
             {adminNavLinks.map((link) => (
               <Link
                 key={link.href}

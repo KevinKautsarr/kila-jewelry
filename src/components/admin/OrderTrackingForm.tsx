@@ -67,7 +67,7 @@ export default function OrderTrackingForm({
             placeholder="mis. JNE Express"
             value={courier}
             onChange={(event) => setCourier(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
           <datalist id="kila-couriers">
             {couriers.map((item) => (
@@ -89,13 +89,13 @@ export default function OrderTrackingForm({
             placeholder="mis. JNE1234567890"
             value={trackingNumber}
             onChange={(event) => setTrackingNumber(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}

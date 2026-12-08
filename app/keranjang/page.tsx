@@ -41,7 +41,7 @@ export default function CartPage() {
           {items.map(({ product, variant, quantity }) => (
             <li
               key={`${product.id}::${variant ?? ""}`}
-              className="flex gap-5 border-b border-white/10 pb-8"
+              className="flex gap-5 border-b border-subtle pb-8"
             >
               <div className="relative h-24 w-24 shrink-0">
                 <Image
@@ -79,7 +79,7 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 border border-white/15 px-3 py-1.5">
+                  <div className="flex items-center gap-4 border border-control px-3 py-1.5">
                     <button
                       type="button"
                       aria-label="Kurangi jumlah"
@@ -110,7 +110,7 @@ export default function CartPage() {
           ))}
         </ul>
 
-        <div className="h-fit border border-white/10 bg-surface p-8 lg:sticky lg:top-24">
+        <div className="h-fit border border-subtle bg-surface p-8 lg:sticky lg:top-24">
           <h2 className="font-serif text-xl text-foreground">Ringkasan</h2>
           <div className="mt-6 flex items-center justify-between text-sm">
             <span className="text-muted">Total</span>

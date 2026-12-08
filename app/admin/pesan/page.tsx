@@ -36,7 +36,7 @@ export default async function AdminMessagesPage({
       </div>
 
       {messages.length === 0 ? (
-        <p className="mt-10 border border-white/10 p-8 text-center text-sm text-muted">
+        <p className="mt-10 border border-subtle p-8 text-center text-sm text-muted">
           Belum ada pesan dari halaman kontak.
         </p>
       ) : (
@@ -45,7 +45,7 @@ export default async function AdminMessagesPage({
             <li
               key={msg.id}
               className={`border p-6 ${
-                msg.isRead ? "border-white/10 opacity-75" : "border-white/30"
+                msg.isRead ? "border-subtle opacity-75" : "border-white/30"
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
@@ -55,7 +55,7 @@ export default async function AdminMessagesPage({
                       {msg.name}
                     </p>
                     {!msg.isRead && (
-                      <span className="border border-foreground px-2 py-0.5 text-[10px] uppercase tracking-widest text-foreground">
+                      <span className="border border-foreground px-2 py-0.5 text-label uppercase tracking-widest text-foreground">
                         Baru
                       </span>
                     )}
@@ -83,7 +83,7 @@ export default async function AdminMessagesPage({
                 {msg.message}
               </p>
 
-              <div className="mt-5 border-t border-white/10 pt-4">
+              <div className="mt-5 border-t border-subtle pt-4">
                 <ContactMessageActions id={msg.id} isRead={msg.isRead} />
               </div>
             </li>

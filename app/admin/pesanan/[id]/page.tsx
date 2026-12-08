@@ -92,11 +92,11 @@ export default async function AdminOrderDetailPage({
         </div>
       </div>
 
-      <div className="mt-10 border border-white/10 p-6">
+      <div className="mt-10 border border-subtle p-6">
         <h2 className="text-xs uppercase tracking-widest text-muted">
           Pengiriman &amp; Resi
         </h2>
-        <p className="mt-1 text-xs text-muted/80">
+        <p className="mt-1 text-xs text-subtle">
           Menyimpan nomor resi otomatis mengubah status Menunggu Pembayaran /
           Dibayar menjadi Dikirim.
         </p>
@@ -110,7 +110,7 @@ export default async function AdminOrderDetailPage({
       <h2 className="mt-10 text-xs uppercase tracking-widest text-muted">
         Item Pesanan
       </h2>
-      <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+      <ul className="mt-4 divide-y divide-white/10 border-y border-subtle">
         {order.items.map((item) => (
           <li
             key={item.id}
@@ -153,7 +153,7 @@ export default async function AdminOrderDetailPage({
             </span>
           </div>
         )}
-        <div className="flex items-center justify-between border-t border-white/10 pt-3">
+        <div className="flex items-center justify-between border-t border-subtle pt-3">
           <span className="text-muted">Total</span>
           <span className="font-serif text-lg text-foreground">
             {formatRupiah(order.total)}

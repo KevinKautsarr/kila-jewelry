@@ -97,7 +97,7 @@ export default function RegionSelect({
             value={provinsi}
             onChange={(event) => onProvinsiChange(event.target.value)}
             placeholder="Ketik nama provinsi"
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
         <div>
@@ -114,7 +114,7 @@ export default function RegionSelect({
             value={kota}
             onChange={(event) => onKotaChange(event.target.value)}
             placeholder="Ketik nama kota/kabupaten"
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
         {provincesStatus === "error" && (
@@ -141,7 +141,7 @@ export default function RegionSelect({
           value={provinsi}
           onChange={(event) => handleProvinsiSelect(event.target.value)}
           disabled={provincesStatus === "loading"}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40 disabled:opacity-50"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong disabled:opacity-50"
         >
           <option value="" className="bg-background">
             {provincesStatus === "loading" ? "Memuat provinsi..." : "Pilih provinsi"}
@@ -167,7 +167,7 @@ export default function RegionSelect({
           value={kota}
           onChange={(event) => onKotaChange(event.target.value)}
           disabled={!provinsi || effectiveRegenciesStatus === "loading"}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40 disabled:opacity-50"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong disabled:opacity-50"
         >
           <option value="" className="bg-background">
             {effectiveRegenciesStatus === "loading" ? "Memuat kota..." : "Pilih kota/kabupaten"}

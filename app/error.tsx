@@ -29,7 +29,7 @@ export default function GlobalError({
         </button>
         <Link
           href="/"
-          className="inline-flex items-center border border-white/15 px-8 py-3 text-sm tracking-wide text-muted transition-colors hover:text-foreground"
+          className="inline-flex items-center border border-control px-8 py-3 text-sm tracking-wide text-muted transition-colors hover:text-foreground"
         >
           Kembali ke Beranda
         </Link>

@@ -27,7 +27,7 @@ export default function SortSelect({
       value={activeSort}
       onChange={(event) => handleChange(event.target.value)}
       aria-label="Urutkan produk"
-      className="border border-white/15 bg-transparent px-4 py-2 text-xs uppercase tracking-widest text-foreground outline-none transition-colors focus:border-white/40"
+      className="border border-control bg-transparent px-4 py-2 text-xs uppercase tracking-widest text-foreground outline-none transition-colors focus:border-strong"
     >
       {sortOptions.map((option) => (
         <option key={option.value} value={option.value} className="bg-background">

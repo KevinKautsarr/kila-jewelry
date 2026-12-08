@@ -78,14 +78,14 @@ export default async function AdminDashboardPage() {
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="border border-white/10 bg-surface p-5">
+          <div key={stat.label} className="border border-subtle bg-surface p-5">
             <p className="text-xs uppercase tracking-widest text-muted">
               {stat.label}
             </p>
             <p className="mt-3 font-serif text-2xl text-accent">
               {stat.value}
             </p>
-            <p className="mt-1 text-xs text-muted/80">{stat.hint}</p>
+            <p className="mt-1 text-xs text-subtle">{stat.hint}</p>
           </div>
         ))}
       </div>
@@ -105,11 +105,11 @@ export default async function AdminDashboardPage() {
           </div>
 
           {recentOrders.length === 0 ? (
-            <p className="mt-4 border border-white/10 p-6 text-sm text-muted">
+            <p className="mt-4 border border-subtle p-6 text-sm text-muted">
               Belum ada pesanan masuk.
             </p>
           ) : (
-            <div className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            <div className="mt-4 divide-y divide-white/10 border-y border-subtle">
               {recentOrders.map((order) => (
                 <Link
                   key={order.id}
@@ -154,11 +154,11 @@ export default async function AdminDashboardPage() {
           </div>
 
           {topItems.length === 0 ? (
-            <p className="mt-4 border border-white/10 p-6 text-sm text-muted">
+            <p className="mt-4 border border-subtle p-6 text-sm text-muted">
               Belum ada data penjualan.
             </p>
           ) : (
-            <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+            <ul className="mt-4 divide-y divide-white/10 border-y border-subtle">
               {topItems.map((item) => (
                 <li
                   key={item.productId}

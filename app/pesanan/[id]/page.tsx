@@ -47,7 +47,7 @@ export default async function OrderConfirmationPage({
         {order.email}.
       </p>
 
-      <div className="mt-14 border border-white/10 bg-surface p-8 text-left">
+      <div className="mt-14 border border-subtle bg-surface p-8 text-left">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted">Nomor Pesanan</span>
           <span className="flex items-center gap-2 font-serif text-foreground">
@@ -75,7 +75,7 @@ export default async function OrderConfirmationPage({
           </div>
         )}
 
-        <ul className="mt-6 space-y-4 border-t border-white/10 pt-6">
+        <ul className="mt-6 space-y-4 border-t border-subtle pt-6">
           {order.items.map((item) => (
             <li
               key={item.id}
@@ -94,7 +94,7 @@ export default async function OrderConfirmationPage({
         </ul>
 
         {(order.subtotal > 0 || order.shippingCost > 0 || order.discount > 0) && (
-          <div className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm">
+          <div className="mt-6 space-y-2 border-t border-subtle pt-5 text-sm">
             {order.subtotal > 0 && (
               <div className="flex items-center justify-between">
                 <span className="text-muted">Subtotal</span>
@@ -124,12 +124,12 @@ export default async function OrderConfirmationPage({
           </div>
         )}
 
-        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-6 text-sm">
+        <div className="mt-6 flex items-center justify-between border-t border-subtle pt-6 text-sm">
           <span className="text-muted">Total</span>
           <span className="text-foreground">{formatRupiah(order.total)}</span>
         </div>
 
-        <div className="mt-6 border-t border-white/10 pt-6 text-sm text-muted">
+        <div className="mt-6 border-t border-subtle pt-6 text-sm text-muted">
           <p>
             {order.alamat}, {order.kota}, {order.provinsi} {order.kodePos}
           </p>

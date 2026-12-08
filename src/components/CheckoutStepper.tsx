@@ -12,7 +12,7 @@ export default function CheckoutStepper({
   return (
     <nav
       aria-label="Tahapan checkout"
-      className="mb-10 flex items-center gap-3 overflow-x-auto border-b border-white/10 pb-5 text-xs uppercase tracking-widest sm:gap-6"
+      className="mb-10 flex items-center gap-3 overflow-x-auto border-b border-subtle pb-5 text-xs uppercase tracking-widest sm:gap-6"
     >
       {steps.map((step, index) => {
         const isCurrent = step.number === activeStep;
@@ -20,12 +20,12 @@ export default function CheckoutStepper({
         return (
           <div key={step.number} className="flex shrink-0 items-center gap-3">
             <span
-              className={`flex h-6 w-6 items-center justify-center border text-[11px] ${
+              className={`flex h-6 w-6 items-center justify-center border text-label ${
                 isCurrent
                   ? "border-accent bg-accent font-medium text-background"
                   : isCompleted
                     ? "border-accent/60 text-accent"
-                    : "border-white/15 text-muted"
+                    : "border-control text-muted"
               }`}
             >
               {step.number}

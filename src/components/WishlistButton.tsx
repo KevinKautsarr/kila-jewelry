@@ -62,7 +62,7 @@ export default function WishlistButton({
           : `Simpan ${productName} ke wishlist`
       }
       aria-pressed={active}
-      className="flex h-8 w-8 items-center justify-center border border-white/15 bg-surface/85 text-foreground backdrop-blur-sm transition-colors hover:border-accent/60"
+      className="flex h-8 w-8 items-center justify-center border border-control bg-surface/85 text-foreground backdrop-blur-sm transition-colors hover:border-accent/60"
     >
       <Heart
         className={`h-3.5 w-3.5 ${active ? "fill-accent text-accent" : ""}`}

@@ -13,7 +13,7 @@ export default function WishlistGrid({ products }: { products: Product[] }) {
 
   if (savedProducts.length === 0) {
     return (
-      <div className="mt-14 border border-white/10 p-10 text-center">
+      <div className="mt-14 border border-subtle p-10 text-center">
         <p className="font-serif text-xl text-foreground">
           Wishlist kamu masih kosong
         </p>

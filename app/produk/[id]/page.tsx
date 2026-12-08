@@ -155,7 +155,7 @@ export default async function ProductPage({
 
           <AddToCartButton product={product} />
 
-          <dl className="mt-12 divide-y divide-white/10 border-y border-white/10">
+          <dl className="mt-12 divide-y divide-white/10 border-y border-subtle">
             {specs.map((spec) => (
               <div
                 key={spec.label}
@@ -174,7 +174,7 @@ export default async function ProductPage({
       </div>
 
       {relatedProducts.length > 0 && (
-        <section className="mt-24 border-t border-white/10 pt-16">
+        <section className="mt-24 border-t border-subtle pt-16">
           <div className="flex items-end justify-between">
             <div>
               <p className="text-xs uppercase tracking-widest text-accent">

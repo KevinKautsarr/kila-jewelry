@@ -44,7 +44,7 @@ export default function RecentlyViewedSection({
   if (items.length === 0) return null;
 
   return (
-    <section className="mt-24 border-t border-white/10 pt-16">
+    <section className="mt-24 border-t border-subtle pt-16">
       <p className="text-xs uppercase tracking-widest text-muted">
         Riwayat Penelusuran
       </p>

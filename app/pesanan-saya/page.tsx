@@ -35,7 +35,7 @@ export default async function MyOrdersPage() {
       </p>
 
       {orders.length === 0 ? (
-        <div className="mt-14 border border-white/10 p-8 text-center">
+        <div className="mt-14 border border-subtle p-8 text-center">
           <p className="text-muted">Kamu belum memiliki pesanan.</p>
           <Link
             href="/katalog"
@@ -47,7 +47,7 @@ export default async function MyOrdersPage() {
       ) : (
         <ul className="mt-14 space-y-6">
           {orders.map((order) => (
-            <li key={order.id} className="border border-white/10 p-6">
+            <li key={order.id} className="border border-subtle p-6">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-xs uppercase tracking-widest text-muted">
@@ -69,7 +69,7 @@ export default async function MyOrdersPage() {
                 </div>
               </div>
 
-              <div className="mt-4 flex items-end justify-between border-t border-white/10 pt-4">
+              <div className="mt-4 flex items-end justify-between border-t border-subtle pt-4">
                 <div>
                   <p className="text-sm text-muted">
                     {order.items.length} produk

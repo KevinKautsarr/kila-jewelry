@@ -48,7 +48,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-          className="relative hidden aspect-square border border-white/10 bg-surface lg:block"
+          className="relative hidden aspect-square border border-subtle bg-surface lg:block"
         >
           <Image
             src="/products/cincin-1.png"

@@ -125,7 +125,7 @@ export default function TentangPage() {
         whileInView="show"
         viewport={{ once: true, margin: "-80px" }}
         variants={fadeUp}
-        className="mt-28 flex flex-col items-center border-t border-white/10 pt-16 text-center"
+        className="mt-28 flex flex-col items-center border-t border-subtle pt-16 text-center"
       >
         <p className="max-w-md text-muted">
           Temukan potongan yang akan menemanimu untuk waktu yang lama.

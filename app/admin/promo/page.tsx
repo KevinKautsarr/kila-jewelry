@@ -18,14 +18,14 @@ export default async function AdminPromoPage() {
       <PromoForm />
 
       {promos.length === 0 ? (
-        <p className="mt-10 border border-white/10 p-8 text-center text-sm text-muted">
+        <p className="mt-10 border border-subtle p-8 text-center text-sm text-muted">
           Belum ada kode promo.
         </p>
       ) : (
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase tracking-widest text-muted">
+              <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
                 <th className="py-3 pr-4 font-normal">Kode</th>
                 <th className="py-3 pr-4 font-normal">Diskon</th>
                 <th className="py-3 pr-4 font-normal">Min. Belanja</th>
@@ -35,7 +35,7 @@ export default async function AdminPromoPage() {
             </thead>
             <tbody>
               {promos.map((promo) => (
-                <tr key={promo.id} className="border-b border-white/10">
+                <tr key={promo.id} className="border-b border-subtle">
                   <td className="py-4 pr-4 font-mono text-foreground">
                     {promo.code}
                   </td>
@@ -52,7 +52,7 @@ export default async function AdminPromoPage() {
                   <td className="py-4 pr-4">
                     <span
                       className={`text-xs uppercase tracking-widest ${
-                        promo.isActive ? "text-foreground" : "text-muted/60"
+                        promo.isActive ? "text-foreground" : "text-subtle"
                       }`}
                     >
                       {promo.isActive ? "Aktif" : "Nonaktif"}

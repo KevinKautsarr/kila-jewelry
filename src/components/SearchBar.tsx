@@ -43,7 +43,7 @@ export default function SearchBar({ initialQuery }: { initialQuery?: string }) {
         onChange={(event) => setQuery(event.target.value)}
         placeholder="Cari produk..."
         aria-label="Cari produk"
-        className="w-full border-b border-white/15 bg-transparent py-2 pl-7 pr-7 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-white/40"
+        className="w-full border-b border-control bg-transparent py-2 pl-7 pr-7 text-sm text-foreground outline-none transition-colors placeholder:text-muted focus:border-strong"
       />
       {query && (
         <button

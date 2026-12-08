@@ -83,7 +83,7 @@ export default function AccountForms({
     <div className="mt-12 space-y-12">
       <form
         onSubmit={handleProfileSubmit}
-        className="space-y-6 border border-white/10 p-6 sm:p-8"
+        className="space-y-6 border border-subtle p-6 sm:p-8"
       >
         <h2 className="font-serif text-xl text-foreground">
           Profil &amp; Alamat Pengiriman Default
@@ -103,7 +103,7 @@ export default function AccountForms({
               required
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -111,7 +111,7 @@ export default function AccountForms({
             <p className="text-xs uppercase tracking-widest text-muted">
               Email
             </p>
-            <p className="mt-2 border border-white/10 px-4 py-3 text-sm text-muted">
+            <p className="mt-2 border border-subtle px-4 py-3 text-sm text-muted">
               {initial.email}
             </p>
           </div>
@@ -130,7 +130,7 @@ export default function AccountForms({
             placeholder="08..."
             value={telepon}
             onChange={(event) => setTelepon(event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -146,7 +146,7 @@ export default function AccountForms({
             rows={2}
             value={alamat}
             onChange={(event) => setAlamat(event.target.value)}
-            className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -163,7 +163,7 @@ export default function AccountForms({
               type="text"
               value={provinsi}
               onChange={(event) => setProvinsi(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -179,7 +179,7 @@ export default function AccountForms({
               type="text"
               value={kota}
               onChange={(event) => setKota(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -195,13 +195,13 @@ export default function AccountForms({
               type="text"
               value={kodePos}
               onChange={(event) => setKodePos(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
         </div>
 
         {profileError && (
-          <p role="alert" className="text-xs text-red-400">
+          <p role="alert" className="text-xs text-danger">
             {profileError}
           </p>
         )}
@@ -220,7 +220,7 @@ export default function AccountForms({
 
       <form
         onSubmit={handlePasswordSubmit}
-        className="space-y-6 border border-white/10 p-6 sm:p-8"
+        className="space-y-6 border border-subtle p-6 sm:p-8"
       >
         <h2 className="font-serif text-xl text-foreground">Ubah Password</h2>
 
@@ -238,7 +238,7 @@ export default function AccountForms({
               required
               value={currentPassword}
               onChange={(event) => setCurrentPassword(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
 
@@ -256,13 +256,13 @@ export default function AccountForms({
               minLength={8}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
           </div>
         </div>
 
         {passwordError && (
-          <p role="alert" className="text-xs text-red-400">
+          <p role="alert" className="text-xs text-danger">
             {passwordError}
           </p>
         )}

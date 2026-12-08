@@ -43,7 +43,7 @@ export default function PromoForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-6 grid grid-cols-1 gap-4 border border-white/10 p-6 sm:grid-cols-2 lg:grid-cols-5"
+      className="mt-6 grid grid-cols-1 gap-4 border border-subtle p-6 sm:grid-cols-2 lg:grid-cols-5"
     >
       <div>
         <label
@@ -59,7 +59,7 @@ export default function PromoForm() {
           placeholder="mis. KILA15"
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
-          className="mt-2 w-full border border-white/15 bg-transparent px-3 py-2 text-sm uppercase text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm uppercase text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -76,7 +76,7 @@ export default function PromoForm() {
           onChange={(event) =>
             setDiscountType(event.target.value as "percent" | "fixed")
           }
-          className="mt-2 w-full border border-white/15 bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
         >
           <option value="percent" className="bg-background">
             Persentase (%)
@@ -103,7 +103,7 @@ export default function PromoForm() {
           placeholder={discountType === "percent" ? "10" : "150000"}
           value={discountValue}
           onChange={(event) => setDiscountValue(event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -120,7 +120,7 @@ export default function PromoForm() {
           min={0}
           value={minPurchase}
           onChange={(event) => setMinPurchase(event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -135,7 +135,7 @@ export default function PromoForm() {
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-red-400 sm:col-span-2 lg:col-span-5">
+        <p role="alert" className="text-xs text-danger sm:col-span-2 lg:col-span-5">
           {error}
         </p>
       )}

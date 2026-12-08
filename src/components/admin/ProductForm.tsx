@@ -182,7 +182,7 @@ export default function ProductForm({
             placeholder="mis. kalung-aurora"
             value={values.id}
             onChange={(event) => handleChange("id", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
       ) : (
@@ -207,7 +207,7 @@ export default function ProductForm({
           required
           value={values.name}
           onChange={(event) => handleChange("name", event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -226,7 +226,7 @@ export default function ProductForm({
             min={1}
             value={values.price}
             onChange={(event) => handleChange("price", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -242,7 +242,7 @@ export default function ProductForm({
             required
             value={values.category}
             onChange={(event) => handleChange("category", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           >
             {categories.map((category) => (
               <option
@@ -285,11 +285,11 @@ export default function ProductForm({
           placeholder="/products/kalung-aurora.png"
           value={values.image}
           onChange={(event) => handleChange("image", event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
 
         {values.image.trim() && (
-          <div className="relative mt-3 h-24 w-24 overflow-hidden border border-white/15">
+          <div className="relative mt-3 h-24 w-24 overflow-hidden border border-control">
             <Image
               src={values.image.trim()}
               alt="Pratinjau gambar utama"
@@ -329,7 +329,7 @@ export default function ProductForm({
           placeholder="/products/kalung-2.png, /products/kalung-3.png"
           value={values.images}
           onChange={(event) => handleChange("images", event.target.value)}
-          className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
 
         {galleryList.length > 0 && (
@@ -337,7 +337,7 @@ export default function ProductForm({
             {galleryList.map((url) => (
               <div
                 key={url}
-                className="relative h-16 w-16 overflow-hidden border border-white/15"
+                className="relative h-16 w-16 overflow-hidden border border-control"
               >
                 <Image
                   src={url}
@@ -350,7 +350,7 @@ export default function ProductForm({
                   type="button"
                   onClick={() => removeGalleryImage(url)}
                   aria-label="Hapus foto galeri"
-                  className="absolute right-0.5 top-0.5 bg-black/75 p-0.5 text-foreground hover:bg-black"
+                  className="absolute right-0.5 top-0.5 bg-overlay p-0.5 text-foreground hover:bg-black"
                 >
                   <X className="h-3 w-3" />
                 </button>
@@ -373,7 +373,7 @@ export default function ProductForm({
           placeholder="Sterling Silver 925, bebas nikel"
           value={values.material}
           onChange={(event) => handleChange("material", event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -391,7 +391,7 @@ export default function ProductForm({
             placeholder="Panjang rantai 42 cm + 5 cm"
             value={values.dimensions}
             onChange={(event) => handleChange("dimensions", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -408,7 +408,7 @@ export default function ProductForm({
             placeholder="4.2 gram"
             value={values.weight}
             onChange={(event) => handleChange("weight", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -426,7 +426,7 @@ export default function ProductForm({
             min={0}
             value={values.stock}
             onChange={(event) => handleChange("stock", event.target.value)}
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
       </div>
@@ -444,7 +444,7 @@ export default function ProductForm({
           placeholder="mis. 5, 6, 7, 8, 9 atau 42 cm, 45 cm"
           value={values.variants}
           onChange={(event) => handleChange("variants", event.target.value)}
-          className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
@@ -461,12 +461,12 @@ export default function ProductForm({
           rows={4}
           value={values.description}
           onChange={(event) => handleChange("description", event.target.value)}
-          className="mt-2 w-full resize-none border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+          className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

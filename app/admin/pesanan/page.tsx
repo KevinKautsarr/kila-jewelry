@@ -83,7 +83,7 @@ export default async function AdminOrdersPage({
               defaultValue={query}
               placeholder="Cari nama, email, ID, resi..."
               aria-label="Cari pesanan"
-              className="w-56 border border-white/15 bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-white/40 sm:w-64"
+              className="w-56 border border-control bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-64"
             />
             <button
               type="submit"
@@ -108,7 +108,7 @@ export default async function AdminOrdersPage({
           className={`border px-3.5 py-1.5 text-xs transition-colors ${
             activeStatus === ""
               ? "border-accent bg-accent font-medium text-background"
-              : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
           }`}
         >
           Semua
@@ -122,7 +122,7 @@ export default async function AdminOrdersPage({
               className={`border px-3.5 py-1.5 text-xs transition-colors ${
                 isActive
                   ? "border-accent bg-accent font-medium text-background"
-                  : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+                  : "border-control text-muted hover:border-accent/60 hover:text-foreground"
               }`}
             >
               {option.label}
@@ -132,14 +132,14 @@ export default async function AdminOrdersPage({
       </div>
 
       {orders.length === 0 ? (
-        <p className="mt-10 border border-white/10 p-8 text-center text-sm text-muted">
+        <p className="mt-10 border border-subtle p-8 text-center text-sm text-muted">
           Tidak ada pesanan yang sesuai dengan filter.
         </p>
       ) : (
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase tracking-widest text-muted">
+              <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
                 <th className="py-3 pr-4 font-normal">Nomor</th>
                 <th className="py-3 pr-4 font-normal">Pemesan</th>
                 <th className="py-3 pr-4 font-normal">Tanggal</th>
@@ -151,14 +151,14 @@ export default async function AdminOrdersPage({
             </thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order.id} className="border-b border-white/10">
+                <tr key={order.id} className="border-b border-subtle">
                   <td className="py-4 pr-4 font-serif text-foreground">
                     {order.id.slice(0, 10)}…
                   </td>
                   <td className="py-4 pr-4 text-muted">
                     {order.nama}
                     {!order.userId && (
-                      <span className="ml-2 text-xs uppercase tracking-widest text-muted/60">
+                      <span className="ml-2 text-xs uppercase tracking-widest text-subtle">
                         Tamu
                       </span>
                     )}

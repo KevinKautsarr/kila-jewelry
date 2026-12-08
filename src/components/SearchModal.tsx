@@ -95,7 +95,7 @@ export default function SearchModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-overlay backdrop-blur-sm"
           />
 
           <motion.div
@@ -103,11 +103,11 @@ export default function SearchModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-xl border border-white/15 bg-surface shadow-2xl"
+            className="relative z-10 w-full max-w-xl border border-control bg-surface shadow-2xl"
           >
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-3 border-b border-white/10 px-5 py-4"
+              className="flex items-center gap-3 border-b border-subtle px-5 py-4"
             >
               <Search className="h-4 w-4 shrink-0 text-accent" strokeWidth={1.5} />
               <input
@@ -130,7 +130,7 @@ export default function SearchModal({
             </form>
 
             <div className="max-h-96 overflow-y-auto p-4">
-              <p className="px-2 text-[11px] uppercase tracking-widest text-muted">
+              <p className="px-2 text-label uppercase tracking-widest text-muted">
                 {loading
                   ? "Mencari..."
                   : query.trim()
@@ -151,7 +151,7 @@ export default function SearchModal({
                         onClick={onClose}
                         className="flex items-center gap-4 px-2 py-3 transition-colors hover:bg-white/[0.03]"
                       >
-                        <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-white/10 bg-background">
+                        <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-subtle bg-background">
                           <Image
                             src={product.image}
                             alt={product.name}
@@ -164,7 +164,7 @@ export default function SearchModal({
                           <p className="truncate font-serif text-sm text-foreground">
                             {product.name}
                           </p>
-                          <p className="text-[11px] uppercase tracking-widest text-muted">
+                          <p className="text-label uppercase tracking-widest text-muted">
                             {product.category}
                           </p>
                         </div>

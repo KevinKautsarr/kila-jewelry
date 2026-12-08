@@ -48,7 +48,7 @@ export default async function TrackOrderPage({
       <form
         action="/lacak-pesanan"
         method="get"
-        className="mt-10 space-y-5 border border-white/10 bg-surface p-6 sm:p-8"
+        className="mt-10 space-y-5 border border-subtle bg-surface p-6 sm:p-8"
       >
         <div>
           <label
@@ -64,7 +64,7 @@ export default async function TrackOrderPage({
             required
             defaultValue={orderId}
             placeholder="mis. cm..."
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -82,7 +82,7 @@ export default async function TrackOrderPage({
             required
             defaultValue={orderEmail}
             placeholder="nama@email.com"
-            className="mt-2 w-full border border-white/15 bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-white/40"
+            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
         </div>
 
@@ -95,14 +95,14 @@ export default async function TrackOrderPage({
       </form>
 
       {hasQuery && !order && (
-        <div className="mt-10 border border-white/10 p-6 text-sm text-muted">
+        <div className="mt-10 border border-subtle p-6 text-sm text-muted">
           Pesanan tidak ditemukan. Pastikan nomor pesanan dan email sesuai
           dengan data saat checkout.
         </div>
       )}
 
       {order && (
-        <div className="mt-10 border border-white/10 p-6 sm:p-8">
+        <div className="mt-10 border border-subtle p-6 sm:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-widest text-muted">
@@ -121,7 +121,7 @@ export default async function TrackOrderPage({
           </div>
 
           {order.trackingNumber && (
-            <div className="mt-6 border-t border-white/10 pt-5 text-sm">
+            <div className="mt-6 border-t border-subtle pt-5 text-sm">
               <p className="text-xs uppercase tracking-widest text-muted">
                 Pengiriman
               </p>
@@ -133,7 +133,7 @@ export default async function TrackOrderPage({
             </div>
           )}
 
-          <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+          <ul className="mt-6 space-y-3 border-t border-subtle pt-5 text-sm">
             {order.items.map((item) => (
               <li
                 key={item.id}
@@ -149,14 +149,14 @@ export default async function TrackOrderPage({
             ))}
           </ul>
 
-          <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-5 text-sm">
+          <div className="mt-5 flex items-center justify-between border-t border-subtle pt-5 text-sm">
             <span className="text-muted">Total</span>
             <span className="font-serif text-lg text-foreground">
               {formatRupiah(order.total)}
             </span>
           </div>
 
-          <div className="mt-6 border-t border-white/10 pt-5 text-xs text-muted">
+          <div className="mt-6 border-t border-subtle pt-5 text-xs text-muted">
             Dikirim ke: {order.alamat}, {order.kota}, {order.provinsi}{" "}
             {order.kodePos}
           </div>

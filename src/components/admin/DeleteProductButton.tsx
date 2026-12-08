@@ -39,12 +39,12 @@ export default function DeleteProductButton({
         onClick={handleDelete}
         disabled={isPending}
         aria-label={`Hapus produk ${productName}`}
-        className="text-sm text-muted transition-colors hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="text-sm text-muted transition-colors hover:text-danger disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Menghapus..." : "Hapus"}
       </button>
       {error && (
-        <p role="alert" className="text-xs text-red-400">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}

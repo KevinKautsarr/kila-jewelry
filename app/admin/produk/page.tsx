@@ -66,7 +66,7 @@ export default async function AdminProductsPage({
               defaultValue={query}
               placeholder="Cari nama atau ID..."
               aria-label="Cari produk"
-              className="w-48 border border-white/15 bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-white/40 sm:w-56"
+              className="w-48 border border-control bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-56"
             />
             <button
               type="submit"
@@ -91,7 +91,7 @@ export default async function AdminProductsPage({
           className={`border px-3.5 py-1.5 text-xs transition-colors ${
             activeCategory === ""
               ? "border-accent bg-accent font-medium text-background"
-              : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
           }`}
         >
           Semua
@@ -105,7 +105,7 @@ export default async function AdminProductsPage({
               className={`border px-3.5 py-1.5 text-xs transition-colors ${
                 isActive
                   ? "border-accent bg-accent font-medium text-background"
-                  : "border-white/15 text-muted hover:border-accent/60 hover:text-foreground"
+                  : "border-control text-muted hover:border-accent/60 hover:text-foreground"
               }`}
             >
               {category.label}
@@ -115,14 +115,14 @@ export default async function AdminProductsPage({
       </div>
 
       {products.length === 0 ? (
-        <p className="mt-10 border border-white/10 p-8 text-center text-sm text-muted">
+        <p className="mt-10 border border-subtle p-8 text-center text-sm text-muted">
           Tidak ada produk yang sesuai dengan filter.
         </p>
       ) : (
         <div className="mt-8 overflow-x-auto">
           <table className="w-full min-w-[680px] text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase tracking-widest text-muted">
+              <tr className="border-b border-subtle text-xs uppercase tracking-widest text-muted">
                 <th className="py-3 pr-4 font-normal">Produk</th>
                 <th className="py-3 pr-4 font-normal">Kategori</th>
                 <th className="py-3 pr-4 font-normal">Harga</th>
@@ -132,10 +132,10 @@ export default async function AdminProductsPage({
             </thead>
             <tbody>
               {products.map((product) => (
-                <tr key={product.id} className="border-b border-white/10">
+                <tr key={product.id} className="border-b border-subtle">
                   <td className="py-4 pr-4">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-white/10">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-subtle">
                         <Image
                           src={product.image}
                           alt={product.name}
@@ -158,7 +158,7 @@ export default async function AdminProductsPage({
                     <span
                       className={`text-xs uppercase tracking-widest ${
                         product.stock <= 0
-                          ? "text-red-400"
+                          ? "text-danger"
                           : product.stock <= 3
                             ? "text-amber-300"
                             : "text-muted"
