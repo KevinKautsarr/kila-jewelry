@@ -41,7 +41,7 @@ export default function ProductCard({
           {secondaryImage && (
             <Image
               src={secondaryImage}
-              alt={`${product.name} — on-model`}
+              alt=""
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
               className={`card-image-secondary object-cover object-center ${
@@ -52,7 +52,7 @@ export default function ProductCard({
         </div>
 
         {product.stock <= 0 ? (
-          <span className="absolute left-2.5 top-2.5 border border-white/20 bg-surface/90 px-2 py-0.5 text-label uppercase text-muted">
+          <span className="absolute left-2.5 top-2.5 border border-control bg-surface/90 px-2 py-0.5 text-label uppercase text-muted">
             Habis
           </span>
         ) : product.stock <= 3 ? (

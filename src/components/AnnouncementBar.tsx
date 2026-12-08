@@ -41,9 +41,11 @@ export default function AnnouncementBar() {
 
   return (
     <div className="relative flex h-9 items-center justify-center border-b border-subtle bg-surface px-10 text-center text-label uppercase text-muted">
-      <p className="truncate">
-        Gratis ongkir di atas {formatRupiah(FREE_SHIPPING_THRESHOLD)} &middot;
-        Retur {RETURN_DAYS} hari
+      <p>
+        Gratis ongkir di atas {formatRupiah(FREE_SHIPPING_THRESHOLD)}
+        <span className="hidden sm:inline">
+          {" · "}Retur {RETURN_DAYS} hari
+        </span>
       </p>
       <button
         type="button"

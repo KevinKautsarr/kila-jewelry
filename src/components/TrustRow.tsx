@@ -21,8 +21,8 @@ export default function TrustRow({ productName }: { productName: string }) {
           strokeWidth={1.5}
         />
         <span>
-          Gratis ongkir di atas {formatRupiah(FREE_SHIPPING_THRESHOLD)} &middot;
-          Reguler 2–4 hari kerja
+          Gratis ongkir di atas {formatRupiah(FREE_SHIPPING_THRESHOLD)}
+          {" · "}Reguler 2–4 hari kerja
         </span>
       </li>
 

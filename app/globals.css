@@ -46,11 +46,6 @@
 
   --text-body: 1rem;
   --text-body--line-height: 1.7;
-
-  --duration-fast: var(--duration-fast);
-  --duration-base: var(--duration-base);
-  --duration-slow: var(--duration-slow);
-  --ease-out: var(--ease-out);
 }
 
 @utility text-subtle {

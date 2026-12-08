@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
@@ -6,6 +5,7 @@ import { auth } from "@/src/lib/session";
 import { statusLabels } from "@/src/lib/orderStatus";
 import CheckoutStepper from "@/src/components/CheckoutStepper";
 import CopyButton from "@/src/components/CopyButton";
+import Button from "@/src/components/ui/Button";
 
 export default async function OrderConfirmationPage({
   params,
@@ -136,12 +136,9 @@ export default async function OrderConfirmationPage({
         </div>
       </div>
 
-      <Link
-        href="/katalog"
-        className="mt-14 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-      >
+      <Button href="/katalog" variant="secondary" size="lg" className="mt-14">
         Kembali Belanja
-      </Link>
+      </Button>
     </div>
   );
 }

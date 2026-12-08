@@ -275,6 +275,14 @@ export default function CheckoutPage() {
     setFieldErrors({});
     setIsSubmitting(true);
 
+    const hasGiftWrap = items.some((item) => item.giftWrap);
+    const giftNote = "[Hadiah] Kemas + kartu ucapan";
+    const finalCatatan = hasGiftWrap
+      ? catatan.trim()
+        ? `${giftNote}\n${catatan.trim()}`
+        : giftNote
+      : catatan;
+
     const result = await createOrder({
       nama: effectiveNama,
       email: effectiveEmail,
@@ -283,7 +291,7 @@ export default function CheckoutPage() {
       provinsi,
       kota,
       kodePos,
-      catatan,
+      catatan: finalCatatan,
       shippingMethod,
       promoCode: appliedPromo?.code,
       items: items.map((item) => ({
@@ -306,9 +314,9 @@ export default function CheckoutPage() {
   const renderSummaryBody = (promoId: string) => (
     <>
       <ul className="mt-6 space-y-4">
-        {items.map(({ product, variant, quantity }) => (
+        {items.map(({ product, variant, giftWrap, quantity }) => (
           <li
-            key={`${product.id}::${variant ?? ""}`}
+            key={`${product.id}::${variant ?? ""}::${giftWrap ? "gift" : "std"}`}
             className="flex items-center justify-between gap-3 text-sm"
           >
             <div className="flex min-w-0 items-center gap-3">
@@ -327,6 +335,11 @@ export default function CheckoutPage() {
                   {variant ? `${variant} · ` : ""}
                   &times; {quantity}
                 </p>
+                {giftWrap && (
+                  <p className="text-xs text-accent">
+                    Kemas hadiah + kartu ucapan
+                  </p>
+                )}
               </div>
             </div>
             <span className="shrink-0 text-foreground">
@@ -619,15 +632,13 @@ export default function CheckoutPage() {
             </div>
           </fieldset>
 
-          <fieldset className="space-y-4 border-t border-subtle pt-8">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <legend className="font-serif text-xl text-foreground">
-                Pembayaran
-              </legend>
-              <span className="border border-subtle bg-surface px-2.5 py-1 text-label uppercase text-muted">
-                Simulasi — portofolio
-              </span>
-            </div>
+          <fieldset className="relative space-y-4 border-t border-subtle pt-8">
+            <legend className="font-serif text-xl text-foreground">
+              Pembayaran
+            </legend>
+            <span className="inline-block border border-subtle bg-surface px-2.5 py-1 text-label uppercase text-muted sm:absolute sm:right-0 sm:top-8">
+              Simulasi — portofolio
+            </span>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {paymentMethods.map((method) => {

@@ -36,9 +36,9 @@ export default function CartPage() {
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-3">
         <ul className="space-y-8 lg:col-span-2">
-          {items.map(({ product, variant, quantity }) => (
+          {items.map(({ product, variant, giftWrap, quantity }) => (
             <li
-              key={`${product.id}::${variant ?? ""}`}
+              key={`${product.id}::${variant ?? ""}::${giftWrap ? "gift" : "std"}`}
               className="flex gap-5 border-b border-subtle pb-8"
             >
               <div className="relative h-24 w-24 shrink-0">
@@ -61,6 +61,11 @@ export default function CartPage() {
                     <h2 className="mt-1 font-serif text-lg text-foreground">
                       {product.name}
                     </h2>
+                    {giftWrap && (
+                      <p className="mt-1 text-xs text-accent">
+                        Kemas hadiah + kartu ucapan
+                      </p>
+                    )}
                     <p className="mt-1 text-sm text-muted">
                       {formatRupiah(product.price)}
                     </p>
@@ -68,7 +73,9 @@ export default function CartPage() {
 
                   <IconButton
                     label={`Hapus ${product.name} dari keranjang`}
-                    onClick={() => removeFromCart(product.id, variant)}
+                    onClick={() =>
+                      removeFromCart(product.id, variant, giftWrap)
+                    }
                     className="text-muted"
                   >
                     <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
@@ -80,7 +87,9 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label={`Kurangi jumlah ${product.name}`}
-                      onClick={() => updateQuantity(product.id, quantity - 1, variant)}
+                      onClick={() =>
+                        updateQuantity(product.id, quantity - 1, variant, giftWrap)
+                      }
                       className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-foreground"
                     >
                       <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -91,7 +100,9 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label={`Tambah jumlah ${product.name}`}
-                      onClick={() => updateQuantity(product.id, quantity + 1, variant)}
+                      onClick={() =>
+                        updateQuantity(product.id, quantity + 1, variant, giftWrap)
+                      }
                       className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-foreground"
                     >
                       <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />

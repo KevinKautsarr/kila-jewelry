@@ -14,7 +14,6 @@ export default function AddToCartButton({ product }: { product: Product }) {
   const [selectedVariant, setSelectedVariant] = useState<string | undefined>(
     variants[0]
   );
-  // TODO: Simpan opsi hadiah ke catatan pesanan / CartItem jika schema diperluas.
   const [giftWrap, setGiftWrap] = useState(false);
   const [added, setAdded] = useState(false);
   const [showStickyBar, setShowStickyBar] = useState(false);
@@ -32,7 +31,9 @@ export default function AddToCartButton({ product }: { product: Product }) {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowStickyBar(!entry.isIntersecting);
+        setShowStickyBar(
+          entry.boundingClientRect.top < 0 && !entry.isIntersecting
+        );
       },
       { threshold: 0 }
     );
@@ -43,7 +44,7 @@ export default function AddToCartButton({ product }: { product: Product }) {
 
   const handleClick = () => {
     if (outOfStock) return;
-    addToCart(product, selectedVariant);
+    addToCart(product, selectedVariant, giftWrap);
     openDrawer();
     setAdded(true);
     setTimeout(() => setAdded(false), 2000);
@@ -142,7 +143,6 @@ export default function AddToCartButton({ product }: { product: Product }) {
             type="button"
             onClick={handleClick}
             disabled={outOfStock}
-            aria-live="polite"
             variant="primary"
             size="lg"
           >

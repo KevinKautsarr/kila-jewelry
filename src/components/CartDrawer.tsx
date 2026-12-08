@@ -92,9 +92,9 @@ export default function CartDrawer() {
 
           <div className="flex-1 overflow-y-auto px-6 py-4">
             <ul className="divide-y divide-white/10">
-              {items.map(({ product, variant, quantity }) => (
+              {items.map(({ product, variant, giftWrap, quantity }) => (
                 <li
-                  key={`${product.id}::${variant ?? ""}`}
+                  key={`${product.id}::${variant ?? ""}::${giftWrap ? "gift" : "std"}`}
                   className="flex gap-4 py-5"
                 >
                   <Link
@@ -125,10 +125,17 @@ export default function CartDrawer() {
                           {product.category}
                           {variant ? ` · ${variant}` : ""}
                         </p>
+                        {giftWrap && (
+                          <p className="mt-0.5 text-xs text-accent">
+                            Kemas hadiah + kartu ucapan
+                          </p>
+                        )}
                       </div>
                       <IconButton
                         label={`Hapus ${product.name}`}
-                        onClick={() => removeFromCart(product.id, variant)}
+                        onClick={() =>
+                          removeFromCart(product.id, variant, giftWrap)
+                        }
                         className="-mr-2 -mt-2 text-muted"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
@@ -140,7 +147,12 @@ export default function CartDrawer() {
                         <IconButton
                           label={`Kurangi jumlah ${product.name}`}
                           onClick={() =>
-                            updateQuantity(product.id, quantity - 1, variant)
+                            updateQuantity(
+                              product.id,
+                              quantity - 1,
+                              variant,
+                              giftWrap
+                            )
                           }
                           className="text-muted"
                         >
@@ -152,7 +164,12 @@ export default function CartDrawer() {
                         <IconButton
                           label={`Tambah jumlah ${product.name}`}
                           onClick={() =>
-                            updateQuantity(product.id, quantity + 1, variant)
+                            updateQuantity(
+                              product.id,
+                              quantity + 1,
+                              variant,
+                              giftWrap
+                            )
                           }
                           className="text-muted"
                         >

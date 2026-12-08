@@ -15,14 +15,24 @@ export type Product = Omit<PrismaProduct, "createdAt">;
 export interface CartItem {
   product: Product;
   variant?: string;
+  giftWrap?: boolean;
   quantity: number;
 }
 
 interface CartContextValue {
   items: CartItem[];
-  addToCart: (product: Product, variant?: string) => void;
-  removeFromCart: (productId: string, variant?: string) => void;
-  updateQuantity: (productId: string, quantity: number, variant?: string) => void;
+  addToCart: (product: Product, variant?: string, giftWrap?: boolean) => void;
+  removeFromCart: (
+    productId: string,
+    variant?: string,
+    giftWrap?: boolean
+  ) => void;
+  updateQuantity: (
+    productId: string,
+    quantity: number,
+    variant?: string,
+    giftWrap?: boolean
+  ) => void;
   clearCart: () => void;
   totalItems: number;
   totalPrice: number;
@@ -64,43 +74,69 @@ export function CartProvider({ children }: { children: ReactNode }) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, isLoaded]);
 
-  const matchesItem = (item: CartItem, productId: string, variant?: string) =>
-    item.product.id === productId && (item.variant ?? "") === (variant ?? "");
+  const matchesItem = (
+    item: CartItem,
+    productId: string,
+    variant?: string,
+    giftWrap?: boolean
+  ) =>
+    item.product.id === productId &&
+    (item.variant ?? "") === (variant ?? "") &&
+    Boolean(item.giftWrap) === Boolean(giftWrap);
 
-  const addToCart = (product: Product, variant?: string) => {
+  const addToCart = (
+    product: Product,
+    variant?: string,
+    giftWrap?: boolean
+  ) => {
     setItems((current) => {
       const existing = current.find((item) =>
-        matchesItem(item, product.id, variant)
+        matchesItem(item, product.id, variant, giftWrap)
       );
       if (existing) {
         return current.map((item) =>
-          matchesItem(item, product.id, variant)
+          matchesItem(item, product.id, variant, giftWrap)
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
-      return [...current, { product, variant, quantity: 1 }];
+      return [
+        ...current,
+        {
+          product,
+          variant,
+          ...(giftWrap ? { giftWrap: true } : {}),
+          quantity: 1,
+        },
+      ];
     });
   };
 
-  const removeFromCart = (productId: string, variant?: string) => {
+  const removeFromCart = (
+    productId: string,
+    variant?: string,
+    giftWrap?: boolean
+  ) => {
     setItems((current) =>
-      current.filter((item) => !matchesItem(item, productId, variant))
+      current.filter((item) => !matchesItem(item, productId, variant, giftWrap))
     );
   };
 
   const updateQuantity = (
     productId: string,
     quantity: number,
-    variant?: string
+    variant?: string,
+    giftWrap?: boolean
   ) => {
     if (quantity <= 0) {
-      removeFromCart(productId, variant);
+      removeFromCart(productId, variant, giftWrap);
       return;
     }
     setItems((current) =>
       current.map((item) =>
-        matchesItem(item, productId, variant) ? { ...item, quantity } : item
+        matchesItem(item, productId, variant, giftWrap)
+          ? { ...item, quantity }
+          : item
       )
     );
   };
