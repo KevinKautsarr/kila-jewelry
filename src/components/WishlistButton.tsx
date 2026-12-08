@@ -32,7 +32,7 @@ export default function WishlistButton({
         type="button"
         onClick={handleToggle}
         aria-pressed={active}
-        className="inline-flex items-center gap-2 border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
+        className="inline-flex h-13 items-center gap-2 border border-strong px-6 text-sm tracking-wide text-foreground transition-colors duration-[var(--duration-fast)] hover:border-accent hover:text-accent"
       >
         <Heart
           className={`h-4 w-4 ${active ? "fill-accent text-accent" : ""}`}
@@ -49,12 +49,7 @@ export default function WishlistButton({
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        toggleWishlist(productId);
-        showToast(
-          active
-            ? `${productName} dihapus dari wishlist`
-            : `${productName} disimpan ke wishlist`
-        );
+        handleToggle();
       }}
       aria-label={
         active
@@ -62,12 +57,14 @@ export default function WishlistButton({
           : `Simpan ${productName} ke wishlist`
       }
       aria-pressed={active}
-      className="flex h-8 w-8 items-center justify-center border border-control bg-surface/85 text-foreground backdrop-blur-sm transition-colors hover:border-accent/60"
+      className="flex h-11 w-11 items-center justify-center"
     >
-      <Heart
-        className={`h-3.5 w-3.5 ${active ? "fill-accent text-accent" : ""}`}
-        strokeWidth={1.5}
-      />
+      <span className="flex h-8 w-8 items-center justify-center border border-control bg-surface/85 text-foreground backdrop-blur-sm transition-colors hover:border-accent/60">
+        <Heart
+          className={`h-3.5 w-3.5 ${active ? "fill-accent text-accent" : ""}`}
+          strokeWidth={1.5}
+        />
+      </span>
     </button>
   );
 }

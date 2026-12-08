@@ -18,25 +18,38 @@ export default function CategoryFilter({
     } else {
       params.delete("kategori");
     }
+    params.delete("page");
     const query = params.toString();
     return query ? `/katalog?${query}` : "/katalog";
   };
 
   return (
-    <div className="mt-10 flex flex-wrap gap-3">
-      <Chip variant="filter" href={buildHref()} active={!activeCategory}>
-        Semua
-      </Chip>
-      {categories.map((category) => (
+    <div className="relative min-w-0 flex-1">
+      <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto pr-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <Chip
-          key={category.value}
           variant="filter"
-          href={buildHref(category.value)}
-          active={activeCategory === category.value}
+          href={buildHref()}
+          active={!activeCategory}
+          className="shrink-0 snap-start"
         >
-          {category.label}
+          Semua
         </Chip>
-      ))}
+        {categories.map((category) => (
+          <Chip
+            key={category.value}
+            variant="filter"
+            href={buildHref(category.value)}
+            active={activeCategory === category.value}
+            className="shrink-0 snap-start"
+          >
+            {category.label}
+          </Chip>
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-background to-transparent"
+      />
     </div>
   );
 }

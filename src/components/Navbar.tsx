@@ -82,7 +82,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
         <div className="flex items-center gap-4">
           <IconButton
             ref={menuButtonRef}

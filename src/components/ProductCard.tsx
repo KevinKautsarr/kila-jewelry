@@ -23,35 +23,33 @@ export default function ProductCard({
             src={product.image}
             alt={product.name}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
             className={`object-cover ${product.stock <= 0 ? "opacity-50" : ""}`}
             priority={priority}
           />
         </div>
 
         {product.stock <= 0 ? (
-          <span className="absolute left-3 top-3 border border-white/20 bg-surface/90 px-2.5 py-1 text-label uppercase text-muted">
+          <span className="absolute left-2.5 top-2.5 border border-white/20 bg-surface/90 px-2 py-0.5 text-label uppercase text-muted">
             Habis
           </span>
         ) : product.stock <= 3 ? (
-          <span className="absolute left-3 top-3 border border-accent/50 bg-surface/90 px-2.5 py-1 text-label uppercase text-accent">
+          <span className="absolute left-2.5 top-2.5 border border-accent/50 bg-surface/90 px-2 py-0.5 text-label uppercase text-accent">
             Tersisa {product.stock}
           </span>
         ) : null}
 
-        <div className="absolute right-3 top-3 z-10">
+        <div className="absolute right-1 top-1 z-10">
           <WishlistButton productId={product.id} productName={product.name} />
         </div>
       </div>
 
-      <div className="mt-4 space-y-1">
-        <p className="text-xs uppercase tracking-widest text-muted">
-          {product.category}
-        </p>
-        <HeadingTag className="font-serif text-lg text-foreground">
+      <div className="mt-3 space-y-1 sm:mt-4">
+        <p className="text-label uppercase text-muted">{product.category}</p>
+        <HeadingTag className="line-clamp-2 font-serif text-sm text-foreground sm:text-lg">
           {product.name}
         </HeadingTag>
-        <p className="text-sm text-muted">{formatRupiah(product.price)}</p>
+        <p className="text-sm text-foreground">{formatRupiah(product.price)}</p>
       </div>
     </Link>
   );

@@ -1,5 +1,7 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import type { Metadata } from "next";
+import { X } from "lucide-react";
 import { prisma } from "@/src/lib/prisma";
 import { categories, isCategoryValue } from "@/src/lib/categories";
 import { isSortValue, sortToOrderBy, type SortValue } from "@/src/lib/sort";
@@ -109,14 +111,30 @@ export default async function KatalogPage({
   )?.label;
 
   const hasActiveFilters = Boolean(activeCategory || activeQuery);
+  const recommendedProducts = products.length === 0 ? allProducts.slice(0, 4) : [];
+
+  const buildWithoutParam = (removeKey: "kategori" | "q") => {
+    const params = new URLSearchParams();
+    if (removeKey !== "kategori" && activeCategory) {
+      params.set("kategori", activeCategory);
+    }
+    if (removeKey !== "q" && activeQuery) {
+      params.set("q", activeQuery);
+    }
+    if (activeSort !== "terbaru") {
+      params.set("sort", activeSort);
+    }
+    const qs = params.toString();
+    return qs ? `/katalog?${qs}` : "/katalog";
+  };
 
   return (
-    <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10">
+    <div className="mx-auto w-full max-w-6xl px-6 pb-20 pt-5 sm:px-10 sm:py-16">
       <div className="max-w-xl">
-        <h1 className="font-serif text-4xl text-foreground sm:text-5xl">
+        <h1 className="font-serif text-3xl text-foreground sm:text-5xl">
           {categoryLabel ? `Koleksi ${categoryLabel}` : "Koleksi"}
         </h1>
-        <p className="mt-4 text-muted">
+        <p className="mt-3 hidden text-muted sm:block">
           {categoryLabel
             ? `Jelajahi pilihan ${categoryLabel.toLowerCase()} yang senyap namun berkesan.`
             : "Setiap potong dirancang untuk melengkapi, bukan membebani — perhiasan yang senyap namun berkesan."}
@@ -124,25 +142,72 @@ export default async function KatalogPage({
       </div>
 
       <Suspense fallback={null}>
-        <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <SearchBar initialQuery={activeQuery} />
-          <SortSelect activeSort={activeSort} />
-        </div>
+        <div className="sticky top-[var(--header-h)] z-30 -mx-6 mt-4 border-b border-subtle bg-background/95 px-6 py-2.5 backdrop-blur-md sm:static sm:mx-0 sm:mt-8 sm:border-b-0 sm:bg-transparent sm:px-0 sm:py-0">
+          <div className="hidden pb-6 sm:block">
+            <SearchBar initialQuery={activeQuery} />
+          </div>
 
-        <CategoryFilter activeCategory={activeCategory} />
+          <div className="flex items-center gap-3">
+            <CategoryFilter activeCategory={activeCategory} />
+            <SortSelect activeSort={activeSort} />
+          </div>
+        </div>
       </Suspense>
 
+      <div className="mt-4 flex flex-wrap items-center gap-3 text-xs text-muted">
+        <span>{totalCount} produk</span>
+
+        {categoryLabel && (
+          <Link
+            href={buildWithoutParam("kategori")}
+            aria-label={`Hapus filter kategori ${categoryLabel}`}
+            className="inline-flex h-7 items-center gap-1.5 border border-control px-2.5 text-label uppercase text-foreground transition-colors hover:border-accent hover:text-accent"
+          >
+            <span>{categoryLabel}</span>
+            <X aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
+          </Link>
+        )}
+
+        {activeQuery && (
+          <Link
+            href={buildWithoutParam("q")}
+            aria-label={`Hapus filter pencarian ${activeQuery}`}
+            className="inline-flex h-7 items-center gap-1.5 border border-control px-2.5 text-label text-foreground transition-colors hover:border-accent hover:text-accent"
+          >
+            <span>&ldquo;{activeQuery}&rdquo;</span>
+            <X aria-hidden="true" className="h-3 w-3" strokeWidth={1.75} />
+          </Link>
+        )}
+      </div>
+
       {products.length === 0 ? (
-        <div className="mt-20 text-center">
-          <p className="text-muted">
-            {activeQuery
-              ? "Tidak ada produk yang cocok."
-              : "Belum ada produk di kategori ini."}
-          </p>
-          {hasActiveFilters && (
-            <Button href="/katalog" variant="secondary" size="lg" className="mt-6">
-              Reset Pencarian
-            </Button>
+        <div className="mt-10">
+          <div className="border border-subtle bg-surface p-8 text-center">
+            <p className="text-muted">Belum ada produk untuk filter ini</p>
+            {hasActiveFilters && (
+              <Button
+                href="/katalog"
+                variant="secondary"
+                size="md"
+                className="mt-6"
+              >
+                Hapus filter
+              </Button>
+            )}
+          </div>
+
+          {recommendedProducts.length > 0 && (
+            <section className="mt-16">
+              <p className="eyebrow">Rekomendasi</p>
+              <h2 className="mt-2 font-serif text-2xl text-foreground">
+                Koleksi Pilihan
+              </h2>
+              <ProductGrid
+                products={recommendedProducts}
+                headingLevel="h3"
+                skipInitialCount={4}
+              />
+            </section>
           )}
         </div>
       ) : (
@@ -164,6 +229,7 @@ export default async function KatalogPage({
           />
         </>
       )}
+
       <RecentlyViewedSection products={allProducts} />
     </div>
   );

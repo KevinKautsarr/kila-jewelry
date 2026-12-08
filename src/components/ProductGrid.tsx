@@ -37,7 +37,7 @@ export default function ProductGrid({
     skipInitialCount > 0 ? products.slice(skipInitialCount) : products;
 
   return (
-    <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-8 sm:mt-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3 xl:grid-cols-4">
       {staticProducts.map((product, index) => (
         <div key={product.id}>
           <ProductCard

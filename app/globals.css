@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  --header-h: 76px;
   --background: #0a0a0a;
   --surface: #141414;
   --surface-2: #1c1c1b;
