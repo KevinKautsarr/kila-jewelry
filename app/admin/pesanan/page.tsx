@@ -7,6 +7,8 @@ import {
   statusLabels,
 } from "@/src/lib/orderStatus";
 import Pagination from "@/src/components/Pagination";
+import Button from "@/src/components/ui/Button";
+import Chip from "@/src/components/ui/Chip";
 
 const PAGE_SIZE = 10;
 
@@ -83,19 +85,16 @@ export default async function AdminOrdersPage({
               defaultValue={query}
               placeholder="Cari nama, email, ID, resi..."
               aria-label="Cari pesanan"
-              className="w-56 border border-control bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-64"
+              className="h-9 w-56 border border-control bg-transparent px-3 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-64"
             />
-            <button
-              type="submit"
-              className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
-            >
+            <Button type="submit" variant="secondary" size="sm">
               Cari
-            </button>
+            </Button>
           </form>
 
           <a
             href={exportHref}
-            className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
+            className="inline-flex h-9 items-center border border-strong px-4 text-xs uppercase tracking-widest text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             Unduh CSV
           </a>
@@ -103,32 +102,19 @@ export default async function AdminOrdersPage({
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link
-          href={buildFilterHref("")}
-          className={`border px-3.5 py-1.5 text-xs transition-colors ${
-            activeStatus === ""
-              ? "border-accent bg-accent font-medium text-background"
-              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-          }`}
-        >
+        <Chip variant="filter" href={buildFilterHref("")} active={activeStatus === ""}>
           Semua
-        </Link>
-        {orderStatuses.map((option) => {
-          const isActive = activeStatus === option.value;
-          return (
-            <Link
-              key={option.value}
-              href={buildFilterHref(option.value)}
-              className={`border px-3.5 py-1.5 text-xs transition-colors ${
-                isActive
-                  ? "border-accent bg-accent font-medium text-background"
-                  : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-              }`}
-            >
-              {option.label}
-            </Link>
-          );
-        })}
+        </Chip>
+        {orderStatuses.map((option) => (
+          <Chip
+            key={option.value}
+            variant="filter"
+            href={buildFilterHref(option.value)}
+            active={activeStatus === option.value}
+          >
+            {option.label}
+          </Chip>
+        ))}
       </div>
 
       {orders.length === 0 ? (

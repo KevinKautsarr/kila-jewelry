@@ -3,6 +3,9 @@
 import { useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { updateOrderTracking } from "@/src/lib/actions/updateOrderStatus";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Button from "@/src/components/ui/Button";
 
 const couriers = [
   "JNE Express",
@@ -54,21 +57,15 @@ export default function OrderTrackingForm({
     <form onSubmit={handleSubmit} className="mt-4 space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="courier"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Kurir
-          </label>
-          <input
-            id="courier"
-            list="kila-couriers"
-            type="text"
-            placeholder="mis. JNE Express"
-            value={courier}
-            onChange={(event) => setCourier(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-strong"
-          />
+          <Field label="Kurir" id="courier">
+            <Input
+              list="kila-couriers"
+              type="text"
+              placeholder="mis. JNE Express"
+              value={courier}
+              onChange={(event) => setCourier(event.target.value)}
+            />
+          </Field>
           <datalist id="kila-couriers">
             {couriers.map((item) => (
               <option key={item} value={item} />
@@ -76,22 +73,14 @@ export default function OrderTrackingForm({
           </datalist>
         </div>
 
-        <div>
-          <label
-            htmlFor="trackingNumber"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Nomor Resi
-          </label>
-          <input
-            id="trackingNumber"
+        <Field label="Nomor Resi" id="trackingNumber">
+          <Input
             type="text"
             placeholder="mis. JNE1234567890"
             value={trackingNumber}
             onChange={(event) => setTrackingNumber(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
       </div>
 
       {error && (
@@ -100,18 +89,14 @@ export default function OrderTrackingForm({
         </p>
       )}
       {saved && (
-        <p className="text-xs text-foreground">
+        <p className="text-xs text-success">
           Informasi resi pengiriman disimpan.
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isPending}
-        className="border border-white/30 px-6 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black disabled:opacity-50"
-      >
+      <Button type="submit" variant="secondary" size="sm" loading={isPending}>
         {isPending ? "Menyimpan..." : "Simpan Resi"}
-      </button>
+      </Button>
     </form>
   );
 }

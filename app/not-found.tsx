@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Button from "@/src/components/ui/Button";
 
 export default function NotFound() {
   return (
@@ -11,12 +11,9 @@ export default function NotFound() {
         ada.
       </p>
 
-      <Link
-        href="/"
-        className="mt-10 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-      >
+      <Button href="/" variant="secondary" size="lg" className="mt-10">
         Kembali ke Beranda
-      </Link>
+      </Button>
     </div>
   );
 }

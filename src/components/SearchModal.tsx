@@ -149,7 +149,7 @@ export default function SearchModal({
                       <Link
                         href={`/produk/${product.id}`}
                         onClick={onClose}
-                        className="flex items-center gap-4 px-2 py-3 transition-colors hover:bg-white/[0.03]"
+                        className="flex items-center gap-4 px-2 py-3 transition-colors hover:bg-surface-2"
                       >
                         <div className="relative h-12 w-12 shrink-0 overflow-hidden border border-subtle bg-background">
                           <Image

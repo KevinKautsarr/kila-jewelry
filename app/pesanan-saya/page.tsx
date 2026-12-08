@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import Button from "@/src/components/ui/Button";
 import type { Metadata } from "next";
 import { auth } from "@/src/lib/session";
 import { prisma } from "@/src/lib/prisma";
@@ -37,12 +38,9 @@ export default async function MyOrdersPage() {
       {orders.length === 0 ? (
         <div className="mt-14 border border-subtle p-8 text-center">
           <p className="text-muted">Kamu belum memiliki pesanan.</p>
-          <Link
-            href="/katalog"
-            className="mt-6 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-          >
+          <Button href="/katalog" variant="secondary" size="lg" className="mt-6">
             Mulai Belanja
-          </Link>
+          </Button>
         </div>
       ) : (
         <ul className="mt-14 space-y-6">

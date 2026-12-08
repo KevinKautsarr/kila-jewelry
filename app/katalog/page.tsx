@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { prisma } from "@/src/lib/prisma";
 import { categories, isCategoryValue } from "@/src/lib/categories";
@@ -10,6 +9,7 @@ import SearchBar from "@/src/components/SearchBar";
 import SortSelect from "@/src/components/SortSelect";
 import Pagination from "@/src/components/Pagination";
 import RecentlyViewedSection from "@/src/components/RecentlyViewedSection";
+import Button from "@/src/components/ui/Button";
 
 const PAGE_SIZE = 8;
 
@@ -140,12 +140,9 @@ export default async function KatalogPage({
               : "Belum ada produk di kategori ini."}
           </p>
           {hasActiveFilters && (
-            <Link
-              href="/katalog"
-              className="mt-6 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-            >
+            <Button href="/katalog" variant="secondary" size="lg" className="mt-6">
               Reset Pencarian
-            </Link>
+            </Button>
           )}
         </div>
       ) : (

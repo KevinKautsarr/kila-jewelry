@@ -114,7 +114,7 @@ export default async function AdminDashboardPage() {
                 <Link
                   key={order.id}
                   href={`/admin/pesanan/${order.id}`}
-                  className="flex items-center justify-between gap-4 py-4 text-sm transition-colors hover:bg-white/[0.02]"
+                  className="flex items-center justify-between gap-4 py-4 text-sm transition-colors hover:bg-surface-2"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-serif text-foreground">

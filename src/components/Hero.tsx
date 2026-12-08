@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import Button from "@/src/components/ui/Button";
 
 export default function Hero() {
   return (
@@ -33,15 +34,16 @@ export default function Hero() {
             dengan kilau yang senyap.
           </p>
 
-          <motion.a
-            href="/katalog"
+          <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="mt-10 inline-flex items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
+            className="mt-10"
           >
-            Lihat Koleksi
-          </motion.a>
+            <Button href="/katalog" variant="primary" size="lg">
+              Lihat Koleksi
+            </Button>
+          </motion.div>
         </motion.div>
 
         <motion.div

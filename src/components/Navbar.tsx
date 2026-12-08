@@ -9,6 +9,7 @@ import { useWishlist } from "@/src/context/WishlistContext";
 import Wordmark from "@/src/components/Wordmark";
 import AuthMenu from "@/src/components/AuthMenu";
 import SearchModal from "@/src/components/SearchModal";
+import IconButton from "@/src/components/ui/IconButton";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -61,19 +62,18 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 sm:px-10">
         <div className="flex items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((open) => !open)}
-            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+          <IconButton
+            label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={mobileMenuOpen}
-            className="p-1 text-foreground transition-opacity hover:opacity-70 sm:hidden"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="sm:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" strokeWidth={1.5} />
             ) : (
               <Menu className="h-5 w-5" strokeWidth={1.5} />
             )}
-          </button>
+          </IconButton>
 
           <Link href="/" onClick={() => setMobileMenuOpen(false)}>
             <Wordmark className="h-7" />
@@ -93,52 +93,35 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-5">
-          <button
-            type="button"
+        <div className="flex items-center gap-2 sm:gap-3">
+          <IconButton
+            label="Cari produk"
             onClick={() => {
               setMobileMenuOpen(false);
               setSearchOpen(true);
             }}
-            aria-label="Cari produk"
-            className="text-foreground transition-colors hover:text-accent"
           >
             <Search aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
-          </button>
+          </IconButton>
 
-          <Link
-            href="/wishlist"
-            aria-label="Wishlist"
-            className="relative text-foreground transition-opacity hover:opacity-70"
-          >
+          <IconButton href="/wishlist" label="Wishlist" badge={totalWishlist}>
             <Heart aria-hidden="true" className="h-5 w-5" strokeWidth={1.5} />
-            {totalWishlist > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-label font-medium text-background">
-                {totalWishlist}
-              </span>
-            )}
-          </Link>
+          </IconButton>
 
-          <button
-            type="button"
+          <IconButton
+            label="Keranjang"
+            badge={totalItems}
             onClick={() => {
               setMobileMenuOpen(false);
               openDrawer();
             }}
-            aria-label="Buka keranjang"
-            className="relative text-foreground transition-opacity hover:opacity-70"
           >
             <ShoppingBag
               aria-hidden="true"
               className="h-5 w-5"
               strokeWidth={1.5}
             />
-            {totalItems > 0 && (
-              <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-label font-medium text-background">
-                {totalItems}
-              </span>
-            )}
-          </button>
+          </IconButton>
 
           <AuthMenu />
         </div>

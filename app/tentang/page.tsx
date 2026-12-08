@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { buttonClassName } from "@/src/components/ui/Button";
 import { motion } from "framer-motion";
 import { Gem, Infinity as InfinityIcon, Hand } from "lucide-react";
 
@@ -132,7 +133,7 @@ export default function TentangPage() {
         </p>
         <Link
           href="/katalog"
-          className="mt-8 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
+          className={buttonClassName({ variant: "secondary", size: "lg", className: "mt-8" })}
         >
           Jelajahi Koleksi
         </Link>

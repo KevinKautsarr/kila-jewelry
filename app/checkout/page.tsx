@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useCart } from "@/src/context/CartContext";
@@ -16,6 +15,10 @@ import {
 } from "@/src/lib/shipping";
 import RegionSelect from "@/src/components/RegionSelect";
 import CheckoutStepper from "@/src/components/CheckoutStepper";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Textarea from "@/src/components/ui/Textarea";
+import Button from "@/src/components/ui/Button";
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -114,12 +117,9 @@ export default function CheckoutPage() {
           Tambahkan produk ke keranjang terlebih dahulu sebelum melanjutkan
           ke checkout.
         </p>
-        <Link
-          href="/katalog"
-          className="mt-10 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-        >
+        <Button href="/katalog" variant="primary" size="lg" className="mt-10">
           Mulai Belanja
-        </Link>
+        </Button>
       </div>
     );
   }
@@ -167,73 +167,42 @@ export default function CheckoutPage() {
       <div className="mt-14 grid grid-cols-1 gap-16 lg:grid-cols-3">
         <form onSubmit={handleSubmit} className="space-y-8 lg:col-span-2">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="nama"
-                className="text-xs uppercase tracking-widest text-muted"
-              >
-                Nama Lengkap
-              </label>
-              <input
-                id="nama"
+            <Field label="Nama Lengkap" id="nama" required>
+              <Input
                 type="text"
-                required
+                autoComplete="name"
                 value={effectiveNama}
                 onChange={(event) => setNama(event.target.value)}
-                className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
               />
-            </div>
-            <div>
-              <label
-                htmlFor="email"
-                className="text-xs uppercase tracking-widest text-muted"
-              >
-                Email
-              </label>
-              <input
-                id="email"
+            </Field>
+            <Field label="Email" id="email" required>
+              <Input
                 type="email"
-                required
+                autoComplete="email"
                 value={effectiveEmail}
                 onChange={(event) => setEmail(event.target.value)}
-                className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
               />
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label
-              htmlFor="telepon"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Nomor Telepon
-            </label>
-            <input
-              id="telepon"
+          <Field label="Nomor Telepon" id="telepon" required>
+            <Input
               type="tel"
-              required
+              autoComplete="tel"
+              inputMode="tel"
               value={telepon}
               onChange={(event) => setTelepon(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="alamat"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Alamat Lengkap
-            </label>
-            <textarea
-              id="alamat"
-              required
+          <Field label="Alamat Lengkap" id="alamat" required>
+            <Textarea
               rows={3}
+              autoComplete="street-address"
               value={alamat}
               onChange={(event) => setAlamat(event.target.value)}
-              className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
           <RegionSelect
             provinsi={provinsi}
@@ -242,38 +211,23 @@ export default function CheckoutPage() {
             onKotaChange={setKota}
           />
 
-          <div className="max-w-xs">
-            <label
-              htmlFor="kodePos"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Kode Pos
-            </label>
-            <input
-              id="kodePos"
+          <Field label="Kode Pos" id="kodePos" required className="max-w-xs">
+            <Input
               type="text"
-              required
+              autoComplete="postal-code"
+              inputMode="numeric"
               value={kodePos}
               onChange={(event) => setKodePos(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="catatan"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Catatan (opsional)
-            </label>
-            <textarea
-              id="catatan"
+          <Field label="Catatan (opsional)" id="catatan">
+            <Textarea
               rows={2}
               value={catatan}
               onChange={(event) => setCatatan(event.target.value)}
-              className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
           <div>
             <p className="text-xs uppercase tracking-widest text-muted">
@@ -333,13 +287,14 @@ export default function CheckoutPage() {
             </p>
           )}
 
-          <button
+          <Button
             type="submit"
-            disabled={isSubmitting}
-            className="inline-flex items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
+            variant="primary"
+            size="lg"
+            loading={isSubmitting}
           >
             {isSubmitting ? "Memproses..." : "Buat Pesanan"}
-          </button>
+          </Button>
         </form>
 
         <div className="h-fit border border-subtle bg-surface p-8 lg:sticky lg:top-24">
@@ -364,33 +319,28 @@ export default function CheckoutPage() {
           </ul>
 
           <div className="mt-6 border-t border-subtle pt-5">
-            <label
-              htmlFor="promoCode"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Kode Promo
-            </label>
-            <div className="mt-2 flex gap-2">
-              <input
-                id="promoCode"
-                type="text"
-                placeholder="mis. KILA10"
-                value={promoInput}
-                onChange={(event) => setPromoInput(event.target.value)}
-                className="min-w-0 flex-1 border border-control bg-transparent px-3 py-2 text-xs uppercase text-foreground outline-none transition-colors focus:border-strong"
-              />
-              <button
-                type="button"
-                onClick={handleApplyPromo}
-                disabled={isCheckingPromo || !promoInput.trim()}
-                className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black disabled:opacity-50"
-              >
-                {isCheckingPromo ? "..." : "Pakai"}
-              </button>
-            </div>
-            {promoError && (
-              <p className="mt-2 text-xs text-danger">{promoError}</p>
-            )}
+            <Field label="Kode Promo" id="promoCode" error={promoError}>
+              <div className="flex gap-2">
+                <Input
+                  type="text"
+                  placeholder="mis. KILA10"
+                  value={promoInput}
+                  onChange={(event) => setPromoInput(event.target.value)}
+                  className="h-10 min-w-0 flex-1 text-xs uppercase"
+                />
+                <Button
+                  type="button"
+                  onClick={handleApplyPromo}
+                  disabled={isCheckingPromo || !promoInput.trim()}
+                  loading={isCheckingPromo}
+                  variant="secondary"
+                  size="sm"
+                  className="h-10"
+                >
+                  {isCheckingPromo ? "..." : "Pakai"}
+                </Button>
+              </div>
+            </Field>
             {appliedPromo && (
               <div className="mt-2 flex items-center justify-between text-xs text-foreground">
                 <span>

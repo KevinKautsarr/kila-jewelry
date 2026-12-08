@@ -4,6 +4,9 @@ import { prisma } from "@/src/lib/prisma";
 import { formatRupiah } from "@/src/lib/format";
 import { statusLabels } from "@/src/lib/orderStatus";
 import CopyButton from "@/src/components/CopyButton";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Button from "@/src/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Lacak Pesanan",
@@ -50,48 +53,28 @@ export default async function TrackOrderPage({
         method="get"
         className="mt-10 space-y-5 border border-subtle bg-surface p-6 sm:p-8"
       >
-        <div>
-          <label
-            htmlFor="id"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Nomor Pesanan
-          </label>
-          <input
-            id="id"
+        <Field label="Nomor Pesanan" id="id" required>
+          <Input
             name="id"
             type="text"
-            required
             defaultValue={orderId}
             placeholder="mis. cm..."
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label
-            htmlFor="email"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Email
-          </label>
-          <input
-            id="email"
+        <Field label="Email" id="email" required>
+          <Input
             name="email"
             type="email"
-            required
+            autoComplete="email"
             defaultValue={orderEmail}
             placeholder="nama@email.com"
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
-        <button
-          type="submit"
-          className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-        >
+        <Button type="submit" variant="primary" size="lg">
           Lacak Pesanan
-        </button>
+        </Button>
       </form>
 
       {hasQuery && !order && (

@@ -5,6 +5,8 @@ import { formatRupiah } from "@/src/lib/format";
 import { categories, isCategoryValue } from "@/src/lib/categories";
 import DeleteProductButton from "@/src/components/admin/DeleteProductButton";
 import Pagination from "@/src/components/Pagination";
+import Button from "@/src/components/ui/Button";
+import Chip from "@/src/components/ui/Chip";
 
 const PAGE_SIZE = 10;
 
@@ -66,52 +68,33 @@ export default async function AdminProductsPage({
               defaultValue={query}
               placeholder="Cari nama atau ID..."
               aria-label="Cari produk"
-              className="w-48 border border-control bg-transparent px-3 py-2 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-56"
+              className="h-9 w-48 border border-control bg-transparent px-3 text-xs text-foreground outline-none transition-colors focus:border-strong sm:w-56"
             />
-            <button
-              type="submit"
-              className="border border-white/25 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black"
-            >
+            <Button type="submit" variant="secondary" size="sm">
               Cari
-            </button>
+            </Button>
           </form>
 
-          <Link
-            href="/admin/produk/baru"
-            className="inline-flex items-center border border-white/30 px-5 py-2 text-xs uppercase tracking-widest text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-          >
+          <Button href="/admin/produk/baru" variant="primary" size="sm">
             + Tambah Produk
-          </Link>
+          </Button>
         </div>
       </div>
 
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link
-          href={buildFilterHref("")}
-          className={`border px-3.5 py-1.5 text-xs transition-colors ${
-            activeCategory === ""
-              ? "border-accent bg-accent font-medium text-background"
-              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-          }`}
-        >
+        <Chip variant="filter" href={buildFilterHref("")} active={activeCategory === ""}>
           Semua
-        </Link>
-        {categories.map((category) => {
-          const isActive = activeCategory === category.value;
-          return (
-            <Link
-              key={category.value}
-              href={buildFilterHref(category.value)}
-              className={`border px-3.5 py-1.5 text-xs transition-colors ${
-                isActive
-                  ? "border-accent bg-accent font-medium text-background"
-                  : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-              }`}
-            >
-              {category.label}
-            </Link>
-          );
-        })}
+        </Chip>
+        {categories.map((category) => (
+          <Chip
+            key={category.value}
+            variant="filter"
+            href={buildFilterHref(category.value)}
+            active={activeCategory === category.value}
+          >
+            {category.label}
+          </Chip>
+        ))}
       </div>
 
       {products.length === 0 ? (

@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { Minus, Plus, X } from "lucide-react";
 import { useCart } from "@/src/context/CartContext";
 import { formatRupiah } from "@/src/lib/format";
 import CheckoutStepper from "@/src/components/CheckoutStepper";
+import Button from "@/src/components/ui/Button";
+import IconButton from "@/src/components/ui/IconButton";
 
 export default function CartPage() {
   const { items, removeFromCart, updateQuantity, totalPrice } = useCart();
@@ -19,12 +20,9 @@ export default function CartPage() {
         <p className="mt-4 max-w-sm text-muted">
           Temukan perhiasan yang melengkapi harimu di koleksi kami.
         </p>
-        <Link
-          href="/katalog"
-          className="mt-10 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-        >
+        <Button href="/katalog" variant="primary" size="lg" className="mt-10">
           Mulai Belanja
-        </Link>
+        </Button>
       </div>
     );
   }
@@ -68,34 +66,33 @@ export default function CartPage() {
                     </p>
                   </div>
 
-                  <button
-                    type="button"
-                    aria-label="Hapus dari keranjang"
+                  <IconButton
+                    label={`Hapus ${product.name} dari keranjang`}
                     onClick={() => removeFromCart(product.id, variant)}
-                    className="text-muted transition-colors hover:text-foreground"
+                    className="text-muted"
                   >
                     <X aria-hidden="true" className="h-4 w-4" strokeWidth={1.5} />
-                  </button>
+                  </IconButton>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4 border border-control px-3 py-1.5">
+                  <div className="flex items-center border border-control">
                     <button
                       type="button"
-                      aria-label="Kurangi jumlah"
+                      aria-label={`Kurangi jumlah ${product.name}`}
                       onClick={() => updateQuantity(product.id, quantity - 1, variant)}
-                      className="text-muted transition-colors hover:text-foreground"
+                      className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-foreground"
                     >
                       <Minus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
-                    <span className="w-4 text-center text-sm text-foreground">
+                    <span className="w-8 text-center text-sm text-foreground">
                       {quantity}
                     </span>
                     <button
                       type="button"
-                      aria-label="Tambah jumlah"
+                      aria-label={`Tambah jumlah ${product.name}`}
                       onClick={() => updateQuantity(product.id, quantity + 1, variant)}
-                      className="text-muted transition-colors hover:text-foreground"
+                      className="flex h-11 w-11 items-center justify-center text-muted transition-colors hover:text-foreground"
                     >
                       <Plus aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.5} />
                     </button>
@@ -117,12 +114,15 @@ export default function CartPage() {
             <span className="text-foreground">{formatRupiah(totalPrice)}</span>
           </div>
 
-          <Link
+          <Button
             href="/checkout"
-            className="mt-8 block w-full border border-accent bg-accent px-8 py-3 text-center text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
+            variant="primary"
+            size="lg"
+            fullWidth
+            className="mt-8"
           >
             Checkout
-          </Link>
+          </Button>
         </div>
       </div>
     </div>

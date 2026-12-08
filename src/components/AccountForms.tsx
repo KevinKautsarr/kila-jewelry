@@ -3,6 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { changePassword, updateProfile } from "@/src/lib/actions/account";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Textarea from "@/src/components/ui/Textarea";
+import Button from "@/src/components/ui/Button";
 
 interface AccountProfileInitial {
   name: string;
@@ -90,114 +94,69 @@ export default function AccountForms({
         </h2>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="account-name"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Nama Lengkap
-            </label>
-            <input
-              id="account-name"
+          <Field label="Nama Lengkap" id="account-name" required>
+            <Input
               type="text"
-              required
+              autoComplete="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
           <div>
-            <p className="text-xs uppercase tracking-widest text-muted">
-              Email
-            </p>
-            <p className="mt-2 border border-subtle px-4 py-3 text-sm text-muted">
+            <p className="text-label uppercase text-muted">Email</p>
+            <p className="mt-2 flex h-12 items-center border border-subtle px-4 text-sm text-muted">
               {initial.email}
             </p>
           </div>
         </div>
 
-        <div>
-          <label
-            htmlFor="account-telepon"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Nomor Telepon
-          </label>
-          <input
-            id="account-telepon"
+        <Field label="Nomor Telepon" id="account-telepon">
+          <Input
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
             placeholder="08..."
             value={telepon}
             onChange={(event) => setTelepon(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label
-            htmlFor="account-alamat"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Alamat Lengkap
-          </label>
-          <textarea
-            id="account-alamat"
+        <Field label="Alamat Lengkap" id="account-alamat">
+          <Textarea
             rows={2}
+            autoComplete="street-address"
             value={alamat}
             onChange={(event) => setAlamat(event.target.value)}
-            className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          <div>
-            <label
-              htmlFor="account-provinsi"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Provinsi
-            </label>
-            <input
-              id="account-provinsi"
+          <Field label="Provinsi" id="account-provinsi">
+            <Input
               type="text"
               value={provinsi}
               onChange={(event) => setProvinsi(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="account-kota"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Kota/Kabupaten
-            </label>
-            <input
-              id="account-kota"
+          <Field label="Kota/Kabupaten" id="account-kota">
+            <Input
               type="text"
               value={kota}
               onChange={(event) => setKota(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="account-kodePos"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Kode Pos
-            </label>
-            <input
-              id="account-kodePos"
+          <Field label="Kode Pos" id="account-kodePos">
+            <Input
               type="text"
+              autoComplete="postal-code"
+              inputMode="numeric"
               value={kodePos}
               onChange={(event) => setKodePos(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
         </div>
 
         {profileError && (
@@ -206,16 +165,17 @@ export default function AccountForms({
           </p>
         )}
         {profileSaved && (
-          <p className="text-xs text-foreground">Profil berhasil disimpan.</p>
+          <p className="text-xs text-success">Profil berhasil disimpan.</p>
         )}
 
-        <button
+        <Button
           type="submit"
-          disabled={profileSaving}
-          className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:opacity-50"
+          variant="primary"
+          size="lg"
+          loading={profileSaving}
         >
           {profileSaving ? "Menyimpan..." : "Simpan Profil"}
-        </button>
+        </Button>
       </form>
 
       <form
@@ -225,40 +185,28 @@ export default function AccountForms({
         <h2 className="font-serif text-xl text-foreground">Ubah Password</h2>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="current-password"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Password Saat Ini
-            </label>
-            <input
-              id="current-password"
+          <Field label="Password Saat Ini" id="current-password" required>
+            <Input
               type="password"
-              required
+              autoComplete="current-password"
               value={currentPassword}
               onChange={(event) => setCurrentPassword(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
 
-          <div>
-            <label
-              htmlFor="new-password"
-              className="text-xs uppercase tracking-widest text-muted"
-            >
-              Password Baru (min. 8 karakter)
-            </label>
-            <input
-              id="new-password"
+          <Field
+            label="Password Baru (min. 8 karakter)"
+            id="new-password"
+            required
+          >
+            <Input
               type="password"
-              required
+              autoComplete="new-password"
               minLength={8}
               value={newPassword}
               onChange={(event) => setNewPassword(event.target.value)}
-              className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
             />
-          </div>
+          </Field>
         </div>
 
         {passwordError && (
@@ -267,16 +215,17 @@ export default function AccountForms({
           </p>
         )}
         {passwordSaved && (
-          <p className="text-xs text-foreground">Password berhasil diubah.</p>
+          <p className="text-xs text-success">Password berhasil diubah.</p>
         )}
 
-        <button
+        <Button
           type="submit"
-          disabled={passwordSaving}
-          className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:opacity-50"
+          variant="secondary"
+          size="lg"
+          loading={passwordSaving}
         >
           {passwordSaving ? "Memperbarui..." : "Ubah Password"}
-        </button>
+        </Button>
       </form>
     </div>
   );

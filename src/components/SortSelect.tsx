@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { sortOptions, type SortValue } from "@/src/lib/sort";
+import Select from "@/src/components/ui/Select";
 
 export default function SortSelect({
   activeSort,
@@ -23,17 +24,17 @@ export default function SortSelect({
   };
 
   return (
-    <select
+    <Select
       value={activeSort}
       onChange={(event) => handleChange(event.target.value)}
       aria-label="Urutkan produk"
-      className="border border-control bg-transparent px-4 py-2 text-xs uppercase tracking-widest text-foreground outline-none transition-colors focus:border-strong"
+      className="h-10 w-auto text-label uppercase"
     >
       {sortOptions.map((option) => (
         <option key={option.value} value={option.value} className="bg-background">
           {option.label}
         </option>
       ))}
-    </select>
+    </Select>
   );
 }

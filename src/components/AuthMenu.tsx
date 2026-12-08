@@ -54,14 +54,14 @@ export default function AuthMenu() {
           <Link
             href="/akun"
             onClick={() => setOpen(false)}
-            className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5 hover:text-accent"
+            className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-surface-2 hover:text-accent"
           >
             Akun Saya
           </Link>
           <Link
             href="/pesanan-saya"
             onClick={() => setOpen(false)}
-            className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5 hover:text-accent"
+            className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-surface-2 hover:text-accent"
           >
             Pesanan Saya
           </Link>
@@ -69,7 +69,7 @@ export default function AuthMenu() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-white/5 hover:text-accent"
+              className="block border-t border-subtle px-4 py-3 text-sm text-foreground transition-colors hover:bg-surface-2 hover:text-accent"
             >
               Admin
             </Link>
@@ -80,7 +80,7 @@ export default function AuthMenu() {
               setOpen(false);
               signOut({ redirectTo: "/" });
             }}
-            className="block w-full border-t border-subtle px-4 py-3 text-left text-sm text-foreground transition-colors hover:bg-white/5 hover:text-accent"
+            className="block w-full border-t border-subtle px-4 py-3 text-left text-sm text-foreground transition-colors hover:bg-surface-2 hover:text-accent"
           >
             Keluar
           </button>

@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { categories, type CategoryValue } from "@/src/lib/categories";
+import Chip from "@/src/components/ui/Chip";
 
 export default function CategoryFilter({
   activeCategory,
@@ -24,28 +24,18 @@ export default function CategoryFilter({
 
   return (
     <div className="mt-10 flex flex-wrap gap-3">
-      <Link
-        href={buildHref()}
-        className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
-          !activeCategory
-            ? "border-accent bg-accent font-medium text-background"
-            : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-        }`}
-      >
+      <Chip variant="filter" href={buildHref()} active={!activeCategory}>
         Semua
-      </Link>
+      </Chip>
       {categories.map((category) => (
-        <Link
+        <Chip
           key={category.value}
+          variant="filter"
           href={buildHref(category.value)}
-          className={`border px-4 py-2 text-xs uppercase tracking-widest transition-colors ${
-            activeCategory === category.value
-              ? "border-accent bg-accent font-medium text-background"
-              : "border-control text-muted hover:border-accent/60 hover:text-foreground"
-          }`}
+          active={activeCategory === category.value}
         >
           {category.label}
-        </Link>
+        </Chip>
       ))}
     </div>
   );

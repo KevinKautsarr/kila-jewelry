@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { orderStatuses } from "@/src/lib/orderStatus";
 import { updateOrderStatus } from "@/src/lib/actions/updateOrderStatus";
+import Select from "@/src/components/ui/Select";
 
 export default function OrderStatusSelect({
   orderId,
@@ -33,12 +34,12 @@ export default function OrderStatusSelect({
 
   return (
     <div>
-      <select
+      <Select
         value={status}
         onChange={(event) => handleChange(event.target.value)}
         disabled={isPending}
         aria-label="Status pesanan"
-        className="border border-control bg-transparent px-4 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-strong disabled:opacity-50"
+        className="h-10 w-auto"
       >
         {orderStatuses.map((option) => (
           <option
@@ -49,7 +50,7 @@ export default function OrderStatusSelect({
             {option.label}
           </option>
         ))}
-      </select>
+      </Select>
       {error && (
         <p role="alert" className="mt-2 text-xs text-danger">
           {error}

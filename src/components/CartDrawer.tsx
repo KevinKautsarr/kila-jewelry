@@ -7,6 +7,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useCart } from "@/src/context/CartContext";
 import { formatRupiah } from "@/src/lib/format";
+import Button from "@/src/components/ui/Button";
+import IconButton from "@/src/components/ui/IconButton";
 
 export default function CartDrawer() {
   const {
@@ -72,14 +74,9 @@ export default function CartDrawer() {
                   </span>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={closeDrawer}
-                aria-label="Tutup keranjang"
-                className="p-1 text-muted transition-colors hover:text-foreground"
-              >
+              <IconButton label="Tutup keranjang" onClick={closeDrawer}>
                 <X className="h-5 w-5" strokeWidth={1.5} />
-              </button>
+              </IconButton>
             </div>
 
             {items.length === 0 ? (
@@ -95,13 +92,15 @@ export default function CartDrawer() {
                 <p className="mt-2 max-w-xs text-sm text-muted">
                   Jelajahi koleksi perhiasan minimalis kami dan temukan karya favoritmu.
                 </p>
-                <Link
+                <Button
                   href="/katalog"
                   onClick={closeDrawer}
-                  className="mt-8 inline-flex items-center border border-accent bg-accent px-7 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover"
+                  variant="primary"
+                  size="lg"
+                  className="mt-8"
                 >
                   Jelajahi Katalog
-                </Link>
+                </Button>
               </div>
             ) : (
               <>
@@ -200,20 +199,22 @@ export default function CartDrawer() {
                   </p>
 
                   <div className="mt-5 flex flex-col gap-3">
-                    <Link
+                    <Button
                       href="/checkout"
                       onClick={closeDrawer}
-                      className="flex w-full items-center justify-center border border-accent bg-accent px-6 py-3 text-sm font-medium tracking-wide text-background transition-colors hover:border-accent-hover hover:bg-accent-hover"
+                      variant="primary"
+                      fullWidth
                     >
                       Lanjut ke Checkout
-                    </Link>
-                    <Link
+                    </Button>
+                    <Button
                       href="/keranjang"
                       onClick={closeDrawer}
-                      className="flex w-full items-center justify-center border border-white/20 px-6 py-3 text-sm tracking-wide text-foreground transition-colors hover:border-accent hover:text-accent"
+                      variant="secondary"
+                      fullWidth
                     >
                       Lihat Keranjang
-                    </Link>
+                    </Button>
                   </div>
                 </div>
               </>

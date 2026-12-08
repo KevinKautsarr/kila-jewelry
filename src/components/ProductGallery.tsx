@@ -111,7 +111,7 @@ export default function ProductGallery({
             type="button"
             onClick={() => setIsZoomed(false)}
             aria-label="Tutup pratinjau"
-            className="absolute right-6 top-6 border border-white/20 p-2 text-foreground transition-colors hover:bg-white hover:text-black"
+            className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
           >
             <X className="h-5 w-5" strokeWidth={1.5} />
           </button>
@@ -127,7 +127,7 @@ export default function ProductGallery({
                   );
                 }}
                 aria-label="Foto sebelumnya"
-                className="absolute left-6 border border-white/20 p-2.5 text-foreground transition-colors hover:bg-white hover:text-black"
+                className="absolute left-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
               </button>
@@ -138,7 +138,7 @@ export default function ProductGallery({
                   setActiveIndex((i) => (i + 1) % uniqueImages.length);
                 }}
                 aria-label="Foto berikutnya"
-                className="absolute right-6 border border-white/20 p-2.5 text-foreground transition-colors hover:bg-white hover:text-black"
+                className="absolute right-6 flex h-11 w-11 items-center justify-center border border-strong text-foreground transition-colors hover:border-accent hover:text-accent"
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
               </button>

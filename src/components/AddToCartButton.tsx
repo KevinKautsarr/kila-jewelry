@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useCart } from "@/src/context/CartContext";
 import type { Product } from "@/src/generated/prisma/client";
 import WishlistButton from "@/src/components/WishlistButton";
+import Button from "@/src/components/ui/Button";
+import Chip from "@/src/components/ui/Chip";
 
 export default function AddToCartButton({ product }: { product: Product }) {
   const { addToCart, openDrawer } = useCart();
@@ -31,42 +33,35 @@ export default function AddToCartButton({ product }: { product: Product }) {
             Pilih Ukuran / Varian
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {variants.map((variant) => {
-              const active = selectedVariant === variant;
-              return (
-                <button
-                  key={variant}
-                  type="button"
-                  onClick={() => setSelectedVariant(variant)}
-                  aria-pressed={active}
-                  className={`border px-4 py-2 text-xs tracking-wide transition-colors ${
-                    active
-                      ? "border-accent bg-accent font-medium text-background"
-                      : "border-white/20 text-muted hover:border-accent/60 hover:text-foreground"
-                  }`}
-                >
-                  {variant}
-                </button>
-              );
-            })}
+            {variants.map((variant) => (
+              <Chip
+                key={variant}
+                variant="choice"
+                active={selectedVariant === variant}
+                onClick={() => setSelectedVariant(variant)}
+              >
+                {variant}
+              </Chip>
+            ))}
           </div>
         </div>
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <button
+        <Button
           type="button"
           onClick={handleClick}
           disabled={outOfStock}
           aria-live="polite"
-          className="inline-flex w-fit items-center border border-accent bg-accent px-8 py-3 text-sm font-medium tracking-wide text-background transition-colors duration-300 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-control disabled:bg-transparent disabled:text-muted"
+          variant="primary"
+          size="lg"
         >
           {outOfStock
             ? "Stok Habis"
             : added
               ? "Ditambahkan ✓"
               : "Tambah ke Keranjang"}
-        </button>
+        </Button>
 
         <WishlistButton
           productId={product.id}

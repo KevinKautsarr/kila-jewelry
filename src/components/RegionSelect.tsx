@@ -2,6 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { fetchProvinces, fetchRegencies, type Province, type Regency } from "@/src/lib/region";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Select from "@/src/components/ui/Select";
 
 interface RegionSelectProps {
   provinsi: string;
@@ -83,40 +86,22 @@ export default function RegionSelect({
   if (manualMode) {
     return (
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div>
-          <label
-            htmlFor="provinsi"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Provinsi
-          </label>
-          <input
-            id="provinsi"
+        <Field label="Provinsi" id="provinsi" required>
+          <Input
             type="text"
-            required
             value={provinsi}
             onChange={(event) => onProvinsiChange(event.target.value)}
             placeholder="Ketik nama provinsi"
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
-        <div>
-          <label
-            htmlFor="kota"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Kota/Kabupaten
-          </label>
-          <input
-            id="kota"
+        </Field>
+        <Field label="Kota/Kabupaten" id="kota" required>
+          <Input
             type="text"
-            required
             value={kota}
             onChange={(event) => onKotaChange(event.target.value)}
             placeholder="Ketik nama kota/kabupaten"
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
         {provincesStatus === "error" && (
           <p className="text-xs text-muted sm:col-span-2">
             Data wilayah otomatis sedang tidak tersedia — silakan isi manual.
@@ -128,20 +113,11 @@ export default function RegionSelect({
 
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-      <div>
-        <label
-          htmlFor="provinsi"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Provinsi
-        </label>
-        <select
-          id="provinsi"
-          required
+      <Field label="Provinsi" id="provinsi" required>
+        <Select
           value={provinsi}
           onChange={(event) => handleProvinsiSelect(event.target.value)}
           disabled={provincesStatus === "loading"}
-          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong disabled:opacity-50"
         >
           <option value="" className="bg-background">
             {provincesStatus === "loading" ? "Memuat provinsi..." : "Pilih provinsi"}
@@ -151,33 +127,26 @@ export default function RegionSelect({
               {province.name}
             </option>
           ))}
-        </select>
-      </div>
+        </Select>
+      </Field>
 
       <div>
-        <label
-          htmlFor="kota"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Kota/Kabupaten
-        </label>
-        <select
-          id="kota"
-          required
-          value={kota}
-          onChange={(event) => onKotaChange(event.target.value)}
-          disabled={!provinsi || effectiveRegenciesStatus === "loading"}
-          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong disabled:opacity-50"
-        >
-          <option value="" className="bg-background">
-            {effectiveRegenciesStatus === "loading" ? "Memuat kota..." : "Pilih kota/kabupaten"}
-          </option>
-          {visibleRegencies.map((regency) => (
-            <option key={regency.id} value={regency.name} className="bg-background">
-              {regency.name}
+        <Field label="Kota/Kabupaten" id="kota" required>
+          <Select
+            value={kota}
+            onChange={(event) => onKotaChange(event.target.value)}
+            disabled={!provinsi || effectiveRegenciesStatus === "loading"}
+          >
+            <option value="" className="bg-background">
+              {effectiveRegenciesStatus === "loading" ? "Memuat kota..." : "Pilih kota/kabupaten"}
             </option>
-          ))}
-        </select>
+            {visibleRegencies.map((regency) => (
+              <option key={regency.id} value={regency.name} className="bg-background">
+                {regency.name}
+              </option>
+            ))}
+          </Select>
+        </Field>
         {effectiveRegenciesStatus === "error" && (
           <p className="mt-2 text-xs text-muted">
             Gagal memuat daftar kota.{" "}

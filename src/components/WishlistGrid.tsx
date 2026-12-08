@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import type { Product } from "@/src/generated/prisma/client";
 import { useWishlist } from "@/src/context/WishlistContext";
 import ProductCard from "@/src/components/ProductCard";
+import Button from "@/src/components/ui/Button";
 
 export default function WishlistGrid({ products }: { products: Product[] }) {
   const { wishlistIds } = useWishlist();
@@ -21,12 +21,9 @@ export default function WishlistGrid({ products }: { products: Product[] }) {
           Tekan ikon hati pada produk yang kamu sukai untuk menyimpannya di
           sini.
         </p>
-        <Link
-          href="/katalog"
-          className="mt-8 inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black"
-        >
+        <Button href="/katalog" variant="secondary" size="lg" className="mt-8">
           Jelajahi Katalog
-        </Link>
+        </Button>
       </div>
     );
   }

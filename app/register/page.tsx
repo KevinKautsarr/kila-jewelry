@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { registerUser } from "@/src/lib/actions/registerUser";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Button from "@/src/components/ui/Button";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -52,58 +55,38 @@ export default function RegisterPage() {
       </p>
 
       <form onSubmit={handleSubmit} className="mt-10 space-y-6">
-        <div>
-          <label
-            htmlFor="name"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Nama
-          </label>
-          <input
-            id="name"
+        <Field label="Nama" id="name" required>
+          <Input
             type="text"
-            required
+            autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label
-            htmlFor="email"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Email
-          </label>
-          <input
-            id="email"
+        <Field label="Email" id="email" required>
+          <Input
             type="email"
-            required
+            autoComplete="email"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-        </div>
+        </Field>
 
-        <div>
-          <label
-            htmlFor="password"
-            className="text-xs uppercase tracking-widest text-muted"
-          >
-            Kata Sandi
-          </label>
-          <input
-            id="password"
+        <Field
+          label="Kata Sandi"
+          id="password"
+          hint="Minimal 8 karakter."
+          required
+        >
+          <Input
             type="password"
-            required
+            autoComplete="new-password"
             minLength={8}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
-            className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
           />
-          <p className="mt-2 text-xs text-muted">Minimal 8 karakter.</p>
-        </div>
+        </Field>
 
         {error && (
           <p role="alert" className="text-sm text-danger">
@@ -111,18 +94,20 @@ export default function RegisterPage() {
           </p>
         )}
 
-        <button
+        <Button
           type="submit"
-          disabled={isSubmitting}
-          className="w-full border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
+          variant="primary"
+          size="lg"
+          fullWidth
+          loading={isSubmitting}
         >
           {isSubmitting ? "Memproses..." : "Daftar"}
-        </button>
+        </Button>
       </form>
 
       <p className="mt-8 text-center text-sm text-muted">
         Sudah punya akun?{" "}
-        <Link href="/login" className="text-foreground underline">
+        <Link href="/login" className="text-foreground underline hover:text-accent">
           Masuk
         </Link>
       </p>

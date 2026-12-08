@@ -3,6 +3,10 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { createPromoCode } from "@/src/lib/actions/managePromo";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Select from "@/src/components/ui/Select";
+import Button from "@/src/components/ui/Button";
 
 export default function PromoForm() {
   const router = useRouter();
@@ -45,38 +49,23 @@ export default function PromoForm() {
       onSubmit={handleSubmit}
       className="mt-6 grid grid-cols-1 gap-4 border border-subtle p-6 sm:grid-cols-2 lg:grid-cols-5"
     >
-      <div>
-        <label
-          htmlFor="promo-code"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Kode Promo
-        </label>
-        <input
-          id="promo-code"
+      <Field label="Kode Promo" id="promo-code" required>
+        <Input
           type="text"
-          required
           placeholder="mis. KILA15"
           value={code}
           onChange={(event) => setCode(event.target.value.toUpperCase())}
-          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm uppercase text-foreground outline-none transition-colors focus:border-strong"
+          className="h-10 uppercase"
         />
-      </div>
+      </Field>
 
-      <div>
-        <label
-          htmlFor="promo-type"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Tipe
-        </label>
-        <select
-          id="promo-type"
+      <Field label="Tipe" id="promo-type">
+        <Select
           value={discountType}
           onChange={(event) =>
             setDiscountType(event.target.value as "percent" | "fixed")
           }
-          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
+          className="h-10"
         >
           <option value="percent" className="bg-background">
             Persentase (%)
@@ -84,58 +73,53 @@ export default function PromoForm() {
           <option value="fixed" className="bg-background">
             Nominal (Rp)
           </option>
-        </select>
-      </div>
+        </Select>
+      </Field>
 
-      <div>
-        <label
-          htmlFor="promo-value"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          {discountType === "percent" ? "Diskon (%)" : "Potongan (Rp)"}
-        </label>
-        <input
-          id="promo-value"
+      <Field
+        label={discountType === "percent" ? "Diskon (%)" : "Potongan (Rp)"}
+        id="promo-value"
+        required
+      >
+        <Input
           type="number"
-          required
           min={1}
           max={discountType === "percent" ? 100 : undefined}
           placeholder={discountType === "percent" ? "10" : "150000"}
           value={discountValue}
           onChange={(event) => setDiscountValue(event.target.value)}
-          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
+          className="h-10"
         />
-      </div>
+      </Field>
 
-      <div>
-        <label
-          htmlFor="promo-min"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Min. Belanja (Rp)
-        </label>
-        <input
-          id="promo-min"
+      <Field label="Min. Belanja (Rp)" id="promo-min">
+        <Input
           type="number"
           min={0}
           value={minPurchase}
           onChange={(event) => setMinPurchase(event.target.value)}
-          className="mt-2 w-full border border-control bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors focus:border-strong"
+          className="h-10"
         />
-      </div>
+      </Field>
 
       <div className="flex items-end">
-        <button
+        <Button
           type="submit"
-          disabled={isSubmitting}
-          className="w-full border border-white/30 px-4 py-2 text-xs uppercase tracking-widest text-foreground transition-colors hover:bg-white hover:text-black disabled:opacity-50"
+          variant="primary"
+          size="md"
+          fullWidth
+          loading={isSubmitting}
+          className="h-10 text-xs uppercase tracking-widest"
         >
           {isSubmitting ? "Menyimpan..." : "+ Buat Promo"}
-        </button>
+        </Button>
       </div>
 
       {error && (
-        <p role="alert" className="text-xs text-danger sm:col-span-2 lg:col-span-5">
+        <p
+          role="alert"
+          className="text-xs text-danger sm:col-span-2 lg:col-span-5"
+        >
           {error}
         </p>
       )}

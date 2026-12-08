@@ -2,6 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { submitContactMessage } from "@/src/lib/actions/contactMessage";
+import Field from "@/src/components/ui/Field";
+import Input from "@/src/components/ui/Input";
+import Textarea from "@/src/components/ui/Textarea";
+import Button from "@/src/components/ui/Button";
 
 export default function ContactForm() {
   const [name, setName] = useState("");
@@ -43,56 +47,31 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
-      <div>
-        <label
-          htmlFor="name"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Nama
-        </label>
-        <input
-          id="name"
+      <Field label="Nama" id="name" required>
+        <Input
           type="text"
-          required
+          autoComplete="name"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
-      </div>
+      </Field>
 
-      <div>
-        <label
-          htmlFor="email"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Email
-        </label>
-        <input
-          id="email"
+      <Field label="Email" id="email" required>
+        <Input
           type="email"
-          required
+          autoComplete="email"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="mt-2 w-full border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
-      </div>
+      </Field>
 
-      <div>
-        <label
-          htmlFor="message"
-          className="text-xs uppercase tracking-widest text-muted"
-        >
-          Pesan
-        </label>
-        <textarea
-          id="message"
-          required
+      <Field label="Pesan" id="message" required>
+        <Textarea
           rows={5}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          className="mt-2 w-full resize-none border border-control bg-transparent px-4 py-3 text-sm text-foreground outline-none transition-colors focus:border-strong"
         />
-      </div>
+      </Field>
 
       {error && (
         <p role="alert" className="text-sm text-danger">
@@ -100,13 +79,9 @@ export default function ContactForm() {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
-      >
+      <Button type="submit" variant="primary" size="lg" loading={isSubmitting}>
         {isSubmitting ? "Mengirim..." : "Kirim Pesan"}
-      </button>
+      </Button>
     </form>
   );
 }

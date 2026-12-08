@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Upload, X } from "lucide-react";
 import { categories } from "@/src/lib/categories";
 import { createProduct, updateProduct } from "@/src/lib/actions/manageProduct";
+import Button from "@/src/components/ui/Button";
 
 interface ProductFormValues {
   id: string;
@@ -471,17 +472,18 @@ export default function ProductForm({
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
-        disabled={isSubmitting}
-        className="inline-flex items-center border border-white/30 px-8 py-3 text-sm tracking-wide text-foreground transition-colors duration-300 hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-50"
+        variant="primary"
+        size="lg"
+        loading={isSubmitting}
       >
         {isSubmitting
           ? "Menyimpan..."
           : mode === "create"
             ? "Tambah Produk"
             : "Simpan Perubahan"}
-      </button>
+      </Button>
     </form>
   );
 }
