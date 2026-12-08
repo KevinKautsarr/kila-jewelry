@@ -5,7 +5,9 @@ import Image from "next/image";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "@/src/context/CartContext";
 import { formatRupiah } from "@/src/lib/format";
+import { FREE_SHIPPING_THRESHOLD } from "@/src/lib/shipping";
 import Button from "@/src/components/ui/Button";
+import IconButton from "@/src/components/ui/IconButton";
 import Dialog from "@/src/components/ui/Dialog";
 
 export default function CartDrawer() {
@@ -20,6 +22,14 @@ export default function CartDrawer() {
   } = useCart();
 
   const title = totalItems > 0 ? `Keranjang (${totalItems})` : "Keranjang";
+  const remainingForFreeShipping = Math.max(
+    0,
+    FREE_SHIPPING_THRESHOLD - totalPrice
+  );
+  const shippingProgress = Math.min(
+    100,
+    Math.round((totalPrice / FREE_SHIPPING_THRESHOLD) * 100)
+  );
 
   return (
     <Dialog
@@ -53,6 +63,33 @@ export default function CartDrawer() {
         </div>
       ) : (
         <>
+          <div className="border-b border-subtle px-6 py-4">
+            <p className="text-xs text-muted">
+              {remainingForFreeShipping > 0 ? (
+                <>
+                  Tambah{" "}
+                  <span className="font-medium text-accent">
+                    {formatRupiah(remainingForFreeShipping)}
+                  </span>{" "}
+                  lagi untuk gratis ongkir
+                </>
+              ) : (
+                <span className="text-accent">
+                  Selamat! Kamu mendapatkan gratis ongkir Reguler
+                </span>
+              )}
+            </p>
+            <div
+              aria-hidden="true"
+              className="mt-2.5 h-1 w-full overflow-hidden bg-subtle"
+            >
+              <div
+                className="h-full bg-accent transition-all duration-[var(--duration-base)]"
+                style={{ width: `${shippingProgress}%` }}
+              />
+            </div>
+          </div>
+
           <div className="flex-1 overflow-y-auto px-6 py-4">
             <ul className="divide-y divide-white/10">
               {items.map(({ product, variant, quantity }) => (
@@ -89,41 +126,38 @@ export default function CartDrawer() {
                           {variant ? ` · ${variant}` : ""}
                         </p>
                       </div>
-                      <button
-                        type="button"
+                      <IconButton
+                        label={`Hapus ${product.name}`}
                         onClick={() => removeFromCart(product.id, variant)}
-                        aria-label={`Hapus ${product.name}`}
-                        className="flex h-8 w-8 items-center justify-center text-muted transition-colors hover:text-foreground"
+                        className="-mr-2 -mt-2 text-muted"
                       >
                         <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                      </button>
+                      </IconButton>
                     </div>
 
                     <div className="mt-3 flex items-center justify-between">
                       <div className="inline-flex items-center border border-control">
-                        <button
-                          type="button"
+                        <IconButton
+                          label={`Kurangi jumlah ${product.name}`}
                           onClick={() =>
                             updateQuantity(product.id, quantity - 1, variant)
                           }
-                          aria-label={`Kurangi jumlah ${product.name}`}
-                          className="flex h-8 w-8 items-center justify-center text-muted transition-colors hover:text-foreground"
+                          className="text-muted"
                         >
-                          <Minus className="h-3 w-3" />
-                        </button>
-                        <span className="px-2.5 text-xs tabular-nums text-foreground">
+                          <Minus className="h-3.5 w-3.5" />
+                        </IconButton>
+                        <span className="px-2 text-xs tabular-nums text-foreground">
                           {quantity}
                         </span>
-                        <button
-                          type="button"
+                        <IconButton
+                          label={`Tambah jumlah ${product.name}`}
                           onClick={() =>
                             updateQuantity(product.id, quantity + 1, variant)
                           }
-                          aria-label={`Tambah jumlah ${product.name}`}
-                          className="flex h-8 w-8 items-center justify-center text-muted transition-colors hover:text-foreground"
+                          className="text-muted"
                         >
-                          <Plus className="h-3 w-3" />
-                        </button>
+                          <Plus className="h-3.5 w-3.5" />
+                        </IconButton>
                       </div>
 
                       <p className="text-sm text-foreground">
