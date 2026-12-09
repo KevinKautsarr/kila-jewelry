@@ -59,7 +59,7 @@ export default function TentangPage() {
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-          className="relative aspect-square"
+          className="relative aspect-square mix-blend-lighten"
         >
           <Image
             src="/products/gelang-1.png"

@@ -108,13 +108,13 @@ export default async function Home() {
               href={item.href}
               className="group block"
             >
-              <div className="aspect-product relative overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
+              <div className="aspect-product relative overflow-hidden border border-transparent mix-blend-lighten transition-colors duration-300 group-hover:border-accent/60">
                 <Image
                   src={item.image}
                   alt={item.label}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                  className="card-image-zoom object-cover object-center transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]"
+                  className="card-image-zoom edge-fade object-cover object-center transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]"
                 />
               </div>
               <div className="mt-3 sm:mt-4">

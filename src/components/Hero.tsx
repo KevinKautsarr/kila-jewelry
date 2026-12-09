@@ -31,14 +31,14 @@ export default function Hero() {
           </Button>
         </div>
 
-        <div className="relative hidden aspect-square border border-subtle bg-surface lg:block">
+        <div className="relative hidden aspect-square lg:block">
           <Image
             src="/products/gelang-3.jpeg"
             alt="Gelang perak KILA"
             fill
             priority
             sizes="50vw"
-            className="object-cover"
+            className="object-cover mix-blend-lighten"
           />
         </div>
       </div>

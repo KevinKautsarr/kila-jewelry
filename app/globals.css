@@ -48,6 +48,15 @@
   --text-body--line-height: 1.7;
 }
 
+/* Fades the outer few percent of a product photo, so a photo whose black
+   is a touch lighter than the page never shows the edge of its frame. */
+@utility edge-fade {
+  mask-image:
+    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
 @utility text-subtle {
   color: var(--text-subtle);
 }

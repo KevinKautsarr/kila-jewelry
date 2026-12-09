@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/src/generated/prisma/client";
 import { formatRupiah } from "@/src/lib/format";
-import WishlistButton from "@/src/components/WishlistButton";
 
 export default function ProductCard({
   product,
@@ -24,8 +23,8 @@ export default function ProductCard({
 
   return (
     <article className="group relative">
-      <div className="aspect-product relative overflow-hidden border border-subtle bg-surface transition-colors duration-300 group-hover:border-accent/60">
-        <div className="card-image-zoom relative h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]">
+      <div className="aspect-product relative overflow-hidden border border-transparent mix-blend-lighten transition-colors duration-300 group-hover:border-accent/60">
+        <div className="card-image-zoom edge-fade relative h-full w-full transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out)]">
           <Image
             src={product.image}
             alt={product.name}
@@ -61,9 +60,6 @@ export default function ProductCard({
           </span>
         ) : null}
 
-        <div className="absolute right-1 top-1 z-10">
-          <WishlistButton productId={product.id} productName={product.name} />
-        </div>
       </div>
 
       <div className="mt-3 space-y-1 sm:mt-4">
